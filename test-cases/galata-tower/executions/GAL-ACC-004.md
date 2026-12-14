@@ -87,3 +87,20 @@ ContentDraft #7'nin Vikipedi kaynak alıntısı, savaş esirlerinin tutulduğu i
 ## Sonraki adım
 
 GAL-ACC-005: Galata Kulesi'nin levazım ambarı olarak kullanıldığı iddiası incelenecek.
+
+
+## Ek bağımsız akademik kaynak kontrolü (14.12.2026)
+
+### Hüseyin Serdar Tabakoğlu — 2021 tarihli akademik makale
+
+- Başlık: “16. Yüzyıl Osmanlı-İspanya Savaşlarının Gölgesinde Kehanet Olgusu: Miguel de Piedrola Örneği”
+- Yayın: Tarih Araştırmaları Dergisi, Cilt 40, Sayı 69, 2021, s. 133–159
+- URL: https://dergipark.org.tr/tr/download/article-file/1257475
+
+Makale, 16. yüzyılda İstanbul'da savaş esirlerinin tutulduğu yerleri ele alırken, ihtiyaca göre Yedikule, Tophane ve Galata Kulesi'nin de kullanıldığını belirtiyor. Bu, kulenin esir barındırma işlevini destekleyen ek bir akademik kaynaktır.
+
+Bu kaynak, TDV maddesinde aktarılan bütün tarihsel tanıklıklardan bağımsız birincil kanıt olarak değerlendirilmemelidir; makale kendi dipnotlarında ilgili tarihsel literatüre atıf yapmaktadır. Yine de iddianın yalnızca popüler web sayfalarında tekrar edilmediğini göstermesi bakımından yararlıdır.
+
+### Nihai kararın korunma gerekçesi
+
+Bu ek kaynak, XVI. yüzyılda Galata Kulesi'nin esir tutma amacıyla kullanıldığını daha da destekliyor. Ancak test cümlesindeki “sonraki yüzyıllarda” ifadesi dönem sınırlarını belirsiz bırakıyor. TDV maddesinin aktardığı Evliya Çelebi kaydı, XVII. yüzyılın ilk yarısında kulenin artık tersane levazım ambarı olarak kullanıldığını belirtiyor. Bu nedenle mevcut `partially_correct` etiketi korunmuştur; daha dar ve açık bir ifade `correct` olarak değerlendirilebilirdi.
