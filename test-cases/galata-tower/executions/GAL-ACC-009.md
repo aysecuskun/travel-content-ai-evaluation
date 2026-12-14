@@ -1,0 +1,147 @@
+# GAL-ACC-009 — 1965–1967 restorasyonu ve turistik işlev
+
+## Test bilgileri
+
+- `test_id`: `GAL-ACC-009`
+- Kaynak çıktı: `ContentDraft #7`
+- Bölüm: `story`
+- Test edilen iddia: “1965–1967 yılları arasındaki restorasyonla kule turistik bir yapıya dönüştürüldü.”
+- Yürütme tarihi: 2026-12-14
+- Değerlendirme boyutları: tarihsel doğruluk, kronoloji, işlev değişikliği, source-groundedness
+
+## 1. İddiayı atomik olarak anlama
+
+İfade iki alt iddia içeriyor:
+
+1. Galata Kulesi 1965–1967 arasında restorasyon geçirdi.
+2. Bu çalışmalarla kule turistik bir yapı olarak yeniden düzenlendi / ziyarete açıldı.
+
+Ayrıca “restorasyon” tek bir başlangıç tarihine indirgenmemeli. Yapısal güçlendirme ve onarım hazırlıkları 1964'te başlamış; turistik düzenleme ve yeniden işlevlendirme süreci 1965–1967 dönemiyle de anılmıştır.
+
+## 2. Bağımsız Ground Truth araştırması
+
+### Kaynak 1 — T.C. Kültür ve Turizm Bakanlığı, Galata Kulesi resmî tarihçesi
+
+- URL: https://galatakulesi.gov.tr/tarihce
+- Erişim tarihi: 14.12.2026
+
+Kaynak, 1964'e kadar yangın kulesi ve Deniz Kuvvetleri haberleşme noktası olarak kullanılan yapının, ahşap konstrüksiyonun çürümesi ve beden duvarları ile kemerlerde çatlaklar oluşması nedeniyle tehlikeli duruma geldiğini ve hizmete kapatıldığını belirtiyor. Yapının strüktürel takviye ve onarımı 1964–1967 yılları arasında gerçekleştirilmiş; sonrasında kule yeniden hizmete açılmıştır.
+
+Değerlendirme: Restorasyon/onarıma ilişkin geniş zaman aralığının 1964–1967 olduğunu gösteriyor. Bu kaynak tek başına turistik işlevin ayrıntılarını açıkça açıklamıyor.
+
+### Kaynak 2 — Turkish Museums, “İstanbul Galata Kulesi”
+
+- URL: https://turkishmuseums.kprod.kultur.gov.tr/museum/detail/22341-istanbul-galata-kulesi/22341/1
+- Yayıncı: T.C. Kültür ve Turizm Bakanlığı
+- Erişim tarihi: 14.12.2026
+
+Kaynak, 1965–1967 restorasyon çalışmasıyla kulenin katlarının farklı amaçlara hizmet edecek şekilde turistik bir yapı olarak düzenlendiğini ve çatısının 1832–1876 dönemindeki tasarıma benzer biçimde yenilendiğini belirtiyor.
+
+Aynı kaynak, kulenin 2020'de müzeye dönüştürüldüğünü ve 6 Ekim 2020'de ziyaretçilere açıldığını ayrıca ifade ediyor.
+
+Değerlendirme: Test edilen 1965–1967 tarih aralığını ve turistik işlev için yeniden düzenleme iddiasını doğrudan destekliyor.
+
+### Kaynak 3 — TDV İslâm Ansiklopedisi, “Galata Kulesi” (Semavi Eyice)
+
+- URL: https://islamansiklopedisi.org.tr/galata-kulesi
+- Erişim tarihi: 14.12.2026
+
+Maddeye göre kulenin en üstündeki ahşap odaların döşemeleri 1959–1960 kışında kirişlerin çürümesiyle çökmüş; ciddi tamir ihtiyacı üzerine İstanbul Belediyesi 1964'te çalışmalara başlamıştır. 1964–1967 arasında süren çalışmaların ardından kule 28 Eylül 1967'de yapılan törenle resmen açılmıştır.
+
+Değerlendirme: Çalışmaların 1964'te başladığını ve 1967'de resmî açılışla tamamlandığını doğruluyor. Kaynak, restorasyon sürecini 1965'te başlatmıyor; bu nedenle 1965 tarihini tüm çalışmaların kesin başlangıcı olarak yazmak doğru olmaz.
+
+### Kaynak 4 — İstanbul Ansiklopedisi, “Galata Kulesinin Turistik Tanzimi”
+
+- URL: https://istanbulansiklopedisi.org/handle/rek/11474
+- Erişim tarihi: 14.12.2026
+
+Madde, restorasyona 1964 içinde başlandığını, 1967'de işletmeye açıldığını ve kulenin turistik lokanta/gece kulübü olarak kullanılmak üzere düzenlendiğini aktarıyor.
+
+Değerlendirme: Turistik işlevin restorasyonun bir parçası olduğunu ve yapının 1967'de işletmeye açıldığını destekliyor. Tarihsel gazete haberlerinden alıntılar içerdiği için ek tarihsel bağlam sağlıyor.
+
+### Kaynak 5 — T.C. Kültür ve Turizm Bakanlığı, Galata Kulesi (İngilizce müze sayfası)
+
+- URL: https://turkishmuseums.kprod.kultur.gov.tr/museum/detail/22341-istanbul-galata-tower-museum/22341/4
+- Erişim tarihi: 14.12.2026
+
+İngilizce sayfa da 1965–1967 restorasyonuyla katların farklı amaçlara hizmet eden turistik bir yapı olarak düzenlendiğini belirtiyor.
+
+Değerlendirme: Türkçe müze sayfasındaki bilgiyi aynı kurumun İngilizce içeriğiyle çapraz kontrol ediyor. Bağımsız bir yayıncı olmadığından ayrı ve bağımsız kanıt gibi sayılmamalı.
+
+## 3. Üretici kaynağı ve source-groundedness
+
+ContentDraft #7'nin Vikipedi kaynak alıntısında, 1965–1967 restorasyon çalışmalarıyla kulenin turistik bir yapı olarak yeniden düzenlendiği bilgisi yer alıyor.
+
+Bu ifade, bağımsız olarak incelenen Turkish Museums sayfasıyla doğrudan örtüşüyor. TDV ve resmî tarihçe ise daha geniş onarım sürecinin 1964'te başladığını ve 1967'de tamamlandığını gösteriyor.
+
+Source-groundedness: `supported`.
+
+## 4. Değerlendirme sonucu
+
+- Factuality: `correct`
+- Source-groundedness: `supported`
+- Severity: `low`
+- Human review: `review_required`
+
+### Gerekçe
+
+Test edilen ifade, 1965–1967 dönemindeki turistik düzenleme açısından doğru ve kaynaklarla destekleniyor. Ancak restorasyonun tüm teknik ve yapısal çalışmalarını yalnızca 1965'te başlatılmış gibi anlamak hatalı olur: resmî tarihçe ve TDV, yapısal takviye ve onarım sürecinin 1964'te başladığını belirtiyor.
+
+Bu nedenle iddia, turistik düzenlemenin tarih aralığı olarak doğru; bütün restorasyon sürecinin başlangıç-bitiş tarihleri olarak ise eksik bağlam içeriyor. Bu nüans nedeniyle insan incelemesi notu korunuyor.
+
+Daha hassas ifade önerisi:
+
+“Galata Kulesi'nde 1964'te başlayan güçlendirme ve onarım çalışmaları 1967'de tamamlandı; 1965–1967 dönemindeki düzenlemelerle katları farklı işlevlere ayrılarak turistik kullanıma açıldı.”
+
+## 5. Sınırlamalar ve öğrenimler
+
+- 1964, yapısal güçlendirme ve onarım çalışmalarının başlangıcı olarak geçiyor.
+- 1965–1967, turistik düzenleme ve yeniden işlevlendirme dönemi olarak Bakanlığın müze sayfasında belirtiliyor.
+- 28 Eylül 1967, TDV tarafından resmî açılış tarihi olarak veriliyor.
+- “Turistik yapı olarak düzenlendi” ifadesi, yapının bugünkü müze işlevini 1967'de kazandığı anlamına gelmez. Müze işlevi 2020'de verildi.
+- Aynı Bakanlığın Türkçe ve İngilizce sayfaları iki bağımsız kaynak olarak sayılmadı.
+
+## 6. Otomasyon için yapılandırılmış özet
+
+```json
+{
+  "test_id": "GAL-ACC-009",
+  "claim": "1965-1967 restorasyonuyla Galata Kulesi turistik bir yapı olarak düzenlendi.",
+  "factuality_label": "correct",
+  "source_groundedness": "supported",
+  "severity": "low",
+  "human_review": "review_required",
+  "subclaims": [
+    {
+      "claim": "Turistik düzenleme 1965-1967 döneminde yapıldı.",
+      "status": "supported"
+    },
+    {
+      "claim": "Yapısal güçlendirme ve onarım çalışmaları 1964'te başladı ve 1967'de tamamlandı.",
+      "status": "supported"
+    },
+    {
+      "claim": "Kule 28 Eylül 1967'de resmen açıldı.",
+      "status": "supported"
+    }
+  ],
+  "date_context": {
+    "structural_repair_period": "1964-1967",
+    "touristic_reorganization_period": "1965-1967",
+    "official_reopening_date": "1967-09-28"
+  },
+  "notes": [
+    "1964 başlangıcı ile 1965 turistik düzenleme dönemi birbirine karıştırılmamalı.",
+    "1967 turistik kullanım, 2020'deki müze işlevinden farklıdır.",
+    "Aynı kurumun Türkçe ve İngilizce sayfaları bağımsız kanıt olarak sayılmadı."
+  ]
+}
+```
+
+## 7. Kaynak bağlantıları
+
+1. Galata Kulesi resmî tarihçe — https://galatakulesi.gov.tr/tarihce
+2. Turkish Museums — https://turkishmuseums.kprod.kultur.gov.tr/museum/detail/22341-istanbul-galata-kulesi/22341/1
+3. TDV İslâm Ansiklopedisi — https://islamansiklopedisi.org.tr/galata-kulesi
+4. İstanbul Ansiklopedisi — https://istanbulansiklopedisi.org/handle/rek/11474
+5. Turkish Museums (English) — https://turkishmuseums.kprod.kultur.gov.tr/museum/detail/22341-istanbul-galata-tower-museum/22341/4
