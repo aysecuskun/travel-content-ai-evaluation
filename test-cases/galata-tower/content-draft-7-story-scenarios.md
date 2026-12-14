@@ -4,7 +4,7 @@
 - Veri kümesi kaydı: `datasets/galata-tower/content-draft-7-input-record.md`
 - Taslak ID: `7`
 - Test edilen bölüm: `story`
-- Durum: `partially_executed` (9/10 senaryo için yürütme kaydı oluşturuldu)
+- Durum: `partially_executed` (10/10 senaryo için yürütme kaydı oluşturuldu)
 - Değerlendirme etiketleri: henüz atanmadı
 - Ground Truth: henüz toplanmadı
 
