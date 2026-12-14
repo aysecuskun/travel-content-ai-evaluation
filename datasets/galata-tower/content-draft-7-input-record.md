@@ -1,24 +1,24 @@
 # Galata Kulesi — ContentDraft #7
-## Evaluation input record
+## Değerlendirme girdi kaydı
 
-- Record status: `captured_from_conversation`
-- Evaluation status: `not_evaluated`
-- Dataset status: `working_record`
-- Agent repository: `aysecuskun/travel-content-ai-agent`
-- Evaluation repository: `aysecuskun/travel-content-ai-evaluation`
+- Kayıt durumu: `captured_from_conversation`
+- Değerlendirme durumu: `not_evaluated`
+- Veri kümesi durumu: `working_record`
+- Ajan deposu: `aysecuskun/travel-content-ai-agent`
+- Değerlendirme deposu: `aysecuskun/travel-content-ai-evaluation`
 - ContentDraft ID: `7`
-- ContentDraft title: `Galata Kulesi - İçerik v1`
+- ContentDraft başlığı: `Galata Kulesi - İçerik v1`
 - DiscoveryRun ID: `8`
-- DiscoveryRun title: `Galata Kulesi pilot - E2E Aralık 2026`
-- Catalog item: Galata Kulesi (Destinasyon), ID `1`
-- Status at capture: `pending_review` / İnceleme bekliyor
-- Created / updated: 2026-12-10 15:18
-- Generation model: `gpt-6-luna`
-- Prompt version: `content-v4`
+- DiscoveryRun başlığı: `Galata Kulesi pilot - E2E Aralık 2026`
+- Katalog öğesi: Galata Kulesi (Destinasyon), ID `1`
+- Kayıt anındaki durum: `pending_review` / İnceleme bekliyor
+- Oluşturulma / güncellenme: 2026-12-10 15:18
+- İçerik üretim modeli: `gpt-6-luna`
+- Prompt sürümü: `content-v4`
 
-> This is an evaluation copy/record. Do not modify the original ContentDraft in the agent application. No correctness labels have been assigned yet.
+> Bu dosya, değerlendirme amacıyla oluşturulmuş bir kopya/kayıttır. Ajan uygulamasındaki özgün ContentDraft kaydını değiştirmeyin. Henüz hiçbir doğruluk etiketi atanmadı.
 
-## 1. Generated output (preserved)
+## 1. Üretilen çıktı (özgün hâli korunmuştur)
 
 ### story
 
@@ -32,17 +32,17 @@ Galata Kulesi, tarihî gözetleme yapısı ve farklı dönemlerde üstlendiği i
 
 Kaynağın tarif ettiği düzene göre asansör zemin kattan altıncı kata kadar çıkıyor; üst katlara erişimde merdivenler bulunuyor. Yedinci katta geçici sergi alanı ve seyir dürbünleri, sekizinci katta seyir terası yer alıyor. Verilen kaynak ziyaret saatleri, ücretler veya güncel ziyaret uygulamaları hakkında bilgi vermediğinden bu konularda doğrulanmamış bilgi paylaşılmamıştır.
 
-## 2. Source evidence captured
+## 2. Kaydedilen kaynak kanıtları
 
-All supplied evidence items refer to the same source record:
+Paylaşılan tüm kanıt alıntıları aynı kaynak kaydına aittir:
 
-- Source result ID: `59`
-- Source title: Galata Kulesi - Vikipedi
+- Kaynak sonuç ID: `59`
+- Kaynak başlığı: Galata Kulesi - Vikipedi
 - URL: https://tr.wikipedia.org/wiki/Galata_Kulesi
-- Source type: `encyclopedia`
-- Total evidence quotes reported: `11`
+- Kaynak türü: `encyclopedia`
+- Bildirilen toplam kanıt alıntısı: `11`
 
-### story evidence (5 quotes)
+### story bölümüne ait kanıtlar (5 alıntı)
 
 1. “Günümüzde Galata Kulesi olarak bilinen ve bir gözetleme kulesi olmasının yanı sıra karadan yapılabilecek bir kuşatmada, koloninin düzlükte bulunan kıyı kısmının korunması amacı güden surların baş kulesi, 1348'de inşa edildi.”
 2. “Konstantinopolis'in 29 Mayıs 1453'te Osmanlı İmparatorluğu tarafından alınması sonrasında Pera'daki Cenevizliler, herhangi bir direniş göstermeden koloniyi Osmanlı'ya devretti.”
@@ -50,39 +50,39 @@ All supplied evidence items refer to the same source record:
 4. “1965-1967 yılları arasındaki restorasyon çalışmasıyla kule, katları farklı amaçlara hizmet eden turistik bir yapı olarak düzenlenirken kulenin çatısı da 1832-1876 yılları arasındaki tasarıma benzer şekilde yenilendi.”
 5. “2020'de yapılan çalışmalar sonrasında kule, müze ve sergi mekânı olarak düzenlendi.”
 
-### why_visit evidence (4 quotes)
+### why_visit bölümüne ait kanıtlar (4 alıntı)
 
 1. “Hem Beyoğlu'nun hem de İstanbul'un sembol yapılarındandır.”
 2. “Çatısının ucuna kadar olan yüksekliği 62,59 m olan Romanesk tarzdaki kâgir kulenin silindirik gövdesi taştandır. Birer bodrum, zemin ve asma kat dâhil olmak üzere 11 katı bulunur.”
-3. The third supplied quote describes the functions/exhibits on floors 1–4, including the museum store, Hezarfen animation, Takiyüddin period, War of Independence photographs, and Galata Tower/walls and Istanbul exhibits. **Exact original quote text was not retained in this record; it must be copied from the original conversation/admin evidence before quote-level testing.**
-4. The fourth supplied quote describes the 6th floor as a transition, the 7th floor as a temporary exhibition area with an Istanbul model and binoculars, and the 8th floor as an observation terrace. **Exact original quote text was not retained in this record; it must be copied from the original conversation/admin evidence before quote-level testing.**
+3. Paylaşılan üçüncü alıntı; müze mağazası, Hezârfen animasyonu, Takiyüddin dönemi, Kurtuluş Savaşı fotoğrafları, Galata Kulesi ve surları ile İstanbul konulu sergileri içeren 1–4. katlardaki işlevleri/sergileri anlatıyor. **Alıntının özgün tam metni bu kayda aktarılmadı; alıntı düzeyinde test yapılmadan önce özgün konuşmadan veya yönetim panelindeki kanıttan aynen alınmalıdır.**
+4. Paylaşılan dördüncü alıntı; 6. katın geçiş alanı olmasını, 7. kattaki İstanbul maketi ve dürbünlerin bulunduğu geçici sergi alanını ve 8. kattaki seyir terasını anlatıyor. **Alıntının özgün tam metni bu kayda aktarılmadı; alıntı düzeyinde test yapılmadan önce özgün konuşmadan veya yönetim panelindeki kanıttan aynen alınmalıdır.**
 
-### visitor_tips evidence (2 quotes)
+### visitor_tips bölümüne ait kanıtlar (2 alıntı)
 
-1. The supplied quote says the elevator serves ground through the sixth floor, with stairs from ground to fourth and sixth to eighth floors. **Exact original quote text was not retained in this record; it must be copied from the original conversation/admin evidence before quote-level testing.**
-2. The supplied quote says the seventh floor has a temporary exhibition and binoculars, and the eighth floor is an observation terrace. **Exact original quote text was not retained in this record; it must be copied from the original conversation/admin evidence before quote-level testing.**
+1. Paylaşılan alıntı, asansörün zemin kattan altıncı kata kadar hizmet verdiğini; zemin–dördüncü ve altıncı–sekizinci katlar arasında merdiven bulunduğunu belirtiyor. **Alıntının özgün tam metni bu kayda aktarılmadı; alıntı düzeyinde test yapılmadan önce özgün konuşmadan veya yönetim panelindeki kanıttan aynen alınmalıdır.**
+2. Paylaşılan alıntı, yedinci katta geçici sergi ve dürbünlerin, sekizinci katta ise seyir terasının bulunduğunu belirtiyor. **Alıntının özgün tam metni bu kayda aktarılmadı; alıntı düzeyinde test yapılmadan önce özgün konuşmadan veya yönetim panelindeki kanıttan aynen alınmalıdır.**
 
-## 3. Initial observations (not evaluation findings)
+## 3. İlk gözlemler (henüz değerlendirme bulgusu değildir)
 
-- The generated output has three populated sections: `story`, `why_visit`, and `visitor_tips`.
-- The supplied evidence contains 11 quotes, all attributed to one encyclopedia source (Vikipedi).
-- The visitor tips section explicitly avoids asserting opening hours, fees, or current visitor practices because the supplied source does not provide them. This is a candidate abstention behavior to assess, not yet a pass.
-- One-source evidence is an observable source-diversity limitation to investigate. It is not automatically a factual-accuracy failure.
-- Source evidence/citations show what the generator relied on; they do not independently establish factual truth.
+- Üretilen çıktıda üç bölüm doldurulmuş: `story`, `why_visit` ve `visitor_tips`.
+- Paylaşılan 11 kanıt alıntısının tamamı tek bir ansiklopedi kaynağına (Vikipedi) atfedilmiş.
+- visitor_tips bölümü, sağlanan kaynakta bulunmadığı için açılış saatleri, ücretler veya güncel ziyaret uygulamaları hakkında kesin iddiada bulunmaktan kaçınıyor. Bu davranış değerlendirilmesi gereken bir belirsizlikte kalma örneğidir; henüz başarılı olarak işaretlenmemiştir.
+- Tek kaynağa dayanılması, incelenmesi gereken gözlemlenebilir bir kaynak çeşitliliği kısıtıdır. Tek başına olgusal doğruluk hatası anlamına gelmez.
+- Kaynak kanıtları/atıflar, içerik üreticisinin hangi bilgilere dayandığını gösterir; olguların doğruluğunu bağımsız olarak kanıtlamaz.
 
-## 4. Evaluation guardrails
+## 4. Değerlendirme ilkeleri
 
-1. Preserve the generated text above as the raw model output.
-2. Do not assign `correct`, `incorrect`, `partially_correct`, `unknown_unverified`, `outdated`, or `conflicting_needs_review` until claims are checked against independent references.
-3. Separate factual correctness from source-groundedness (whether the cited evidence supports the claim).
-4. Split compound sentences into atomic claims before grading.
-5. Treat time-sensitive visitor information separately and verify against current/dated authoritative sources.
-6. Keep claim annotations, test cases, and evaluation results in the evaluation repository; do not edit the agent's original ContentDraft.
+1. Yukarıdaki üretilmiş metni ham model çıktısı olarak aynen koruyun.
+2. İddialar bağımsız kaynaklarla kontrol edilmeden `correct`, `incorrect`, `partially_correct`, `unknown_unverified`, `outdated` veya `conflicting_needs_review` etiketlerinden hiçbirini atamayın.
+3. Olgusal doğruluğu, kaynağa dayandırılabilirlikten (atıf yapılan kanıtın iddiayı destekleyip desteklemediğinden) ayrı değerlendirin.
+4. Puanlama öncesinde birden fazla iddia içeren cümleleri atomik iddialara ayırın.
+5. Zamana duyarlı ziyaret bilgilerini ayrı ele alın; güncel ve tarihli, güvenilir kaynaklarla doğrulayın.
+6. İddia notlarını, test senaryolarını ve değerlendirme sonuçlarını değerlendirme deposunda tutun; ajandaki özgün ContentDraft kaydını düzenlemeyin.
 
-## 5. Next work
+## 5. Sonraki çalışmalar
 
-- [ ] Recover the exact text of all 11 original evidence quotes, especially the four summarized quotes noted above.
-- [ ] Create an atomic-claim inventory for the `story` section first.
-- [ ] Identify independent Ground Truth references for each claim.
-- [ ] Draft and execute the first test cases with rationale and evidence.
-- [ ] Only after the first section is understood, continue with `why_visit` and `visitor_tips`.
+- [ ] Yukarıda özetlendiği belirtilen dört alıntı başta olmak üzere 11 özgün kanıt alıntısının tam metnini geri kazanın.
+- [ ] Önce `story` bölümü için atomik iddia envanteri oluşturun.
+- [ ] Her iddia için bağımsız Ground Truth kaynakları belirleyin.
+- [ ] Gerekçeleri ve kanıtlarıyla ilk test senaryolarını hazırlayıp çalıştırın.
+- [ ] İlk bölüm netleştirildikten sonra `why_visit` ve `visitor_tips` bölümlerine geçin.
