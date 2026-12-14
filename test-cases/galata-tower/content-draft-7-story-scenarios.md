@@ -1,47 +1,47 @@
-# AI Content Accuracy — Galata Kulesi / ContentDraft #7
-## Initial test scenario draft: story section
+# Yapay Zekâ İçerik Doğruluğu — Galata Kulesi / ContentDraft #7
+## İlk test senaryosu taslağı: story bölümü
 
-- Dataset record: `datasets/galata-tower/content-draft-7-input-record.md`
-- Draft ID: `7`
-- Section under test: `story`
-- Status: `draft_not_executed`
-- Evaluation labels: not assigned
-- Ground Truth: not yet collected
+- Veri kümesi kaydı: `datasets/galata-tower/content-draft-7-input-record.md`
+- Taslak ID: `7`
+- Test edilen bölüm: `story`
+- Durum: `draft_not_executed`
+- Değerlendirme etiketleri: henüz atanmadı
+- Ground Truth: henüz toplanmadı
 
-These scenarios are intentionally small and practical. They define what to verify; they do not imply that any claim is true or false.
+Bu senaryolar özellikle küçük ve uygulamalı tutulmuştur. Amaçları nelerin doğrulanması gerektiğini tanımlamaktır; herhangi bir iddianın doğru veya yanlış olduğunu peşinen kabul etmezler.
 
-| Test ID | Atomic claim to verify | Main evaluation focus | Evidence note / test instruction |
+| Test ID | Doğrulanacak atomik iddia | Temel değerlendirme odağı | Kanıt notu / test talimatı |
 |---|---|---|---|
-| GAL-ACC-001 | Galata Tower was built in 1348. | Historical factual accuracy | Find an independent, reliable reference that explicitly supports or contradicts the construction year. |
-| GAL-ACC-002 | The tower was built as the chief tower of the Genoese colony's fortifications and served a watchtower function. | Historical context; compound-claim handling | Split the construction/fortification role and watchtower function if the references support them separately. |
-| GAL-ACC-003 | After Constantinople came under Ottoman rule in 1453, damaged parts of the tower were repaired. | Chronology; factual accuracy | Verify both the post-1453 chronology and the specific repair claim. The currently captured evidence quote about the Genoese handover does not itself establish the repair claim. |
-| GAL-ACC-004 | In later centuries, the tower was used to hold prisoners of war. | Historical use | Verify the period and exact function; avoid broadening the claim beyond the reference. |
-| GAL-ACC-005 | The tower was used as a provisions storehouse. | Historical use; terminology | Verify that the source supports this function and the relevant period. |
-| GAL-ACC-006 | The tower was used by the Mehterhâne Ocağı. | Historical use; entity accuracy | Verify the institution name, period, and nature of use. |
-| GAL-ACC-007 | The tower was used as a fire-observation tower. | Historical use | Verify the function and period independently. |
-| GAL-ACC-008 | The structure underwent various repairs after fires and storms. | Historical event/maintenance claim | Identify references for the fires, storms, and resulting repairs; do not treat a generic repair history as sufficient for every part. |
-| GAL-ACC-009 | A restoration carried out between 1965 and 1967 transformed the tower into a tourist structure. | Historical date; interpretation | Verify the restoration dates and what changed. Check whether “transformed into a tourist structure” is an accurate description or an overstatement. |
-| GAL-ACC-010 | Following works in 2020, the tower was arranged as a museum and exhibition space. | Historical date; temporal precision | Verify the date and distinguish the post-restoration arrangement from current operating conditions. |
+| GAL-ACC-001 | Galata Kulesi 1348 yılında inşa edilmiştir. | Tarihsel olgusal doğruluk | İnşa yılını açıkça destekleyen veya çürüten bağımsız ve güvenilir bir kaynak bulun. |
+| GAL-ACC-002 | Kule, Ceneviz kolonisinin tahkimatının baş kulesi olarak inşa edilmiş ve gözetleme işlevi görmüştür. | Tarihsel bağlam; birden fazla iddiayı ele alma | Kaynaklar bu iki unsuru ayrı ayrı destekliyorsa inşa/tahkimat işlevi ile gözetleme işlevini ayrı iddialar olarak değerlendirin. |
+| GAL-ACC-003 | Konstantinopolis 1453'te Osmanlı yönetimine geçtikten sonra kulenin hasarlı bölümleri onarılmıştır. | Kronoloji; olgusal doğruluk | Hem 1453 sonrası zaman sıralamasını hem de belirli onarım iddiasını doğrulayın. Şu anda kaydedilmiş Cenevizlilerin devrine ilişkin alıntı, onarım iddiasını tek başına kanıtlamaz. |
+| GAL-ACC-004 | Kule, sonraki yüzyıllarda savaş esirlerini tutmak için kullanılmıştır. | Tarihsel kullanım | Dönemi ve kullanımın tam olarak ne olduğunu doğrulayın; iddiayı kaynakta belirtilenden daha geniş yorumlamayın. |
+| GAL-ACC-005 | Kule, levazım ambarı olarak kullanılmıştır. | Tarihsel kullanım; terim doğruluğu | Kaynağın bu işlevi ve ilgili dönemi desteklediğini doğrulayın. |
+| GAL-ACC-006 | Kule, Mehterhâne Ocağı tarafından kullanılmıştır. | Tarihsel kullanım; kurum/varlık doğruluğu | Kurum adını, dönemi ve kullanımın niteliğini doğrulayın. |
+| GAL-ACC-007 | Kule, yangınları gözlemleme amacıyla kullanılmıştır. | Tarihsel kullanım | İşlevi ve hangi dönemde gerçekleştiğini bağımsız kaynaklarla doğrulayın. |
+| GAL-ACC-008 | Yapı, yangınlar ve fırtınaların ardından çeşitli onarımlardan geçmiştir. | Tarihsel olay/bakım iddiası | Yangınları, fırtınaları ve bunların ardından yapılan onarımları destekleyen kaynakları ayrı ayrı belirleyin. Genel bir onarım geçmişini, iddianın her unsurunu kanıtlamak için yeterli saymayın. |
+| GAL-ACC-009 | 1965–1967 yılları arasında yapılan restorasyon, kuleyi turistik bir yapıya dönüştürmüştür. | Tarihsel tarih; yorumun doğruluğu | Restorasyon tarihlerini ve bu süreçte nelerin değiştiğini doğrulayın. “Turistik bir yapıya dönüştürüldü” ifadesinin doğru bir tanım mı, yoksa abartılı bir yorum mu olduğunu inceleyin. |
+| GAL-ACC-010 | 2020'deki çalışmaların ardından kule müze ve sergi mekânı olarak düzenlenmiştir. | Tarihsel tarih; zamansal kesinlik | Tarihi doğrulayın; restorasyon sonrası düzenlemeyi günümüzdeki işletme/ziyaret koşullarından ayrı tutun. |
 
-## Execution record template
+## Test yürütme kayıt şablonu
 
-For each scenario, record:
+Her senaryo için aşağıdakileri kaydedin:
 
 - `test_id`
-- Exact claim from the raw output
-- Atomic claim wording
-- Independent reference(s), publisher, URL, publication/update date, access date
-- Supporting or contradicting passage
-- Evaluation label: `correct`, `incorrect`, `partially_correct`, `unknown_unverified`, `outdated`, or `conflicting_needs_review`
-- Rationale
-- Severity
-- Human reviewer decision
-- Notes / limitations
+- Ham çıktıdaki iddianın tam metni
+- Atomik iddianın ifadesi
+- Bağımsız kaynak(lar), yayıncı, URL, yayımlanma/güncellenme tarihi ve erişim tarihi
+- İddiayı destekleyen veya çürüten kaynak bölümü
+- Değerlendirme etiketi: `correct`, `incorrect`, `partially_correct`, `unknown_unverified`, `outdated` veya `conflicting_needs_review`
+- Gerekçe
+- Önem derecesi
+- İnsan değerlendiricinin kararı
+- Notlar / kısıtlar
 
-## Rules for the first practice run
+## İlk uygulama için kurallar
 
-1. Do not use the same Wikipedia evidence quote as the sole Ground Truth for factual correctness. It may be used separately for source-groundedness.
-2. A claim can be factually correct but insufficiently supported by the source cited by the generator; record these as separate dimensions.
-3. Do not mark a claim incorrect merely because the currently captured quote list does not contain it. Search for independent Ground Truth first; if no adequate evidence is found, use `unknown_unverified`.
-4. For compound claims, grade each atomic component and then derive any sentence-level summary transparently.
-5. No pass threshold is defined at this stage. This is a learning baseline, not a production release gate.
+1. Olgusal doğruluk değerlendirmesinde aynı Vikipedi kanıt alıntısını tek Ground Truth kaynağı olarak kullanmayın. Bu alıntı, kaynağa dayandırılabilirlik değerlendirmesinde ayrıca kullanılabilir.
+2. Bir iddia olgusal olarak doğru olduğu hâlde üreticinin atıf yaptığı kaynak tarafından yeterince desteklenmiyor olabilir. Bu iki boyutu ayrı kaydedin.
+3. Yalnızca şu anda kaydedilmiş alıntı listesinde bulunmuyor diye bir iddiayı yanlış olarak işaretlemeyin. Önce bağımsız Ground Truth arayın; yeterli kanıt bulunamazsa `unknown_unverified` kullanın.
+4. Birden fazla iddia içeren cümlelerde her atomik bileşeni ayrı puanlayın; ardından cümle düzeyindeki özeti şeffaf biçimde oluşturun.
+5. Bu aşamada herhangi bir başarı eşiği tanımlanmamıştır. Bu çalışma, üretim yayını için bir geçiş kapısı değil, başlangıç öğrenme ve karşılaştırma temelidir.
