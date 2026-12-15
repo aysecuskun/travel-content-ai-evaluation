@@ -6,9 +6,9 @@
 - İnsan reviewer: `user_project_owner`
 - İnsan kararı: `approved`
 - Gold Label durumu: `approved`
-- Human-approved factuality Gold Label: `correct`
-- Human-approved source-groundedness Gold Label: `supported`
-- Evaluator prediction: `not_run`
+- İnsan onaylı olgusal doğruluk Gold Label: `correct`
+- İnsan onaylı kaynakla temellendirme Gold Label: `supported`
+- Değerlendirici tahmini: `not_run`
 
 ## 1. İncelenen ham iddia
 
@@ -85,8 +85,8 @@ Bu ayrım, “1348'de bugünkü kulenin temelleri atıldı / bugün bildiğimiz 
 - Factuality için araştırma önerisi: `correct` (yalnızca yukarıdaki dar ve açık kapsamlı atomik iddia için; provisional).
 - Source-groundedness için araştırma önerisi: `supported` (Wikipedia alıntısı, iddianın üretici kaynakta bulunduğunu gösteriyor; doğruluğu tek başına kanıtlamıyor).
 - Önem derecesi: `low` (mevcut dar iddia için; kapsam genişletilirse yeniden değerlendirilmeli).
-- Evaluator prediction: `not_run`.
-- Human decision: `approved`.
+- Değerlendirici tahmini: `not_run`.
+- İnsan kararı: `approved`.
 - Gold Label: `approved`.
 
 **İnsan onayı kaydı:** Kullanıcı 2026-12-15 tarihinde yukarıdaki dar kapsamlı atomik iddia için `correct` factuality ve `supported` source-groundedness kararlarını açıkça onayladı. Bu iki insan onaylı etiket GAL-ACC-001'in Gold Label referansıdır. Onay yalnızca belirtilen atomik iddia ve kapsam için geçerlidir; daha geniş iddialara genellenemez.
@@ -95,9 +95,9 @@ Bu ayrım, “1348'de bugünkü kulenin temelleri atıldı / bugün bildiğimiz 
 
 Aşağıdaki alanlar insan reviewer tarafından doldurulmalıdır:
 
-- Human factuality decision: `correct`
-- Human source-groundedness decision: `supported`
-- Decision rationale: Bugün bildiğimiz Galata Kulesi'nin 1348'e tarihlenmesi, incelenen kurumsal kaynaklarla destekleniyor. Daha eski yapı olasılığı ve 1335–1349 tahkimat dönemi farklı kapsamlar olarak ayrıldı.
+- İnsan olgusal doğruluk kararı: `correct`
+- İnsan kaynakla temellendirme kararı: `supported`
+- Karar gerekçesi: Bugün bildiğimiz Galata Kulesi'nin 1348'e tarihlenmesi, incelenen kurumsal kaynaklarla destekleniyor. Daha eski yapı olasılığı ve 1335–1349 tahkimat dönemi farklı kapsamlar olarak ayrıldı.
 - İnceleyen: `user_project_owner`
 - İnceleme tarihi: `2026-12-15`
 - Gold Label durumu: `approved`
