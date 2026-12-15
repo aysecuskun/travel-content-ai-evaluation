@@ -60,11 +60,12 @@ Bu tablo, mevcut yürütme kayıtlarında yazılı olan kararların envanteridir
 ## 3. Audit sonrası gerekli düzeltmeler
 
 - [x] Ortak execution record şablonu oluşturuldu: [execution-record-template.md](https://github.com/aysecuskun/travel-content-ai-evaluation/blob/master/templates/execution-record-template.md). GAL-ACC-001–010 kayıtlarına uygulama henüz bekliyor.
+- [x] GAL-ACC-002–010 için atomik hedefleri, kabul kriterlerini, referans başlangıçlarını ve insan onay kuyruğunu içeren standart test senaryosu dosyası oluşturuldu: [content-draft-7-story-gal-acc-002-010-scenarios.md](https://github.com/aysecuskun/travel-content-ai-evaluation/blob/master/test-cases/galata-tower/content-draft-7-story-gal-acc-002-010-scenarios.md). Senaryo tasarımı tamamlandı; Gold Label onayları bekliyor.
 - [ ] GAL-ACC-001–002 için yürütme tarihi bulunabiliyorsa kanıtla kaydet; bulunamıyorsa not_recorded bırak.
 - [x] GAL-ACC-001 için kaynak karşılaştırması ve insan karar formu oluşturuldu; reviewer kararı ve Gold Label onayı bekleniyor.
 - [ ] On kaydın tamamında evaluator_type, human_reviewer, human_review_status ve gold_label_status alanlarını birbirinden ayır.
 - [x] GAL-ACC-001 için insan onayı alındı; factuality=`correct` ve source-groundedness=`supported` Gold Label olarak kaydedildi.
-- [ ] İnsan tarafından onaylanan factuality etiketlerini ayrı Gold Label alanına aktar; onaylanmayanları provisional tut.
+- [ ] İnsan tarafından onaylanan factuality etiketlerini ayrı Gold Label alanına aktar; onaylanmayanları provisional tut. GAL-ACC-002–010 için kullanıcı onayı henüz verilmedi.
 - [ ] GAL-ACC-004 kararının dönem kapsamını ve GAL-ACC-008 tarih farklılığını insan reviewer ile teyit et.
 - [ ] Her atomik alt iddia için referans kaynağın tam pasajını ve URL'sini kaydet.
 - [ ] AI Evaluator karşılaştırması için kontrol örneklerini seç; AI tahmini ile insan kararı aynı alana yazılmasın.
@@ -85,4 +86,4 @@ Bu nedenle story için 10/10 execution kaydı bulunması, Issue #1'in veya AI Ev
 
 ## 5. Sonraki adım
 
-Önce ortak execution şablonu ve insan onay sürecini netleştir; ardından GAL-ACC-001–010 etiketlerini insan tarafından onaylanmış referans setine dönüştür. Sonra why_visit ve visitor_tips için GAL-ACC-011–025 senaryolarını bağımsız kaynaklarla yürüt.
+Ortak execution şablonu ve insan onay süreci tanımlandı. GAL-ACC-002–010 için standart senaryo dosyası eklendi; sıradaki adım her bir iddianın referans kararını kullanıcıyla tek tek onaylayıp Gold Label olarak kaydetmek. Ardından why_visit ve visitor_tips için GAL-ACC-011–025 senaryoları bağımsız kaynaklarla yürütülecek.
