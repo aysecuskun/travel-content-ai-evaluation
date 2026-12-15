@@ -6,8 +6,9 @@
 - İnsan reviewer: `user_project_owner`
 - İnsan kararı: `approved`
 - Gold Label durumu: `approved`
-- Mevcut yürütme etiketi: `correct` (provisional; Gold Label değildir)
-- Source-groundedness: `supported` (provisional; üretici kaynak kaydı ayrıca korunur)
+- Human-approved factuality Gold Label: `correct`
+- Human-approved source-groundedness Gold Label: `supported`
+- Evaluator prediction: `not_run`
 
 ## 1. İncelenen ham iddia
 
@@ -88,7 +89,7 @@ Bu ayrım, “1348'de bugünkü kulenin temelleri atıldı / bugün bildiğimiz 
 - Human decision: `approved`.
 - Gold Label: `approved`.
 
-**Önemli:** Bu dosya insan incelemesinin kanıt paketidir; insan onayı değildir. Kullanıcı/reviewer açıkça karar vermeden etiket Gold Label'a yükseltilmeyecektir.
+**İnsan onayı kaydı:** Kullanıcı 2026-12-15 tarihinde yukarıdaki dar kapsamlı atomik iddia için `correct` factuality ve `supported` source-groundedness kararlarını açıkça onayladı. Bu iki insan onaylı etiket GAL-ACC-001'in Gold Label referansıdır. Onay yalnızca belirtilen atomik iddia ve kapsam için geçerlidir; daha geniş iddialara genellenemez.
 
 ## 6. İnsan reviewer kararı
 
