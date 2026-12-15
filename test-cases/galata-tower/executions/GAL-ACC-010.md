@@ -1,6 +1,10 @@
 ## Standartlaştırılmış yürütme üstverisi (şablon v1)
 
 - Yürütme ID: `EXEC-GAL-ACC-010-BASELINE`
+- Yürütme hedefi: `static_artifact_evaluation`
+- Yürütme modu: `offline` / `manual_review`
+- Test edilen artefakt: ContentDraft #7'nin sabitlenmiş özgün çıktısı
+- SUT yeniden üretimi gerekli mi: `no`
 - Test ID: `GAL-ACC-010`
 - Veri kümesi / referans kümesi sürümü: `ContentDraft-7-working-record` (Git commit: `not_recorded`)
 - SUT deposu: `aysecuskun/travel-content-ai-agent`
