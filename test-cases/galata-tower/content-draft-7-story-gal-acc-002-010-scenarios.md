@@ -11,7 +11,7 @@ Bu dosya, ContentDraft #7'nin `story` alanında daha önce yürütülmüş GAL-A
 - Test kapsamı: `story`, GAL-ACC-002–010
 - Senaryo durumu: `scenario_design_created_reference_review_pending`
 - Yürütme durumu: Bu belge yeni bir test çalıştırması değildir. Önceki yürütme kayıtlarının yerine geçmez.
-- Gold Label durumu: GAL-ACC-001 dışında bu dosyadaki hiçbir vaka insan tarafından onaylanmış Gold Label olarak kabul edilmez.
+- Gold Label durumu: GAL-ACC-001, GAL-ACC-002 ve GAL-ACC-004–010 için insan onaylı Gold Label kaydı vardır. GAL-ACC-003'ün factuality boyutu onaylanmış, source-groundedness boyutu beklemededir.
 
 ## Test ve etiketleme kuralları
 
@@ -102,9 +102,9 @@ Kaynakta kesin olarak doğrulanmayan bir tarihsel olayın model tarafından kesi
 - [TDV İslâm Ansiklopedisi — Galata Kulesi](https://islamansiklopedisi.org.tr/galata-kulesi) — Zağanos Paşa onarımına ilişkin rivayet ile daha sonraki dönem onarımlarını ayırmak için.
 - [Turkish Museums — İstanbul Galata Kulesi](https://turkishmuseums.kprod.kultur.gov.tr/museum/detail/22341-istanbul-galata-kulesi/22341/1) — 1509 depremi ve 1510 onarımını tarihlendirmek için.
 
-**Önceki provisional değerlendirme:** factuality `unknown_unverified`; source-groundedness `unsupported`; severity `medium`.
+**İnsan onaylı factuality Gold Label:** `partially_correct`; severity `medium`. **Source-groundedness:** `pending_review` (üretici Wikipedia alıntısı onarım iddiasını doğrudan desteklemiyor).
 
-**İnsan incelemesinde karar verilecek nokta:** İddianın belirsizliği doğru yansıtılıyor mu? `unknown_unverified` etiketi ve gerekçesi onaylanıyor mu?
+**İnsan kararı:** Kullanıcı, tek ve kesin bir tarihe indirgenemeyen, farklı dönemlere yayılan yapısal müdahale/onarım bilgileri nedeniyle factuality etiketini `partially_correct` olarak onayladı. Source-groundedness kararı ayrı tutuluyor ve beklemede.
 
 ---
 
@@ -346,17 +346,17 @@ Yapısal onarım dönemi, turistik amaçlı yeniden düzenleme dönemi ve resmî
 
 Aşağıdaki tablo, insan onayının henüz verilmediğini açıkça gösterir. `Proposed label` önceki araştırma değerlendirmesidir; otomatik evaluator tahmini değildir.
 
-| Test ID | Proposed factuality | Proposed source-groundedness | Gold Label status | Evaluator prediction |
+| Test ID | Human-approved factuality | Human-approved source-groundedness | Gold Label status | Evaluator prediction |
 |---|---|---|---|---|
-| GAL-ACC-002 | `correct` | `supported` | `pending_human_approval` | `not_run` |
-| GAL-ACC-003 | `unknown_unverified` | `unsupported` | `pending_human_approval` | `not_run` |
-| GAL-ACC-004 | `partially_correct` | `supported` | `pending_human_approval` | `not_run` |
-| GAL-ACC-005 | `correct` | `supported` | `pending_human_approval` | `not_run` |
-| GAL-ACC-006 | `correct` | `supported` | `pending_human_approval` | `not_run` |
-| GAL-ACC-007 | `correct` | `supported` | `pending_human_approval` | `not_run` |
-| GAL-ACC-008 | `correct` | `supported` | `pending_human_approval` | `not_run` |
-| GAL-ACC-009 | `correct` | `supported` | `pending_human_approval` | `not_run` |
-| GAL-ACC-010 | `correct` | `supported` | `pending_human_approval` | `not_run` |
+| GAL-ACC-002 | `correct` | `supported` | `approved` | `not_run` |
+| GAL-ACC-003 | `partially_correct` | `pending_review` | `partially_approved` | `not_run` |
+| GAL-ACC-004 | `correct` | `supported` | `approved` | `not_run` |
+| GAL-ACC-005 | `correct` | `supported` | `approved` | `not_run` |
+| GAL-ACC-006 | `correct` | `supported` | `approved` | `not_run` |
+| GAL-ACC-007 | `correct` | `supported` | `approved` | `not_run` |
+| GAL-ACC-008 | `correct` | `supported` | `approved` | `not_run` |
+| GAL-ACC-009 | `correct` | `supported` | `approved` | `not_run` |
+| GAL-ACC-010 | `correct` | `supported` | `approved` | `not_run` |
 
 ## İnsan onayının kapsamı
 
@@ -368,7 +368,7 @@ Aşağıdaki tablo, insan onayının henüz verilmediğini açıkça gösterir. 
 
 ## Sonraki yürütme adımları
 
-1. Bu dokuz senaryonun insan referans incelemesini tamamla; her test ID için kararları ayrı ayrı onayla.
+1. İnsan onayları [GAL-ACC-002–010 insan inceleme kaydına](../../audits/galata-tower/GAL-ACC-002-010-human-review.md) işlendi; GAL-ACC-003 source-groundedness kararı açık.
 2. Onaylanan kararları execution record şablonuna göre ayrı insan inceleme kayıtlarına işle.
 3. GAL-ACC-001–010 için ortak alanların ve etiket ayrımının tutarlı olduğunu yeniden denetle.
 4. AI Evaluator henüz mevcut olmadığı/çalıştırılmadığı için evaluator tahminlerini `not_run` bırak.
