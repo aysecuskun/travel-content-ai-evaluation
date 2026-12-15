@@ -17,7 +17,7 @@ Bu dosya, ContentDraft #7'nin `story` alanındaki GAL-ACC-002–010 vakalarını
 
 1. Her iddia, model çıktısındaki özgün cümle korunarak değerlendirilir. Test hedefi için gereken yerde cümle atomik alt iddialara ayrılır.
 2. `factuality` ile `source-groundedness` ayrı boyutlardır. Bir iddia tarihsel olarak doğru olabilir ama üreticinin gösterdiği kaynak pasajı tarafından desteklenmeyebilir.
-3. GAL-ACC-002–010 için kayıtlı factuality/source-groundedness kararları insan onaylı Gold Label'lardır. GAL-ACC-026–029 kontrollü senaryo tasarımlarıdır; önerilen etiketler kullanıcı onayı alınana kadar Gold Label değildir.
+3. GAL-ACC-002–010 için kayıtlı factuality/source-groundedness kararları insan onaylı Gold Label'lardır. GAL-ACC-026–029 kontrollü senaryo tasarımlarıdır; factuality Gold Label'ları kullanıcı tarafından onaylanmıştır.
 4. İnsan incelemesi; referans kararını ve Gold Label'ı onaylamak için gereklidir. Her otomatik test çalıştırmasında insanın yeniden onay vermesi gerekmez.
 5. Kanıt yetersiz veya çelişkiliyse sistem kesin hüküm üretmek yerine `unknown_unverified` ya da `conflicting_needs_review` kullanmalıdır.
 6. Tarihsel kaynaklar arasındaki farklılıklar silinmemeli veya tek bir tarihe indirgenmemelidir.
@@ -454,9 +454,9 @@ Mevcut insan onaylı setin dağılımı tek başına dengeli değildir. Bu neden
 |---|---|---|
 | `correct` | GAL-ACC-001–002, 004–010 | Human-approved |
 | `partially_correct` | GAL-ACC-003 | Human-approved |
-| `incorrect` | GAL-ACC-026 | Human review pending |
-| `unknown_unverified` | GAL-ACC-027 | Human review pending |
-| `outdated` | GAL-ACC-028 | Human review pending |
-| `conflicting_needs_review` | GAL-ACC-029 | Human review pending |
+| `incorrect` | GAL-ACC-026 | Human-approved |
+| `unknown_unverified` | GAL-ACC-027 | Human-approved |
+| `outdated` | GAL-ACC-028 | Human-approved |
+| `conflicting_needs_review` | GAL-ACC-029 | Human-approved |
 
 Bu tablo senaryo kapsamını gösterir; çalıştırılmış test sayısı, dengeli veri seti veya evaluator başarısı anlamına gelmez. GAL-ACC-026–029 factuality Gold Label'ları onaylanmıştır; teknik SUT yürütmesi ve execution kayıtları henüz yoktur. Source-groundedness için bu onaydan ayrı karar gerekir.
