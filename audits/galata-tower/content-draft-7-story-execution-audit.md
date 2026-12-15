@@ -38,7 +38,7 @@ Bu tablo, insan onaylarının güncel envanteridir. GAL-ACC-001, GAL-ACC-002 ve 
 ### 2.2. Human review ve Gold Label ayrımı
 
 - GAL-ACC-003–010 kayıtlarındaki eski review_required notları, 2026-12-15 tarihli insan inceleme kararıyla güncellendi; GAL-ACC-003 source-groundedness boyutu açık kaldı.
-- Bu nedenle mevcut factuality etiketleri, araştırmayla gerekçelendirilmiş ilk kararlar olsa da insan tarafından onaylanmış Gold Label olarak sunulmamalı.
+- İnsan onayları GAL-ACC-001, GAL-ACC-002 ve GAL-ACC-004–010 için iki değerlendirme boyutunu kapsar. GAL-ACC-003 yalnızca factuality boyutunda onaylıdır; source-groundedness için üretici Wikipedia alıntısının tam metni ve iddiayla ilişkisi ayrıca incelenmelidir.
 - İnsan inceleme kararları ayrı Gold Label kayıtlarında tutuluyor; ortak execution record şablonuna uygulama hâlâ gerekli.
 - AI Evaluator henüz bu kayıtlar üzerinde çalıştırılmış olarak raporlanmamalı. Mevcut çalışma insan destekli Content Evaluation'dır.
 
@@ -60,7 +60,7 @@ Bu tablo, insan onaylarının güncel envanteridir. GAL-ACC-001, GAL-ACC-002 ve 
 ## 3. Audit sonrası gerekli düzeltmeler
 
 - [x] Ortak execution record şablonu oluşturuldu: [execution-record-template.md](https://github.com/aysecuskun/travel-content-ai-evaluation/blob/master/templates/execution-record-template.md). GAL-ACC-001–010 kayıtlarına uygulama henüz bekliyor.
-- [x] GAL-ACC-002–010 için atomik hedefleri, kabul kriterlerini, referans başlangıçlarını ve insan onay kuyruğunu içeren standart test senaryosu dosyası oluşturuldu: [content-draft-7-story-gal-acc-002-010-scenarios.md](https://github.com/aysecuskun/travel-content-ai-evaluation/blob/master/test-cases/galata-tower/content-draft-7-story-gal-acc-002-010-scenarios.md). Senaryo tasarımı tamamlandı; Gold Label onayları bekliyor.
+- [x] GAL-ACC-002–010 için atomik hedefleri, kabul kriterlerini ve referans başlangıçlarını içeren standart test senaryosu dosyası oluşturuldu: [content-draft-7-story-gal-acc-002-010-scenarios.md](https://github.com/aysecuskun/travel-content-ai-evaluation/blob/master/test-cases/galata-tower/content-draft-7-story-gal-acc-002-010-scenarios.md). GAL-ACC-002 ve GAL-ACC-004–010 iki boyutta; GAL-ACC-003 factuality boyutunda insan onaylıdır.
 - [ ] GAL-ACC-001–002 için yürütme tarihi bulunabiliyorsa kanıtla kaydet; bulunamıyorsa not_recorded bırak.
 - [x] GAL-ACC-001 için kaynak karşılaştırması ve insan karar formu oluşturuldu; kullanıcı 2026-12-15 tarihinde factuality=`correct` ve source-groundedness=`supported` kararlarını Gold Label olarak onayladı.
 - [ ] On kaydın tamamında evaluator_type, human_reviewer, human_review_status ve gold_label_status alanlarını birbirinden ayır.
@@ -80,12 +80,12 @@ Gerekçe:
 - On senaryonun tamamı için execution kaydı mevcut.
 - Kayıtlar önemli kaynak ve gerekçe bilgileri içeriyor.
 - Ancak kayıt şablonları tam tutarlı değil; ilk iki kayıtta tarih/insan onayı alanları açık değil.
-- Birden çok kayıtta insan incelemesi bekleniyor.
-- Etiketler henüz Gold Label olarak sabitlenmemiş.
+- GAL-ACC-003 source-groundedness kararı ve bazı kayıtların standart execution record alanlarına taşınması bekleniyor.
+- Evaluator tahminleri henüz çalıştırılmadı; insan Gold Label'ları ile karşılaştırma yapılmadı.
 - AI Evaluator güvenilirliği henüz test edilmemiş.
 
 Bu nedenle story için 10/10 execution kaydı bulunması, Issue #1'in veya AI Evaluator testlerinin tamamlandığı anlamına gelmez.
 
 ## 5. Sonraki adım
 
-Ortak execution şablonu ve insan onay süreci tanımlandı. GAL-ACC-002–010 için standart senaryo dosyası ve insan karar kaydı eklendi; GAL-ACC-003 source-groundedness kararı ile tüm story execution kayıtlarının ortak şablona taşınması sıradaki işlerdir. Ardından GAL-ACC-003 source-groundedness kararı ve ortak execution kayıt standardizasyonu tamamlanacak; why_visit ve visitor_tips için GAL-ACC-011–025 senaryoları bağımsız kaynaklarla yürütülecek.
+Ortak execution şablonu ve insan onay süreci tanımlandı. GAL-ACC-001–002 ve GAL-ACC-004–010 için insan onaylı Gold Label'lar kaydedildi. Sıradaki işler: GAL-ACC-003 source-groundedness kararını tamamlamak, GAL-ACC-001–010 kayıtlarını ortak execution şablonuna taşımak ve ardından why_visit / visitor_tips senaryolarını bağımsız kaynaklarla doğrulayıp yürütmek.
