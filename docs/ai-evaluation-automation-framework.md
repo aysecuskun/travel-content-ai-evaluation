@@ -5,6 +5,7 @@
 - İlk pilot: Galata Kulesi / Travel Content AI Agent / Issue #1
 - İlgili belgeler:
   - `docs/evaluator-design-specification.md` — AI Evaluator bileşeninin teknik şartnamesi
+  - `docs/orchestrator-state-machine-and-data-contracts.md` — Orchestrator durum makinesi, geçiş kuralları ve veri sözleşmeleri
   - `EVALUATION_STANDARD.md` — değerlendirme ilkeleri ve ortak terminoloji
 - Temel ilke: Framework, Evaluator'dan daha geniştir. Evaluator bu sistemin yalnızca bir karar bileşenidir.
 
