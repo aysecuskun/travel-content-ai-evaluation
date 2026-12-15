@@ -2,16 +2,35 @@
   "evaluation_id": "EVAL-DEMO-001",
   "dataset_revision": "dataset-v1",
   "policy_version": "factuality-policy-v1",
-  "execution_plan": {"evaluator_execution": true, "sut_generation": false},
-  "runtime": {"evaluator_version": "0.1.0", "prompt_version": "factuality-v1", "max_retries": 2, "timeout_seconds": 30},
+  "execution_plan": {
+    "static_artifact_evaluation": false,
+    "sut_generation": false,
+    "evaluator_execution": true,
+    "human_review": true,
+    "deterministic_validation": false
+  },
+  "runtime": {
+    "evaluator_version": "0.1.0",
+    "prompt_version": "factuality-v1",
+    "max_retries": 2,
+    "timeout_seconds": 30
+  },
   "scenarios": [{
     "test_id": "TEST-001",
     "execution_mode": "evaluator_execution",
     "artifact_ref": "content-draft-7",
-    "artifact_hash": "sha256:replace-with-real-hash",
-    "evidence": [{"evidence_id": "EVID-001", "content_hash": "sha256:replace-with-real-hash"}],
+    "artifact_content": "Example artifact content for readiness validation.",
+    "artifact_hash": "sha256:f2bc1f23877917530a44ae0f23dafde5bb82c2b78b1e731c1c735819d321d0b3",
+    "evidence": [{
+      "evidence_id": "EVID-001",
+      "content": "Example evidence content supporting the sample claim.",
+      "content_hash": "sha256:3e9420b9f0c2b412e4f491d100c1091c26ff4cb395d4b81cf5d47855042662be"
+    }],
     "human_approval_required": true,
     "gold_label_status": "approved",
-    "evaluator_input": {"claim": "Example claim; replace with a real test claim."}
+    "evaluator_input": {
+      "claim": "Example claim; replace with a real test claim.",
+      "evidence_ids": ["EVID-001"]
+    }
   }]
 }
