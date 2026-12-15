@@ -59,7 +59,7 @@ Bu tablo, mevcut yürütme kayıtlarında yazılı olan kararların envanteridir
 
 ## 3. Audit sonrası gerekli düzeltmeler
 
-- [ ] Ortak execution record şablonu tanımla ve GAL-ACC-001–010 kayıtlarına uygula.
+- [x] Ortak execution record şablonu oluşturuldu: [execution-record-template.md](https://github.com/aysecuskun/travel-content-ai-evaluation/blob/master/templates/execution-record-template.md). GAL-ACC-001–010 kayıtlarına uygulama henüz bekliyor.
 - [ ] GAL-ACC-001–002 için yürütme tarihi bulunabiliyorsa kanıtla kaydet; bulunamıyorsa not_recorded bırak.
 - [ ] On kaydın tamamında evaluator_type, human_reviewer, human_review_status ve gold_label_status alanlarını birbirinden ayır.
 - [ ] İnsan tarafından onaylanan factuality etiketlerini ayrı Gold Label alanına aktar; onaylanmayanları provisional tut.
