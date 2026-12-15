@@ -4,6 +4,10 @@
 
 ## 1. Çalıştırma üstverisi
 
+- Yürütme hedefi: `SUT_generation` / `static_artifact_evaluation` / `EUT_evaluation` / `other`
+- Yürütme modu: `live` / `offline` / `replay` / `manual_review`
+- Test edilen artefakt: özgün SUT çıktısı / sabit test girdisi / evaluator girdisi
+
 - Yürütme ID:
 - Test ID:
 - Veri kümesi / referans kümesi sürümü:
@@ -17,6 +21,7 @@
 - Değerlendirici türü: `human` / `automated` / `LLM_assisted` / `hybrid`
 - Değerlendirici adı/sürümü:
 - Yürütme durumu: `executed` / `blocked` / `error` / `not_run`
+- SUT üretim çalıştırması bu test için gerekli mi: `yes` / `no` / `not_applicable`
 
 ## 2. Girdi ve ham çıktı
 
@@ -87,6 +92,8 @@ Her atomik iddia veya davranış için 3. bölümü tekrarlayın.
 - Çözümlenmemiş inceleme maddeleri:
 - Özet gerekçe:
 - Sınırlamalar:
+
+**Yürütme türlerini karıştırmayın:** Önceden üretilmiş ve değişmez biçimde kaydedilmiş bir ContentDraft'ın çevrimdışı factuality incelemesi, `static_artifact_evaluation` olarak kaydedilir; bu yeni bir SUT üretim çalıştırması değildir. Kontrollü evaluator girdileri `EUT_evaluation` kapsamında yürütülür. SUT yeniden üretimi yalnızca senaryonun amacı yeni üretim davranışını test etmekse gerekir.
 
 Teknik yürütmenin tamamlanması ile değerlendirmenin başarılı olması farklı şeylerdir. Teknik olarak tamamlanan bir çalıştırma yine de FAIL veya NEEDS_REVIEW sonucu alabilir.
 
