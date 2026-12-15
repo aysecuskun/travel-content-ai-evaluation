@@ -57,3 +57,16 @@ Kullanıcı, GAL-ACC-012 için önerilen `conflicting_needs_review` factuality e
 Kullanıcı, GAL-ACC-016 için önerilen `unknown_unverified` factuality etiketini açıkça onayladı. Gold Label durumu `approved` olarak güncellendi. Gerekçe, geçmişteki sergi içeriği ile 2026'daki güncel müze düzeninin mevcut referanslarla kesin biçimde eşleştirilememesidir. Bu etiket iddianın yanlışlığını değil, doğrulanamama durumunu ifade eder. Onay source-groundedness kapsamına girmez.
 
 **Güncel kapsam:** GAL-ACC-011–025 içinde 12 onaylı Gold Label vardır (011, 012, 013, 014, 015, 016, 017, 019, 020, 021, 022, 024). İnsan incelemesi bekleyen üç vaka GAL-ACC-018, GAL-ACC-023 ve GAL-ACC-025'tir. Teknik SUT yürütmeleri ve execution kayıtları tamamlanmadı; AI Evaluator `not_run` durumundadır.
+
+
+## Toplu kullanıcı Gold Label onayı — GAL-ACC-018, GAL-ACC-023 ve GAL-ACC-025 (2026-12-15)
+
+Kullanıcı, aşağıdaki üç factuality Gold Label kararını birlikte açıkça onayladı:
+
+| Test ID | Gold Label | Karar gerekçesi |
+|---|---|---|
+| GAL-ACC-018 | `partially_correct` | 7. kattaki dürbün bilgisi doğrulanır; geçici sergi alanının katı konusunda kaynak uyuşmazlığı vardır. |
+| GAL-ACC-023 | `partially_correct` | GAL-ACC-018 ile aynı birleşik iddia; ortak Ground Truth kullanılır ve bağımsız örnek sayısı artırılmaz. Issue #3 tutarlılık testiyle de ilişkilidir. |
+| GAL-ACC-025 | `unknown_unverified` | Üretim anındaki kaynak revizyonu saklanmadığı için tarihsel kaynak içeriği kesinleştirilemez. |
+
+Bu kararlarla GAL-ACC-011–025 aralığındaki 15 senaryonun tamamı kullanıcı onaylı factuality Gold Label'a sahiptir. Onay source-groundedness kapsamına girmez. Teknik SUT yürütmesi, execution kayıtları ve AI Evaluator karşılaştırması tamamlanmamıştır.
