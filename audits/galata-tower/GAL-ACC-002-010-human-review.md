@@ -1,7 +1,7 @@
 # GAL-ACC-002–010 — İnsan incelemesi ve Gold Label kararları
 
 - İnceleme tarihi: 2026-12-15
-- Reviewer: `user_project_owner`
+- İnceleyen: `user_project_owner`
 - İnceleme türü: Kullanıcı tarafından yapılan referans etiketi onayı
 - İçerik: ContentDraft #7 — `story`
 - Model/prompt: `gpt-6-luna` / `content-v4`
