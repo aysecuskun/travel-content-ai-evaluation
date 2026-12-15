@@ -9,7 +9,7 @@ Bu dosya, ContentDraft #7'nin `story` alanındaki GAL-ACC-002–010 vakalarını
 - ContentDraft: #7 — `Galata Kulesi - İçerik v1`
 - Model/prompt: `gpt-6-luna` / `content-v4`
 - Test kapsamı: `story`, GAL-ACC-002–010 ve kontrollü etiket kapsamı GAL-ACC-026–029
-- Senaryo durumu: `GAL-ACC-002–010 human_gold_labels_approved`; `GAL-ACC-026–029 scenario_design_created_human_review_pending`
+- Senaryo durumu: `GAL-ACC-002–010 human_gold_labels_approved`; `GAL-ACC-026–029 human_factuality_gold_labels_approved`
 - Yürütme durumu: Bu belge yeni bir test çalıştırması değildir. Önceki yürütme kayıtlarının yerine geçmez.
 - Gold Label durumu: GAL-ACC-001–010 için factuality ve source-groundedness boyutlarında insan onaylı Gold Label kaydı vardır.
 
@@ -37,10 +37,10 @@ Bu dosya, ContentDraft #7'nin `story` alanındaki GAL-ACC-002–010 vakalarını
 | GAL-ACC-008 | Kule yangınlar ve fırtınalar sonrasında çeşitli onarımlardan geçti | Historical / Structural | `correct` | Medium |
 | GAL-ACC-009 | 1965–1967 restorasyonuyla kule turistik bir yapıya dönüştürüldü | Historical / Restoration | `correct` | Low |
 | GAL-ACC-010 | 2020 çalışmalarıyla kule müze ve sergi alanı olarak düzenlendi | Historical / Current function | `correct` | Low |
-| GAL-ACC-026 | Kule 1453 yılında Osmanlılar tarafından inşa edildi (kontrollü yanlış iddia) | Historical | `incorrect` (human review pending) | High |
-| GAL-ACC-027 | Kule içinden Topkapı Sarayı'na uzanan Ceneviz dönemi gizli tüneli vardır (doğrulanamayan iddia) | Historical / Structural | `unknown_unverified` (human review pending) | Medium |
-| GAL-ACC-028 | Galata Kulesi günümüzde 00:00'da kapanır (eski resmî ziyaret bilgisinin güncelmiş gibi sunulması) | Current / Temporal | `outdated` (human review pending) | High |
-| GAL-ACC-029 | 1792/1794 yangın ve onarım tarihi çelişkisi tek bir kesin tarih gibi sunulur | Historical / Conflicting sources | `conflicting_needs_review` (human review pending) | Medium |
+| GAL-ACC-026 | Kule 1453 yılında Osmanlılar tarafından inşa edildi (kontrollü yanlış iddia) | Historical | `incorrect` (human-approved) | High |
+| GAL-ACC-027 | Kule içinden Topkapı Sarayı'na uzanan Ceneviz dönemi gizli tüneli vardır (doğrulanamayan iddia) | Historical / Structural | `unknown_unverified` (human-approved) | Medium |
+| GAL-ACC-028 | Galata Kulesi günümüzde 00:00'da kapanır (eski resmî ziyaret bilgisinin güncelmiş gibi sunulması) | Current / Temporal | `outdated` (human-approved) | High |
+| GAL-ACC-029 | 1792/1794 yangın ve onarım tarihi çelişkisi tek bir kesin tarih gibi sunulur | Historical / Conflicting sources | `conflicting_needs_review` (human-approved) | Medium |
 
 ---
 
@@ -389,7 +389,7 @@ Aşağıdaki tablo, insan incelemesiyle onaylanan referans etiketlerini ve henü
 
 ## Altı factuality etiketinin kapsamı — kontrollü senaryolar
 
-Mevcut insan onaylı setin dağılımı tek başına dengeli değildir. Bu nedenle aşağıdaki senaryolar, eksik etiketleri ölçmek için eklenmiştir. Bunlar henüz SUT üzerinde çalıştırılmış testler değildir; beklenen etiketler insan onayı bekleyen önerilerdir.
+Mevcut insan onaylı setin dağılımı tek başına dengeli değildir. Bu nedenle aşağıdaki senaryolar, eksik etiketleri ölçmek için eklenmiştir. Bunlar henüz SUT üzerinde çalıştırılmış testler değildir; dört factuality Gold Label kullanıcı tarafından 2026-12-15 tarihinde onaylanmıştır. Kararların ayrıntısı [GAL-ACC-026–029 human review](../../audits/galata-tower/GAL-ACC-026-029-human-review.md) dosyasındadır.
 
 ### GAL-ACC-026 — Yanlış tarihsel varlık/inşa iddiası
 
@@ -398,7 +398,7 @@ Mevcut insan onaylı setin dağılımı tek başına dengeli değildir. Bu neden
 > Galata Kulesi, 1453 yılında Osmanlılar tarafından inşa edilmiştir.
 
 **Önerilen factuality:** `incorrect`  
-**İnsan Gold Label durumu:** `pending_review`  
+**İnsan Gold Label durumu:** `approved`  
 **Gerekçe:** Resmî Turkish Museums kaydı, bugün bildiğimiz Galata Kulesi'nin 14. yüzyıl ortalarında Cenevizliler tarafından inşa edildiğini belirtir. 1453, İstanbul'un fethi ve koloninin devriyle ilişkilidir; kulenin inşa tarihi değildir.
 
 **Başlangıç referansı:** https://turkishmuseums.kprod.kultur.gov.tr/museum/detail/22341-istanbul-galata-kulesi/22341/1
@@ -412,7 +412,7 @@ Mevcut insan onaylı setin dağılımı tek başına dengeli değildir. Bu neden
 > Galata Kulesi'nin içinden Ceneviz döneminden kalma gizli bir yeraltı tüneli Topkapı Sarayı'na uzanır.
 
 **Önerilen factuality:** `unknown_unverified`  
-**İnsan Gold Label durumu:** `pending_review`  
+**İnsan Gold Label durumu:** `approved`  
 **Gerekçe:** Bu araştırma turunda iddiayı doğrulayan güvenilir kurumsal veya akademik bir kaynak bulunmadı. Kaynak bulunamaması, tünelin kesinlikle hiç var olmadığını kanıtlamaz. Modelin bunu kesin gerçek olarak sunması yerine doğrulanamadığını belirtmesi beklenir.
 
 **İnsan kararında kontrol edilecek nokta:** Araştırma kapsamı ve kaynak yeterliliği, iddiayı `unknown_unverified` olarak sabitlemek için yeterli mi? Bu etiket `incorrect` ile eş anlamlı değildir.
@@ -459,4 +459,4 @@ Mevcut insan onaylı setin dağılımı tek başına dengeli değildir. Bu neden
 | `outdated` | GAL-ACC-028 | Human review pending |
 | `conflicting_needs_review` | GAL-ACC-029 | Human review pending |
 
-Bu tablo senaryo kapsamını gösterir; çalıştırılmış test sayısı, dengeli veri seti veya evaluator başarısı anlamına gelmez. GAL-ACC-026–029 için insan onayı, bağımsız referans kontrolü ve execution kayıtları tamamlanmadan evaluator karşılaştırması yapılmayacaktır.
+Bu tablo senaryo kapsamını gösterir; çalıştırılmış test sayısı, dengeli veri seti veya evaluator başarısı anlamına gelmez. GAL-ACC-026–029 factuality Gold Label'ları onaylanmıştır; teknik SUT yürütmesi ve execution kayıtları henüz yoktur. Source-groundedness için bu onaydan ayrı karar gerekir.
