@@ -154,10 +154,15 @@ Kullanıcı, insan incelemesi gerektirmeyen senaryoların önerilen factuality e
 
 Aşağıdaki beş vaka, insan incelemesi gerektirdiği için bu toplu onayın dışında bırakılmıştır; önerilen etiketleri Gold Label değildir:
 
-- GAL-ACC-012: `conflicting_needs_review`
 - GAL-ACC-016: `unknown_unverified`
 - GAL-ACC-018: `partially_correct`
 - GAL-ACC-023: `partially_correct` (GAL-ACC-018 ile ortak Ground Truth)
 - GAL-ACC-025: `unknown_unverified`
 
 Bu onay yalnızca factuality etiketlerini kapsar; source-groundedness onayı değildir. GAL-ACC-019/024 ve GAL-ACC-018/023 tekrarları bağımsız factuality örnek sayısını artırmaz. Teknik SUT yürütmesi, execution kayıtları ve AI Evaluator karşılaştırması henüz yapılmamıştır.
+
+
+### Ek insan Gold Label onayı — GAL-ACC-012 (2026-12-15)
+
+Kullanıcı, Galata Kulesi'nin 62,59 m yüksekliği iddiası için kaynakların ölçüm referans noktaları arasındaki uyuşmazlık nedeniyle önerilen `conflicting_needs_review` factuality etiketini açıkça onayladı. Bu karar GAL-ACC-012'nin Gold Label'ını sabitler. Bu etiket, ölçümün kendisi hakkında tek bir kesin yükseklik hükmü değildir; referans tanımlarının çelişkili olduğunu ve kararın bu bağlamla raporlanması gerektiğini belirtir.
+
