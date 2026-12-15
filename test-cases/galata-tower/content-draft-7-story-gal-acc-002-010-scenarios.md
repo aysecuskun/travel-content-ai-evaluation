@@ -342,9 +342,9 @@ Yapısal onarım dönemi, turistik amaçlı yeniden düzenleme dönemi ve resmî
 
 ---
 
-## Gold Label ve insan inceleme kuyruğu
+## Gold Label ve evaluator durumu
 
-Aşağıdaki tablo, insan onayının henüz verilmediğini açıkça gösterir. `Proposed label` önceki araştırma değerlendirmesidir; otomatik evaluator tahmini değildir.
+Aşağıdaki tablo, insan incelemesiyle onaylanan referans etiketlerini ve henüz çalıştırılmamış evaluator tahminlerini gösterir. GAL-ACC-003 için source-groundedness kararı açık kaldığından Gold Label kısmen onaylıdır.
 
 | Test ID | Human-approved factuality | Human-approved source-groundedness | Gold Label status | Evaluator prediction |
 |---|---|---|---|---|
@@ -360,16 +360,15 @@ Aşağıdaki tablo, insan onayının henüz verilmediğini açıkça gösterir. 
 
 ## İnsan onayının kapsamı
 
-- İnsan onayı, referans etiketini Gold Label olarak sabitlemek için gereklidir.
-- İnsan onayı, her otomatik evaluator çalıştırmasında yeniden istenmez.
+- İnsan onayı, referans etiketini Gold Label olarak sabitlemek için gereklidir; her otomatik evaluator çalıştırmasında yeniden istenmez.
 - Kanıt çelişkili/yetersizse veya evaluator güvenli karar veremiyorsa vaka ayrıca `human_review` rotasına alınır.
-- İnsan onayından önce `proposed` etiketler yalnızca geçici referans kararıdır.
-- Kullanıcı onayı geldikten sonra ilgili test ID için ayrı bir human-review kaydı oluşturulur/güncellenir; onay tarihi, reviewer, factuality etiketi, source-groundedness etiketi ve gerekçe kaydedilir.
+- Onaylanan etiketler [GAL-ACC-002–010 insan inceleme kaydında](../../audits/galata-tower/GAL-ACC-002-010-human-review.md) ve GAL-ACC-001 için ayrı inceleme dosyasında tutulur.
+- GAL-ACC-003 source-groundedness kararı açık olduğundan bu vaka için `partially_approved` durumu korunur.
 
 ## Sonraki yürütme adımları
 
 1. İnsan onayları [GAL-ACC-002–010 insan inceleme kaydına](../../audits/galata-tower/GAL-ACC-002-010-human-review.md) işlendi; GAL-ACC-003 source-groundedness kararı açık.
-2. Onaylanan kararları execution record şablonuna göre ayrı insan inceleme kayıtlarına işle.
+2. Onaylanan kararları execution record şablonuna göre standart execution kayıtlarına aktar.
 3. GAL-ACC-001–010 için ortak alanların ve etiket ayrımının tutarlı olduğunu yeniden denetle.
 4. AI Evaluator henüz mevcut olmadığı/çalıştırılmadığı için evaluator tahminlerini `not_run` bırak.
 5. Otomatik evaluator hazır olduğunda aynı sabit Gold Label seti üzerinde çalıştır ve insan-evaluator uyumunu ölç.
@@ -379,4 +378,4 @@ Aşağıdaki tablo, insan onayının henüz verilmediğini açıkça gösterir. 
 - Bu senaryo dosyası, önceki yürütmelerin ham loglarını veya ContentDraft'ın kendisini yeniden çalıştırmaz.
 - Başlangıç referansları araştırma için yönlendiricidir; her referansın ilgili pasajı, yayıncı/yazar bilgisi ve erişim tarihi execution kaydında ayrıca saklanmalıdır.
 - Producer-source-groundedness denetiminde ContentDraft #7 input kaydındaki üretici kaynak alıntısı esas alınır. Bağımsız Ground Truth kaynakları, üreticinin hangi kaynağa dayandığını tek başına kanıtlamaz.
-- Özellikle GAL-ACC-003, GAL-ACC-004 ve GAL-ACC-008 için insan onayı öncesinde belirsizlik/kapsam notları korunmalıdır.
+- GAL-ACC-003, GAL-ACC-004 ve GAL-ACC-008 için insan incelemesinde belirlenen belirsizlik/kapsam nüansları, onaylanmış etiketler korunarak test açıklamalarında tutulmalıdır.
