@@ -62,7 +62,7 @@ def test_missing_artifact_hash_blocks_package():
 
 def test_evidence_without_hash_is_rejected():
     package = valid_package(); package["scenarios"][0]["evidence"][0]["content_hash"] = ""
-    assert "EVIDENCE_HASH_MISMATCH" in codes(validate_evaluation_package(package))
+    assert "EVIDENCE_HASH_MISSING" in codes(validate_evaluation_package(package))
 
 
 def test_evidence_gap_requires_explicit_policy():
