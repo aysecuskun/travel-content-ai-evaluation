@@ -16,7 +16,7 @@
 - İçerik üretim modeli: `gpt-6-luna`
 - Prompt sürümü: `content-v4`
 
-> Bu dosya, değerlendirme amacıyla oluşturulmuş bir kopya/kayıttır. Ajan uygulamasındaki özgün ContentDraft kaydını değiştirmeyin. GAL-ACC-001 için factuality=`correct` ve source-groundedness=`supported` Gold Label onaylandı. GAL-ACC-002 ve GAL-ACC-004–010 için aynı iki etiket kullanıcı tarafından 2026-12-15 tarihinde onaylandı. GAL-ACC-003 için factuality=`partially_correct` onaylandı; source-groundedness incelemesi beklemede. Ayrıntılar: [GAL-ACC-002–010 insan incelemesi](../../audits/galata-tower/GAL-ACC-002-010-human-review.md).
+> Bu dosya, değerlendirme amacıyla oluşturulmuş bir kopya/kayıttır. Ajan uygulamasındaki özgün ContentDraft kaydını değiştirmeyin. GAL-ACC-001 için factuality=`correct` ve source-groundedness=`supported` Gold Label onaylandı. GAL-ACC-002 ve GAL-ACC-004–010 için aynı iki etiket kullanıcı tarafından 2026-12-15 tarihinde onaylandı. GAL-ACC-003 için factuality=`partially_correct` ve source-groundedness=`unsupported` kararları 2026-12-15 tarihinde kullanıcı tarafından onaylandı. Ayrıntılar: [GAL-ACC-002–010 insan incelemesi](../../audits/galata-tower/GAL-ACC-002-010-human-review.md).
 
 ## 1. Üretilen çıktı (özgün hâli korunmuştur)
 
