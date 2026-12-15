@@ -23,7 +23,7 @@ Böylece önceki kayıtlardaki “SUT teknik execution” eksikliği, sabit arte
 | Test ID aralığı | Senaryo / Gold Label | Mevcut kayıt durumu | Eksik |
 |---|---|---|---|
 | GAL-ACC-001–010 | ContentDraft #7 `story`; insan factuality ve source-groundedness kararları onaylı | 10 execution dosyası mevcut; manuel inceleme kanıtı mevcut | Yürütme türü ve eski durum alanlarının tutarlılığı; evaluator tahminleri `not_run` |
-| GAL-ACC-011–025 | ContentDraft #7 `why_visit` / `visitor_tips`; 15 factuality Gold Label onaylı | Senaryo, bağımsız Ground Truth araştırması ve toplu insan onayı mevcut | 15 ayrı execution kaydı henüz yok; source-groundedness bu Issue kapsamı dışında/ayrı |
+| GAL-ACC-011–025 | ContentDraft #7 `why_visit` / `visitor_tips`; 15 factuality Gold Label onaylı | 15 ayrı `static_artifact_evaluation` kaydı oluşturuldu; insan incelemesi ve Gold Label kararı kaydedildi | EUT tahmini `not_run`; source-groundedness Issue #2'de ayrı |
 | GAL-ACC-026–029 | Kontrollü evaluator challenge vakaları; 4 factuality Gold Label onaylı | Senaryo ve insan inceleme kaydı mevcut | 4 ayrı yürütme kaydı henüz yok; EUT tahminleri `not_run` |
 
 Toplam: 29 senaryo tanımlı ve factuality Gold Label'ları insan tarafından onaylıdır. Bu sayı, 29 otomatik evaluator yürütmesi veya 29 SUT yeniden üretim çalıştırması yapıldığı anlamına gelmez.
@@ -42,8 +42,8 @@ Toplam: 29 senaryo tanımlı ve factuality Gold Label'ları insan tarafından on
 - [x] GAL-ACC-002 kaydındaki eski `executed` ifadesi sabit artefaktın insan incelemesi olarak açıklandı.
 - [x] Execution şablonuna `execution_target` ve `execution_mode` ayrımı eklendi.
 - [x] Şablonda sabit artefaktın çevrimdışı değerlendirilmesinin yeni SUT üretim çağrısı olmadığı açıklandı.
-- [ ] GAL-ACC-003–010 kayıtlarının aynı yürütme terminolojisiyle son kez tutarlılık kontrolü.
-- [ ] GAL-ACC-011–025 için 15 ayrı `static_artifact_evaluation` kaydı oluşturulması.
+- [x] GAL-ACC-001–010 kayıtlarına `static_artifact_evaluation` hedefi ve `offline` / `manual_review` modu eklendi; teknik SUT çalıştırması `not_recorded` olarak ayrı tutuldu.
+- [x] GAL-ACC-011–025 için 15 ayrı `static_artifact_evaluation` kaydı oluşturuldu; insan Gold Label'ları ve kaynak sınırlamaları kaydedildi.
 - [ ] GAL-ACC-026–029 için dört ayrı kontrollü `EUT_evaluation` test girdisi/yürütme kaydı hazırlanması.
 - [ ] AI Evaluator çalıştırması; bu adım ancak tüm test kayıtları ve gerekli kanıtlar tamamlandıktan sonra yapılır.
 - [ ] EUT raporu, metrikler ve Issue kapanış kontrolü.
@@ -65,6 +65,11 @@ Toplam: 29 senaryo tanımlı ve factuality Gold Label'ları insan tarafından on
 - GAL-ACC-025'in üretim anındaki kaynak revizyonu kaydedilmediğinden `unknown_unverified` kararı bu sınırlamayla birlikte tutulmalıdır.
 - AI Evaluator henüz çalıştırılmadı; bu aşamada evaluator başarısı veya SUT pass oranı raporlanamaz.
 
-## 7. Sonuç
+## 7. Güncel ilerleme ve sonuç
 
-Issue #1'in senaryo ve factuality Gold Label hazırlığı tamamlanmıştır. Ancak execution kayıtları GAL-ACC-011–029 için eksiktir ve hiçbir AI Evaluator tahmini mevcut değildir. Bu nedenle Issue açık kalmalıdır.
+- GAL-ACC-001–010: 10 mevcut kayıt, sabit artefakt insan değerlendirmesi olarak standardize edildi.
+- GAL-ACC-011–025: 15 ayrı `static_artifact_evaluation` kaydı oluşturuldu.
+- GAL-ACC-026–029: Kontrollü evaluator challenge senaryoları ve Gold Label'lar mevcut; EUT yürütme kaydı/çıktısı henüz yok.
+- AI Evaluator: tüm vakalarda `not_run`.
+
+Böylece ContentDraft #7'nin özgün 25 iddiası için insan destekli factuality değerlendirmesi ve ayrı kayıtlar mevcuttur. Bu, AI Evaluator performansının ölçüldüğü anlamına gelmez. Kontrollü challenge seti, evaluator uygulaması/yürütmesi ve raporu tamamlanmadan Issue açık kalmalıdır.
