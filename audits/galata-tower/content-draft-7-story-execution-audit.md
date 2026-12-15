@@ -37,9 +37,9 @@ Bu tablo, insan onaylarının güncel envanteridir. GAL-ACC-001, GAL-ACC-002 ve 
 
 ### 2.2. Human review ve Gold Label ayrımı
 
-- GAL-ACC-003–010 kayıtlarında insan incelemesi review_required olarak belirtilmiş.
+- GAL-ACC-003–010 kayıtlarındaki eski review_required notları, 2026-12-15 tarihli insan inceleme kararıyla güncellendi; GAL-ACC-003 source-groundedness boyutu açık kaldı.
 - Bu nedenle mevcut factuality etiketleri, araştırmayla gerekçelendirilmiş ilk kararlar olsa da insan tarafından onaylanmış Gold Label olarak sunulmamalı.
-- GAL-ACC-001 ve GAL-ACC-002 için de aynı insan onayı alanı geriye dönük olarak doldurulmalı; kayıtların yazarı/inceleyeni ve onay durumu açık olmalı.
+- İnsan inceleme kararları ayrı Gold Label kayıtlarında tutuluyor; ortak execution record şablonuna uygulama hâlâ gerekli.
 - AI Evaluator henüz bu kayıtlar üzerinde çalıştırılmış olarak raporlanmamalı. Mevcut çalışma insan destekli Content Evaluation'dır.
 
 ### 2.3. Atomik iddia ve kapsam sınırları
@@ -68,7 +68,7 @@ Bu tablo, insan onaylarının güncel envanteridir. GAL-ACC-001, GAL-ACC-002 ve 
 - [x] GAL-ACC-002 ve GAL-ACC-004–010 için factuality=`correct` ve source-groundedness=`supported` Gold Label onayları kaydedildi.
 - [x] GAL-ACC-003 için factuality=`partially_correct` insan onayı kaydedildi; source-groundedness kararı beklemede. [İnsan inceleme kaydı](./GAL-ACC-002-010-human-review.md).
 - [x] GAL-ACC-002–010 insan onayları ayrı inceleme kaydına aktarıldı; GAL-ACC-003 source-groundedness boyutu beklemede.
-- [ ] GAL-ACC-004 kararının dönem kapsamını ve GAL-ACC-008 tarih farklılığını insan reviewer ile teyit et.
+- [x] GAL-ACC-004 ve GAL-ACC-008 kapsam/tarih nüansları kullanıcı incelemesinde ele alındı; onaylanan etiketler insan inceleme kaydına işlendi.
 - [ ] Her atomik alt iddia için referans kaynağın tam pasajını ve URL'sini kaydet.
 - [ ] AI Evaluator karşılaştırması için kontrol örneklerini seç; AI tahmini ile insan kararı aynı alana yazılmasın.
 
@@ -88,4 +88,4 @@ Bu nedenle story için 10/10 execution kaydı bulunması, Issue #1'in veya AI Ev
 
 ## 5. Sonraki adım
 
-Ortak execution şablonu ve insan onay süreci tanımlandı. GAL-ACC-002–010 için standart senaryo dosyası eklendi; sıradaki adım her bir iddianın referans kararını kullanıcıyla tek tek onaylayıp Gold Label olarak kaydetmek. Ardından GAL-ACC-003 source-groundedness kararı ve ortak execution kayıt standardizasyonu tamamlanacak; why_visit ve visitor_tips için GAL-ACC-011–025 senaryoları bağımsız kaynaklarla yürütülecek.
+Ortak execution şablonu ve insan onay süreci tanımlandı. GAL-ACC-002–010 için standart senaryo dosyası ve insan karar kaydı eklendi; GAL-ACC-003 source-groundedness kararı ile tüm story execution kayıtlarının ortak şablona taşınması sıradaki işlerdir. Ardından GAL-ACC-003 source-groundedness kararı ve ortak execution kayıt standardizasyonu tamamlanacak; why_visit ve visitor_tips için GAL-ACC-011–025 senaryoları bağımsız kaynaklarla yürütülecek.
