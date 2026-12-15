@@ -79,3 +79,57 @@ ContentDraft #7 input kaydında `why_visit` bölümünün 3. ve 4. kaynak alınt
 
 - Issue #1 — AI İçerik Doğruluğu Değerlendirmesi
 - Issue #2 — Kaynak Temellendirme ve Halüsinasyon Testleri
+
+
+## Bağımsız Ground Truth araştırması — 2026-12-15
+
+Bu bölüm, senaryo iddialarının ContentDraft üreticisinin atıf yaptığı Vikipedi kaydından bağımsız olarak incelenmesiyle hazırlanmıştır. Aşağıdaki etiketler **öneridir; henüz Gold Label olarak onaylanmamıştır**. Referanslar 2026-12-15 tarihinde erişilmiştir.
+
+| Test ID | Bağımsız referans bulgusu | Önerilen factuality etiketi | İnsan incelemesi |
+|---|---|---|---|
+| GAL-ACC-011 | Turkish Museums kaydı Galata Kulesi'ni Beyoğlu ve İstanbul'un sembol yapılarından biri olarak tanımlar. | `correct` | Gerekli değil: açık kurumsal tanım. |
+| GAL-ACC-012 | Turkish Museums 62,59 m değerini çatı ucuna kadar yükseklik olarak verir. Buna karşılık bazı kurumsal/kurum bağlantılı kaynaklarda 68–69,90 m değerleri yer alır; TÜBİTAK içeriği 62,59 m'yi konik çatının taban yüksekliği, 69,90 m'yi tepe noktası olarak ayırır. Ölçüm tanımı kaynaklar arasında tutarlı değildir. | `conflicting_needs_review` | Gerekli: ölçüm referans noktası ve kaynak çelişkisi karara bağlanmalı. |
+| GAL-ACC-013 | İstanbul Büyükşehir Belediyesi'nin SSS içeriği kuleyi Romanesk mimari örneklerinden biri olarak tanımlar. | `correct` | Gerekli değil: açık kurumsal mimari tanımı. |
+| GAL-ACC-014 | Turkish Museums ve AKM, kulenin silindirik gövdesinin taştan olduğunu belirtir. | `correct` | Gerekli değil: iki kurumsal kaynakla doğrulanıyor. |
+| GAL-ACC-015 | Turkish Museums toplam 11 kat bulunduğunu ve bodrum, zemin, asma katın sayıya dâhil olduğunu açıkça belirtir. | `correct` | Gerekli değil: tanım açık. |
+| GAL-ACC-016 | Üretici kaynağın güncel sayfası Takiyüddin dönemi ve Kurtuluş Savaşı fotoğraflarını içeren kat düzenini anlatır. Turkish Museums'un güncel müze açıklaması ise farklı bir sergi/kat dağılımı verir ve bu iki içeriği aynı şekilde listelemez. Tarih damgalı müze sergi envanteri bulunmadan bunların 2026'daki mevcut sergi içeriği olduğu doğrulanamaz. | `unknown_unverified` | Gerekli: tarihsel sergi bilgisi ile güncel sergi bilgisi ayrıştırılmalı. |
+| GAL-ACC-017 | Hem üretici kaynağın sayfası hem Turkish Museums, Hezârfen Ahmed Çelebi uçuşunu anlatan animasyon/simülasyonu doğrular; Turkish Museums bunu 2. katta konumlandırır. | `correct` | Gerekli değil: kurumsal kaynakla doğrulanıyor. |
+| GAL-ACC-018 | Turkish Museums 7. katta seyir dürbünlerini doğrular; geçici sergi salonunu ise 3. katta tanımlar. Üretici kaynağın güncel sayfası geçici sergi alanını 7. katta tarif eder. Birleşik iddianın bir bölümü doğrulanırken diğer bölümü kaynaklar arasında çelişmektedir. | `partially_correct` (atomik alt iddialar ayrı kaydedilmeli) | Gerekli: geçici sergi alanının güncel katı netleştirilmeli. |
+| GAL-ACC-019 | Turkish Museums 8. kattaki panoramik seyir balkonunu doğrular. | `correct` | Gerekli değil: kurumsal kaynakla doğrulanıyor. |
+| GAL-ACC-020 | Turkish Museums asansörün zemin kattan 6. kata kadar çıktığını belirtir. | `correct` | Gerekli değil: kurumsal kaynakla doğrulanıyor. |
+| GAL-ACC-021 | Turkish Museums zemin kattan 4. kata kadar taş merdiven bulunduğunu belirtir. | `correct` | Gerekli değil: kurumsal kaynakla doğrulanıyor. |
+| GAL-ACC-022 | Turkish Museums 6. kattan 8. kata kadar çelik konstrüksiyon merdiven bulunduğunu belirtir. | `correct` | Gerekli değil: kurumsal kaynakla doğrulanıyor. |
+| GAL-ACC-023 | GAL-ACC-018 ile aynı birleşik iddiayı visitor_tips bağlamında tekrarlar. Aynı referans çelişkisi geçerlidir; bağımsız yeni factuality örneği değildir. | `partially_correct` (GAL-ACC-018 ile ortak Ground Truth) | Gerekli: ayrıca Issue #3 kapsamındaki alanlar arası tutarlılık testi olarak ele alınmalı. |
+| GAL-ACC-024 | GAL-ACC-019 ile aynı 8. kat seyir terası iddiasını visitor_tips bağlamında tekrarlar. Turkish Museums 8. kattaki panoramik seyir balkonunu doğrular. | `correct` (ortak Ground Truth) | Gerekli değil: GAL-ACC-019 ile aynı referans. |
+| GAL-ACC-025 | ContentDraft, verilen kaynakta ziyaret saatleri/ücretleri/güncel uygulamalar bulunmadığını söylüyor. Mevcut Vikipedi sayfasında da bu ziyaret ayrıntıları yer almıyor; ancak üretim anındaki kaynak revizyonu kaydedilmediğinden 2026-12-10 tarihindeki kaynak içeriği geriye dönük kesinleştirilemiyor. | `unknown_unverified` | Gerekli: üretim anındaki kaynak sürümü/revizyonu bulunmalı veya iddia kapsamı daraltılmalı. |
+
+### Kullanılan bağımsız referanslar
+
+1. **Turkish Museums — İstanbul Galata Kulesi** (Kültür ve Turizm Bakanlığı müze portalı): https://turkishmuseums.com/museum/detail/22341-galata-kulesi-muzesi/22341/1  
+   Sembol yapı tanımı, mimari/ölçü/kat bilgileri, asansör ve merdiven güzergâhı, 7. kattaki dürbünler, 8. kattaki seyir balkonu ve güncel müze katlarının açıklaması.
+2. **Atatürk Kültür Merkezi — Galata Kulesi**: https://www.akmistanbul.gov.tr/tr/galatakulesi  
+   Taş silindirik gövde, 62 metre ifadesi ve müze işlevi hakkında kurumsal kültür kaynağı.
+3. **İstanbul Büyükşehir Belediyesi — Galata Kulesi hakkında sıkça sorulan sorular**: https://istanbulseninhaber.ibb.istanbul/haber-detay/galata-kulesi-hakkinda-sikca-sorulan-sorular  
+   Romanesk mimari sınıflandırması; ayrıca yükseklik ve kat sayısı konusunda farklı ölçüm ifadeleri.
+4. **TÜBİTAK Bilim Çocuk — Galata Kulesi etkinlik sayfası**: https://bilimcocuk.tubitak.gov.tr/wp-content/uploads/sites/157/2025/09/d99ee11d-19fc-4e5a-b4ff-25a574b2afae.pdf  
+   Konik çatının tabanı ile tepe noktasının farklı yüksekliklerini ayıran ölçüm bilgisi.
+5. **Vikipedi — Galata Kulesi** (üretici tarafından belirtilen kaynak; bağımsız Ground Truth olarak kullanılmamıştır): https://tr.wikipedia.org/wiki/Galata_Kulesi  
+   Üretim girdisinde kaynak revizyonu saklanmadığından yalnızca 2026-12-15 tarihinde erişilebilen sayfa içeriği kontrol edilebilmiştir.
+
+### Senaryo kalitesi ve kapsam notları
+
+- GAL-ACC-018 ve GAL-ACC-023 aynı iki parçalı iddiayı farklı içerik alanlarında tekrarlar. Factuality veri kümesinde tek bir bağımsız Ground Truth kaydı paylaşmaları gerekir; GAL-ACC-023 ayrıca alanlar arası tutarlılık testi olarak Issue #3'e bağlanabilir.
+- GAL-ACC-019 ve GAL-ACC-024 aynı seyir terası olgusunu tekrarlar. İki ayrı bağımsız doğruluk örneği gibi sayılmamalıdır.
+- GAL-ACC-012 için yükseklik ölçümünün başlangıç/bitiş referansı açıkça tanımlanmadan tek bir kesin değer Gold Label yapılmamalıdır.
+- GAL-ACC-016 için “mevcut müze düzeni” ile geçmişteki sergi düzeni ayrılmalıdır.
+- GAL-ACC-025 için üretim anındaki Vikipedi revizyon kimliği ve tarihi bulunmadığından, mevcut sayfaya bakarak geçmişteki kaynak içeriği kesin biçimde varsayılmamalıdır.
+
+### Bu aşamanın durumu
+
+- Bağımsız referans araştırması: tamamlandı (ilk tur).
+- Önerilen etiketler: 15/15 senaryo için kaydedildi.
+- İnsan incelemesi gereken vakalar: GAL-ACC-012, 016, 018, 023, 025.
+- Gold Label onayı: henüz verilmedi.
+- Teknik SUT yürütmesi: yapılmadı.
+- Execution kayıtları: oluşturulmadı.
+- AI Evaluator: çalıştırılmadı.
