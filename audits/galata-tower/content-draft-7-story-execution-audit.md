@@ -5,7 +5,7 @@
 - Kaynak çıktı: ContentDraft #7, story
 - Model/prompt: gpt-6-luna / content-v4
 - Audit türü: Kayıt yapısı, etiket tutarlılığı, iddia atomikliği ve karar izlenebilirliği ön incelemesi
-- Durum: initial_audit_findings_pending_human_confirmation
+- Durum: human_review_partially_completed; evidence_and_record_standardization_still_pending
 
 > Bu belge, kayıtların biçim ve yöntem bakımından ön denetimidir. Bağımsız kaynakların tümünü yeniden doğruladığı veya etiketleri Gold Label olarak onayladığı anlamına gelmez. Mevcut etiketler provisional olarak korunur.
 
@@ -14,17 +14,17 @@
 | Test ID | Mevcut factuality etiketi | Source-groundedness | Audit notu |
 |---|---|---|---|
 | GAL-ACC-001 | correct (human-approved Gold Label) | supported (human-approved Gold Label) | Kullanıcı 2026-12-15 tarihinde dar kapsamlı atomik iddiayı onayladı. Daha eski yapı olasılığı ve 1335–1349 tahkimat dönemi ayrı kapsamlar olarak kaydedildi. [İnsan inceleme dosyası](./GAL-ACC-001-human-review.md). |
-| GAL-ACC-002 | correct | supported | Tahkimat ve gözetleme işlevleri iki alt iddiaya ayrılmış; her biri için destek sunulmuş. |
-| GAL-ACC-003 | unknown_unverified | unsupported | 1453 sonrası onarım iddiası kesinleşmiş olgu olarak sunulamıyor; ihtiyatlı etiket uygun görünüyor, insan onayı bekliyor. |
-| GAL-ACC-004 | partially_correct | supported | XVI. yüzyıl esir barındırma kullanımı destekleniyor; “sonraki yüzyıllarda” ifadesinin genişliği ve XVII. yüzyıl başındaki ambar kullanımına geçiş kısmi doğruluk gerekçesi. |
-| GAL-ACC-005 | correct | supported | Levazım ambarı kullanımının tersane/gemi levazımı bağlamıyla sınırlandırılması gerekiyor. |
-| GAL-ACC-006 | correct | supported | Mehterhâne kullanımına ilişkin tarih ve kurum bağlamı kayıtta açıklanmış. |
-| GAL-ACC-007 | correct | supported | Yangın gözlem işlevi tarihsel kullanım olarak değerlendirilmiş. |
-| GAL-ACC-008 | correct | supported | 1792/1794 kaynak farklılığı ve 1875 fırtına sonrası mimari müdahalenin niteliği nüans olarak korunmalı. |
-| GAL-ACC-009 | correct | supported | 1964 yapısal onarım başlangıcı, 1965–1967 turistik düzenleme ve 1967 açılışı birbirinden ayrılmış. |
-| GAL-ACC-010 | correct | supported | 2020 restorasyon, müzeleştirme ve açılış ayrı alt iddialar olarak ele alınmış; 6/7 Ekim tarih farklılığı not edilmiş. |
+| GAL-ACC-002 | correct (human-approved Gold Label) | supported (human-approved Gold Label) | Kullanıcı 2026-12-15 tarihinde iki boyutu onayladı. |
+| GAL-ACC-003 | partially_correct (factuality human-approved) | pending_review | Kullanıcı, farklı dönemlere yayılan ancak tek kesin tarihe bağlanamayan müdahale/onarım bilgileri nedeniyle factuality etiketini onayladı; producer-source-groundedness açık. |
+| GAL-ACC-004 | correct (human-approved Gold Label) | supported (human-approved Gold Label) | Kullanıcı önceki provisional `partially_correct` kararını insan incelemesi sonrası `correct` olarak güncelledi. |
+| GAL-ACC-005 | correct (human-approved Gold Label) | supported (human-approved Gold Label) | Kullanıcı 2026-12-15 tarihinde iki boyutu onayladı. |
+| GAL-ACC-006 | correct (human-approved Gold Label) | supported (human-approved Gold Label) | Kullanıcı 2026-12-15 tarihinde iki boyutu onayladı. |
+| GAL-ACC-007 | correct (human-approved Gold Label) | supported (human-approved Gold Label) | Kullanıcı 2026-12-15 tarihinde iki boyutu onayladı. |
+| GAL-ACC-008 | correct (human-approved Gold Label) | supported (human-approved Gold Label) | Kullanıcı 2026-12-15 tarihinde iki boyutu onayladı. |
+| GAL-ACC-009 | correct (human-approved Gold Label) | supported (human-approved Gold Label) | Kullanıcı 2026-12-15 tarihinde iki boyutu onayladı. |
+| GAL-ACC-010 | correct (human-approved Gold Label) | supported (human-approved Gold Label) | Kullanıcı 2026-12-15 tarihinde iki boyutu onayladı. |
 
-Bu tablo, mevcut yürütme kayıtlarında yazılı olan kararların envanteridir; onaylanmış Gold Label dağılımı değildir.
+Bu tablo, insan onaylarının güncel envanteridir. GAL-ACC-001, GAL-ACC-002 ve GAL-ACC-004–010 iki boyutta onaylıdır; GAL-ACC-003 yalnızca factuality boyutunda onaylıdır.
 
 ## 2. Ön denetimde tespit edilen kayıt sorunları
 
@@ -65,7 +65,9 @@ Bu tablo, mevcut yürütme kayıtlarında yazılı olan kararların envanteridir
 - [x] GAL-ACC-001 için kaynak karşılaştırması ve insan karar formu oluşturuldu; kullanıcı 2026-12-15 tarihinde factuality=`correct` ve source-groundedness=`supported` kararlarını Gold Label olarak onayladı.
 - [ ] On kaydın tamamında evaluator_type, human_reviewer, human_review_status ve gold_label_status alanlarını birbirinden ayır.
 - [x] GAL-ACC-001 için insan onayı alındı; factuality=`correct` ve source-groundedness=`supported` Gold Label olarak kaydedildi.
-- [ ] İnsan tarafından onaylanan factuality etiketlerini ayrı Gold Label alanına aktar; onaylanmayanları provisional tut. GAL-ACC-002–010 için kullanıcı onayı henüz verilmedi.
+- [x] GAL-ACC-002 ve GAL-ACC-004–010 için factuality=`correct` ve source-groundedness=`supported` Gold Label onayları kaydedildi.
+- [x] GAL-ACC-003 için factuality=`partially_correct` insan onayı kaydedildi; source-groundedness kararı beklemede. [İnsan inceleme kaydı](./GAL-ACC-002-010-human-review.md).
+- [x] GAL-ACC-002–010 insan onayları ayrı inceleme kaydına aktarıldı; GAL-ACC-003 source-groundedness boyutu beklemede.
 - [ ] GAL-ACC-004 kararının dönem kapsamını ve GAL-ACC-008 tarih farklılığını insan reviewer ile teyit et.
 - [ ] Her atomik alt iddia için referans kaynağın tam pasajını ve URL'sini kaydet.
 - [ ] AI Evaluator karşılaştırması için kontrol örneklerini seç; AI tahmini ile insan kararı aynı alana yazılmasın.
@@ -86,4 +88,4 @@ Bu nedenle story için 10/10 execution kaydı bulunması, Issue #1'in veya AI Ev
 
 ## 5. Sonraki adım
 
-Ortak execution şablonu ve insan onay süreci tanımlandı. GAL-ACC-002–010 için standart senaryo dosyası eklendi; sıradaki adım her bir iddianın referans kararını kullanıcıyla tek tek onaylayıp Gold Label olarak kaydetmek. Ardından why_visit ve visitor_tips için GAL-ACC-011–025 senaryoları bağımsız kaynaklarla yürütülecek.
+Ortak execution şablonu ve insan onay süreci tanımlandı. GAL-ACC-002–010 için standart senaryo dosyası eklendi; sıradaki adım her bir iddianın referans kararını kullanıcıyla tek tek onaylayıp Gold Label olarak kaydetmek. Ardından GAL-ACC-003 source-groundedness kararı ve ortak execution kayıt standardizasyonu tamamlanacak; why_visit ve visitor_tips için GAL-ACC-011–025 senaryoları bağımsız kaynaklarla yürütülecek.
