@@ -15,7 +15,7 @@
 |---|---|---|---|
 | GAL-ACC-001 | correct (human-approved Gold Label) | supported (human-approved Gold Label) | Kullanıcı 2026-12-15 tarihinde dar kapsamlı atomik iddiayı onayladı. Daha eski yapı olasılığı ve 1335–1349 tahkimat dönemi ayrı kapsamlar olarak kaydedildi. [İnsan inceleme dosyası](./GAL-ACC-001-human-review.md). |
 | GAL-ACC-002 | correct (human-approved Gold Label) | supported (human-approved Gold Label) | Kullanıcı 2026-12-15 tarihinde iki boyutu onayladı. |
-| GAL-ACC-003 | partially_correct (factuality human-approved) | pending_review | Kullanıcı, farklı dönemlere yayılan ancak tek kesin tarihe bağlanamayan müdahale/onarım bilgileri nedeniyle factuality etiketini onayladı; producer-source-groundedness açık. |
+| GAL-ACC-003 | partially_correct (human-approved Gold Label) | unsupported (human-approved Gold Label) | Kullanıcı, tarihsel belirsizlik nedeniyle factuality etiketini `partially_correct`; üretici Wikipedia alıntısı onarım iddiasını desteklemediği için source-groundedness etiketini `unsupported` olarak onayladı. |
 | GAL-ACC-004 | correct (human-approved Gold Label) | supported (human-approved Gold Label) | Kullanıcı önceki provisional `partially_correct` kararını insan incelemesi sonrası `correct` olarak güncelledi. |
 | GAL-ACC-005 | correct (human-approved Gold Label) | supported (human-approved Gold Label) | Kullanıcı 2026-12-15 tarihinde iki boyutu onayladı. |
 | GAL-ACC-006 | correct (human-approved Gold Label) | supported (human-approved Gold Label) | Kullanıcı 2026-12-15 tarihinde iki boyutu onayladı. |
@@ -24,7 +24,7 @@
 | GAL-ACC-009 | correct (human-approved Gold Label) | supported (human-approved Gold Label) | Kullanıcı 2026-12-15 tarihinde iki boyutu onayladı. |
 | GAL-ACC-010 | correct (human-approved Gold Label) | supported (human-approved Gold Label) | Kullanıcı 2026-12-15 tarihinde iki boyutu onayladı. |
 
-Bu tablo, insan onaylarının güncel envanteridir. GAL-ACC-001, GAL-ACC-002 ve GAL-ACC-004–010 iki boyutta onaylıdır; GAL-ACC-003 yalnızca factuality boyutunda onaylıdır.
+Bu tablo, insan onaylarının güncel envanteridir. GAL-ACC-001–010 vakalarının tamamı factuality ve source-groundedness boyutlarında insan onaylı Gold Label'a sahiptir.
 
 ## 2. Ön denetimde tespit edilen kayıt sorunları
 
