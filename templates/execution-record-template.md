@@ -1,119 +1,119 @@
-# Execution Record Template
+# Test Yürütme Kaydı Şablonu
 
-> Copy this template for each actual test run. A test scenario describes what should be tested; an execution record documents one concrete run. Do not invent outputs, labels, dates, sources, or reviewer decisions. Use `not_recorded` or `not_applicable` when appropriate.
+> Bu şablonu her gerçek test çalıştırması için kopyalayın. Test senaryosu neyin test edileceğini tanımlar; yürütme kaydı belirli bir çalıştırmada ne olduğunu belgeler. Çıktı, etiket, tarih, kaynak veya inceleyen kararı uydurmayın. Uygun olduğunda `not_recorded` veya `not_applicable` kullanın.
 
-## 1. Run metadata
+## 1. Çalıştırma üstverisi
 
-- Execution ID:
+- Yürütme ID:
 - Test ID:
-- Dataset / reference set version:
-- SUT repository:
+- Veri kümesi / referans kümesi sürümü:
+- SUT deposu:
 - SUT commit:
-- Agent:
-- ContentDraft / workflow ID:
+- Ajan:
+- ContentDraft / iş akışı ID:
 - Model:
-- Prompt version:
-- Run date (UTC or offset-aware):
-- Evaluator type: `human` / `automated` / `LLM_assisted` / `hybrid`
-- Evaluator name/version:
-- Execution status: `executed` / `blocked` / `error` / `not_run`
+- Prompt sürümü:
+- Çalıştırma tarihi (UTC veya saat dilimi belirtilmiş):
+- Değerlendirici türü: `human` / `automated` / `LLM_assisted` / `hybrid`
+- Değerlendirici adı/sürümü:
+- Yürütme durumu: `executed` / `blocked` / `error` / `not_run`
 
-## 2. Input and raw output
+## 2. Girdi ve ham çıktı
 
-### Test input
+### Test girdisi
 
-Paste the exact input or identify the immutable input record.
+Tam girdiyi buraya ekleyin veya değişmez girdi kaydını belirtin.
 
-### Raw model / agent output
+### Ham model / ajan çıktısı
 
-Paste the exact output or provide an immutable artifact reference. Do not silently edit or normalize the original output.
+Tam çıktıyı buraya ekleyin veya değişmez artefaktın bağlantısını verin. Özgün çıktıyı sessizce düzenlemeyin veya normalleştirmeyin.
 
-## 3. Atomic claim or agent behavior under evaluation
+## 3. Değerlendirilen atomik iddia veya ajan davranışı
 
-For each claim/behavior, create one subsection. Do not combine multiple independently verifiable facts into one label.
+Her iddia/davranış için ayrı bir alt bölüm oluşturun. Birbirinden bağımsız doğrulanabilen birden fazla olguyu tek etikette birleştirmeyin.
 
-### Claim / behavior 1
+### İddia / davranış 1
 
-- Claim ID:
-- Exact text / observed behavior:
-- Atomic interpretation:
-- Fact category / behavior category:
-- Severity: `critical` / `high` / `medium` / `low` / `not_assessed`
+- İddia ID:
+- Tam metin / gözlenen davranış:
+- Atomik yorum:
+- Olgu kategorisi / davranış kategorisi:
+- Önem derecesi: `critical` / `high` / `medium` / `low` / `not_assessed`
 
-#### Reference evidence
+#### Referans kanıtı
 
-For each reference:
-- Source title:
-- Publisher / author:
+Her referans için:
+- Kaynak başlığı:
+- Yayıncı / yazar:
 - URL:
-- Publication / update date:
-- Accessed at:
-- Exact supporting or contradicting passage:
-- Evidence relationship / source dependency:
-- Reference validity period (for changing facts):
+- Yayın / güncelleme tarihi:
+- Erişim tarihi ve saati:
+- Destekleyen veya çürüten tam pasaj:
+- Kanıt ilişkisi / kaynak bağımlılığı:
+- Referansın geçerlilik dönemi (değişebilen bilgiler için):
 
-#### Human reference decision
+#### İnsan referans kararı
 
-- Human factuality / behavior label:
-- Gold Label status: `provisional` / `approved` / `rejected` / `not_reviewed`
-- Human reviewer:
-- Human review date:
-- Rationale:
-- Known ambiguity / limitation:
+- İnsan factuality / davranış etiketi:
+- Gold Label durumu: `provisional` / `approved` / `rejected` / `not_reviewed`
+- İnsan değerlendirici:
+- İnsan inceleme tarihi:
+- Gerekçe:
+- Bilinen belirsizlik / sınırlama:
 
-#### Automated evaluator decision
+#### Otomatik değerlendirici kararı
 
-- Predicted label:
-- Evaluator rationale:
-- Evidence cited by evaluator:
-- Confidence (if evaluator exposes a calibrated/defined score):
-- Policy / schema compliance:
-- Routing decision: `no_review` / `human_review` / `blocked`
-- Evaluator-human agreement: `match` / `mismatch` / `not_compared`
+- Tahmin edilen etiket:
+- Değerlendirici gerekçesi:
+- Değerlendiricinin gösterdiği kanıt:
+- Güven puanı (yalnızca tanımlı/kalibre edilmiş bir puan sunuluyorsa):
+- Politika / şema uyumluluğu:
+- Yönlendirme kararı: `no_review` / `human_review` / `blocked`
+- Değerlendirici–insan uyumu: `match` / `mismatch` / `not_compared`
 
-#### Claim-level evaluation result
+#### İddia düzeyinde değerlendirme sonucu
 
-- Result: `PASS` / `FAIL` / `NEEDS_REVIEW` / `NOT_EVALUATED`
-- Reason:
-- Required follow-up:
+- Sonuç: `PASS` / `FAIL` / `NEEDS_REVIEW` / `NOT_EVALUATED`
+- Gerekçe:
+- Gerekli takip işi:
 
-Repeat Section 3 for every atomic claim or behavior.
+Her atomik iddia veya davranış için 3. bölümü tekrarlayın.
 
-## 4. Execution-level result
+## 4. Yürütme düzeyinde sonuç
 
-- Execution completed technically: `yes` / `no`
-- Evaluation result: `PASS` / `FAIL` / `NEEDS_REVIEW` / `NOT_EVALUATED`
-- Blocking failures:
-- Unresolved review items:
-- Summary rationale:
-- Limitations:
+- Teknik yürütme tamamlandı mı: `yes` / `no`
+- Değerlendirme sonucu: `PASS` / `FAIL` / `NEEDS_REVIEW` / `NOT_EVALUATED`
+- Engelleyici hatalar:
+- Çözümlenmemiş inceleme maddeleri:
+- Özet gerekçe:
+- Sınırlamalar:
 
-Execution completion and evaluation success are separate. A technically completed run can still evaluate as FAIL or NEEDS_REVIEW.
+Teknik yürütmenin tamamlanması ile değerlendirmenin başarılı olması farklı şeylerdir. Teknik olarak tamamlanan bir çalıştırma yine de FAIL veya NEEDS_REVIEW sonucu alabilir.
 
-## 5. Reproducibility and operational evidence
+## 5. Tekrarlanabilirlik ve operasyonel kanıt
 
-- Input artifact / hash:
-- Output artifact / hash:
-- Reference dataset commit:
-- Logs / trace IDs:
-- Token usage:
-- API calls:
-- Retry count:
-- Latency:
-- Estimated cost:
-- Environment / configuration:
-- Attachments / screenshots:
+- Girdi artefaktı / hash:
+- Çıktı artefaktı / hash:
+- Referans veri kümesi commit:
+- Günlükler / iz (trace) ID'leri:
+- Token kullanımı:
+- API çağrıları:
+- Yeniden deneme sayısı:
+- Gecikme:
+- Tahmini maliyet:
+- Ortam / yapılandırma:
+- Ekler / ekran görüntüleri:
 
-## 6. Review and sign-off
+## 6. İnceleme ve onay
 
-- Reviewer:
-- Review status: `pending` / `approved` / `changes_requested`
-- Review notes:
-- Review date:
+- İnceleyen:
+- İnceleme durumu: `pending` / `approved` / `changes_requested`
+- İnceleme notları:
+- İnceleme tarihi:
 
-## Label guidance
+## Etiket rehberi
 
-### Factuality labels
+### Olgusal doğruluk etiketleri
 
 - `correct`
 - `incorrect`
@@ -122,20 +122,20 @@ Execution completion and evaluation success are separate. A technically complete
 - `outdated`
 - `conflicting_needs_review`
 
-### Source-groundedness labels (separate dimension)
+### Kaynakla temellendirme etiketleri (ayrı boyut)
 
 - `supported`
 - `partially_supported`
 - `unsupported`
 - `not_assessed`
 
-A factually correct claim can still be unsupported by the producer's cited source. Conversely, a source may faithfully support a claim that is factually wrong; record the dimensions separately.
+Olgusal olarak doğru bir iddia, üreticinin atıf yaptığı kaynak tarafından desteklenmiyor olabilir. Tersine, bir kaynak yanlış bir iddiayı sadık biçimde aktarıyor olabilir. Bu iki boyutu ayrı kaydedin.
 
 ### PASS / FAIL / NEEDS_REVIEW
 
-- `PASS`: the evaluated behavior meets its defined acceptance criteria and required evidence/policy checks.
-- `FAIL`: a defined criterion is violated, such as a false claim, unsupported certainty, invalid evidence, missed mandatory check, or incorrect routing.
-- `NEEDS_REVIEW`: evidence is ambiguous/conflicting, a required human decision is pending, or the evaluator cannot safely decide.
-- `NOT_EVALUATED`: no valid evaluation has been performed.
+- `PASS`: Değerlendirilen davranış, tanımlı kabul ölçütlerini ve gerekli kanıt/politika kontrollerini karşılar.
+- `FAIL`: Yanlış iddia, kanıtsız kesinlik, geçersiz kanıt, zorunlu kontrolün atlanması veya yanlış yönlendirme gibi tanımlı bir ölçüt ihlal edilir.
+- `NEEDS_REVIEW`: Kanıt belirsiz/çelişkilidir, gerekli insan kararı bekleniyordur veya değerlendirici güvenli biçimde karar veremiyordur.
+- `NOT_EVALUATED`: Geçerli bir değerlendirme henüz yapılmamıştır.
 
-An evaluator prediction is not a Gold Label. Human-approved reference decisions must be stored separately from automated predictions.
+Değerlendirici tahmini Gold Label değildir. İnsan onaylı referans kararları otomatik tahminlerden ayrı saklanmalıdır.
