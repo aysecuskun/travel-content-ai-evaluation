@@ -43,3 +43,10 @@ Kullanıcı, insan incelemesi gerektirmeyen senaryoların önerilen etiketlerini
 - GAL-ACC-019 ve GAL-ACC-024 aynı seyir terası olgusunu tekrarlar; bağımsız örnek sayısını ikiye çıkarmaz.
 - Onay, testlerin SUT üzerinde çalıştırıldığı anlamına gelmez. Execution kayıtları henüz oluşturulmamıştır.
 - AI Evaluator çalıştırılmamış ve hiçbir evaluator tahmini Gold Label yerine kullanılmamıştır.
+
+
+## Ek kullanıcı onayı — GAL-ACC-012 (2026-12-15)
+
+Kullanıcı, GAL-ACC-012 için önerilen `conflicting_needs_review` factuality etiketini ayrıca ve açıkça onayladı. Böylece GAL-ACC-012'nin Gold Label durumu `approved` olarak güncellendi. Kararın gerekçesi, 62,59 m değerinin ölçüm referans noktasına ilişkin kaynak tanımlarının uyuşmaması ve alternatif yükseklik açıklamalarının bulunmasıdır. Bu onay source-groundedness kararını kapsamaz.
+
+**Güncel kapsam:** GAL-ACC-011–025 içinde onaylı Gold Label sayısı 11'dir (011, 012, 013, 014, 015, 017, 019, 020, 021, 022, 024). İnsan incelemesi bekleyen dört vaka GAL-ACC-016, GAL-ACC-018, GAL-ACC-023 ve GAL-ACC-025'tir.
