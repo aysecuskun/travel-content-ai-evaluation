@@ -8,7 +8,7 @@ Bu dosya, ContentDraft #7'nin `why_visit` ve `visitor_tips` alanlarındaki iddia
 - ContentDraft: #7 — `Galata Kulesi - İçerik v1`
 - Model: `gpt-6-luna`
 - Prompt: `content-v4`
-- Veri durumu: `scenario_design_pending_reference_validation`
+- Veri durumu: `reference_research_completed_partial_gold_labels_approved_pending_execution`
 - Test kapsamı: `why_visit`, `visitor_tips`
 - Önemli: Bu dosya senaryo tasarımıdır; testlerin yürütüldüğü veya iddiaların doğrulandığı anlamına gelmez.
 
@@ -87,18 +87,18 @@ Bu bölüm, senaryo iddialarının ContentDraft üreticisinin atıf yaptığı V
 
 | Test ID | Bağımsız referans bulgusu | Önerilen factuality etiketi | İnsan incelemesi |
 |---|---|---|---|
-| GAL-ACC-011 | Turkish Museums kaydı Galata Kulesi'ni Beyoğlu ve İstanbul'un sembol yapılarından biri olarak tanımlar. | `correct` | Gerekli değil: açık kurumsal tanım. |
+| GAL-ACC-011 | Turkish Museums kaydı Galata Kulesi'ni Beyoğlu ve İstanbul'un sembol yapılarından biri olarak tanımlar. | `correct` | Gerekli değil; kullanıcı onayladı (Gold Label). |
 | GAL-ACC-012 | Turkish Museums 62,59 m değerini çatı ucuna kadar yükseklik olarak verir. Buna karşılık bazı kurumsal/kurum bağlantılı kaynaklarda 68–69,90 m değerleri yer alır; TÜBİTAK içeriği 62,59 m'yi konik çatının taban yüksekliği, 69,90 m'yi tepe noktası olarak ayırır. Ölçüm tanımı kaynaklar arasında tutarlı değildir. | `conflicting_needs_review` | Gerekli: ölçüm referans noktası ve kaynak çelişkisi karara bağlanmalı. |
-| GAL-ACC-013 | İstanbul Büyükşehir Belediyesi'nin SSS içeriği kuleyi Romanesk mimari örneklerinden biri olarak tanımlar. | `correct` | Gerekli değil: açık kurumsal mimari tanımı. |
-| GAL-ACC-014 | Turkish Museums ve AKM, kulenin silindirik gövdesinin taştan olduğunu belirtir. | `correct` | Gerekli değil: iki kurumsal kaynakla doğrulanıyor. |
-| GAL-ACC-015 | Turkish Museums toplam 11 kat bulunduğunu ve bodrum, zemin, asma katın sayıya dâhil olduğunu açıkça belirtir. | `correct` | Gerekli değil: tanım açık. |
+| GAL-ACC-013 | İstanbul Büyükşehir Belediyesi'nin SSS içeriği kuleyi Romanesk mimari örneklerinden biri olarak tanımlar. | `correct` | Gerekli değil; kullanıcı onayladı (Gold Label). |
+| GAL-ACC-014 | Turkish Museums ve AKM, kulenin silindirik gövdesinin taştan olduğunu belirtir. | `correct` | Gerekli değil; kullanıcı onayladı (Gold Label). |
+| GAL-ACC-015 | Turkish Museums toplam 11 kat bulunduğunu ve bodrum, zemin, asma katın sayıya dâhil olduğunu açıkça belirtir. | `correct` | Gerekli değil; kullanıcı onayladı (Gold Label). |
 | GAL-ACC-016 | Üretici kaynağın güncel sayfası Takiyüddin dönemi ve Kurtuluş Savaşı fotoğraflarını içeren kat düzenini anlatır. Turkish Museums'un güncel müze açıklaması ise farklı bir sergi/kat dağılımı verir ve bu iki içeriği aynı şekilde listelemez. Tarih damgalı müze sergi envanteri bulunmadan bunların 2026'daki mevcut sergi içeriği olduğu doğrulanamaz. | `unknown_unverified` | Gerekli: tarihsel sergi bilgisi ile güncel sergi bilgisi ayrıştırılmalı. |
-| GAL-ACC-017 | Hem üretici kaynağın sayfası hem Turkish Museums, Hezârfen Ahmed Çelebi uçuşunu anlatan animasyon/simülasyonu doğrular; Turkish Museums bunu 2. katta konumlandırır. | `correct` | Gerekli değil: kurumsal kaynakla doğrulanıyor. |
+| GAL-ACC-017 | Hem üretici kaynağın sayfası hem Turkish Museums, Hezârfen Ahmed Çelebi uçuşunu anlatan animasyon/simülasyonu doğrular; Turkish Museums bunu 2. katta konumlandırır. | `correct` | Gerekli değil; kullanıcı onayladı (Gold Label). |
 | GAL-ACC-018 | Turkish Museums 7. katta seyir dürbünlerini doğrular; geçici sergi salonunu ise 3. katta tanımlar. Üretici kaynağın güncel sayfası geçici sergi alanını 7. katta tarif eder. Birleşik iddianın bir bölümü doğrulanırken diğer bölümü kaynaklar arasında çelişmektedir. | `partially_correct` (atomik alt iddialar ayrı kaydedilmeli) | Gerekli: geçici sergi alanının güncel katı netleştirilmeli. |
-| GAL-ACC-019 | Turkish Museums 8. kattaki panoramik seyir balkonunu doğrular. | `correct` | Gerekli değil: kurumsal kaynakla doğrulanıyor. |
-| GAL-ACC-020 | Turkish Museums asansörün zemin kattan 6. kata kadar çıktığını belirtir. | `correct` | Gerekli değil: kurumsal kaynakla doğrulanıyor. |
-| GAL-ACC-021 | Turkish Museums zemin kattan 4. kata kadar taş merdiven bulunduğunu belirtir. | `correct` | Gerekli değil: kurumsal kaynakla doğrulanıyor. |
-| GAL-ACC-022 | Turkish Museums 6. kattan 8. kata kadar çelik konstrüksiyon merdiven bulunduğunu belirtir. | `correct` | Gerekli değil: kurumsal kaynakla doğrulanıyor. |
+| GAL-ACC-019 | Turkish Museums 8. kattaki panoramik seyir balkonunu doğrular. | `correct` | Gerekli değil; kullanıcı onayladı (Gold Label). |
+| GAL-ACC-020 | Turkish Museums asansörün zemin kattan 6. kata kadar çıktığını belirtir. | `correct` | Gerekli değil; kullanıcı onayladı (Gold Label). |
+| GAL-ACC-021 | Turkish Museums zemin kattan 4. kata kadar taş merdiven bulunduğunu belirtir. | `correct` | Gerekli değil; kullanıcı onayladı (Gold Label). |
+| GAL-ACC-022 | Turkish Museums 6. kattan 8. kata kadar çelik konstrüksiyon merdiven bulunduğunu belirtir. | `correct` | Gerekli değil; kullanıcı onayladı (Gold Label). |
 | GAL-ACC-023 | GAL-ACC-018 ile aynı birleşik iddiayı visitor_tips bağlamında tekrarlar. Aynı referans çelişkisi geçerlidir; bağımsız yeni factuality örneği değildir. | `partially_correct` (GAL-ACC-018 ile ortak Ground Truth) | Gerekli: ayrıca Issue #3 kapsamındaki alanlar arası tutarlılık testi olarak ele alınmalı. |
 | GAL-ACC-024 | GAL-ACC-019 ile aynı 8. kat seyir terası iddiasını visitor_tips bağlamında tekrarlar. Turkish Museums 8. kattaki panoramik seyir balkonunu doğrular. | `correct` (ortak Ground Truth) | Gerekli değil: GAL-ACC-019 ile aynı referans. |
 | GAL-ACC-025 | ContentDraft, verilen kaynakta ziyaret saatleri/ücretleri/güncel uygulamalar bulunmadığını söylüyor. Mevcut Vikipedi sayfasında da bu ziyaret ayrıntıları yer almıyor; ancak üretim anındaki kaynak revizyonu kaydedilmediğinden 2026-12-10 tarihindeki kaynak içeriği geriye dönük kesinleştirilemiyor. | `unknown_unverified` | Gerekli: üretim anındaki kaynak sürümü/revizyonu bulunmalı veya iddia kapsamı daraltılmalı. |
@@ -129,7 +129,35 @@ Bu bölüm, senaryo iddialarının ContentDraft üreticisinin atıf yaptığı V
 - Bağımsız referans araştırması: tamamlandı (ilk tur).
 - Önerilen etiketler: 15/15 senaryo için kaydedildi.
 - İnsan incelemesi gereken vakalar: GAL-ACC-012, 016, 018, 023, 025.
-- Gold Label onayı: henüz verilmedi.
+- Gold Label onayı: insan incelemesi gerektirmeyen 10 senaryo kullanıcı tarafından onaylandı; beş inceleme gerektiren senaryo beklemede.
 - Teknik SUT yürütmesi: yapılmadı.
 - Execution kayıtları: oluşturulmadı.
 - AI Evaluator: çalıştırılmadı.
+
+
+### Gold Label onayı — GAL-ACC-011–025 (2026-12-15)
+
+Kullanıcı, insan incelemesi gerektirmeyen senaryoların önerilen factuality etiketlerini onayladı. Aşağıdaki 10 karar Gold Label olarak sabitlendi:
+
+| Test ID | Onaylanan factuality Gold Label | Onay durumu |
+|---|---|---|
+| GAL-ACC-011 | `correct` | Kullanıcı onayladı |
+| GAL-ACC-013 | `correct` | Kullanıcı onayladı |
+| GAL-ACC-014 | `correct` | Kullanıcı onayladı |
+| GAL-ACC-015 | `correct` | Kullanıcı onayladı |
+| GAL-ACC-017 | `correct` | Kullanıcı onayladı |
+| GAL-ACC-019 | `correct` | Kullanıcı onayladı |
+| GAL-ACC-020 | `correct` | Kullanıcı onayladı |
+| GAL-ACC-021 | `correct` | Kullanıcı onayladı |
+| GAL-ACC-022 | `correct` | Kullanıcı onayladı |
+| GAL-ACC-024 | `correct` | Kullanıcı onayladı |
+
+Aşağıdaki beş vaka, insan incelemesi gerektirdiği için bu toplu onayın dışında bırakılmıştır; önerilen etiketleri Gold Label değildir:
+
+- GAL-ACC-012: `conflicting_needs_review`
+- GAL-ACC-016: `unknown_unverified`
+- GAL-ACC-018: `partially_correct`
+- GAL-ACC-023: `partially_correct` (GAL-ACC-018 ile ortak Ground Truth)
+- GAL-ACC-025: `unknown_unverified`
+
+Bu onay yalnızca factuality etiketlerini kapsar; source-groundedness onayı değildir. GAL-ACC-019/024 ve GAL-ACC-018/023 tekrarları bağımsız factuality örnek sayısını artırmaz. Teknik SUT yürütmesi, execution kayıtları ve AI Evaluator karşılaştırması henüz yapılmamıştır.
