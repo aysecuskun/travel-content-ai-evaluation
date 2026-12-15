@@ -84,7 +84,7 @@ Bu ayrım, “1348'de bugünkü kulenin temelleri atıldı / bugün bildiğimiz 
 
 - Factuality için araştırma önerisi: `correct` (yalnızca yukarıdaki dar ve açık kapsamlı atomik iddia için; provisional).
 - Source-groundedness için araştırma önerisi: `supported` (Wikipedia alıntısı, iddianın üretici kaynakta bulunduğunu gösteriyor; doğruluğu tek başına kanıtlamıyor).
-- Severity: `low` (mevcut dar iddia için; kapsam genişletilirse yeniden değerlendirilmeli).
+- Önem derecesi: `low` (mevcut dar iddia için; kapsam genişletilirse yeniden değerlendirilmeli).
 - Evaluator prediction: `not_run`.
 - Human decision: `approved`.
 - Gold Label: `approved`.
@@ -98,9 +98,9 @@ Aşağıdaki alanlar insan reviewer tarafından doldurulmalıdır:
 - Human factuality decision: `correct`
 - Human source-groundedness decision: `supported`
 - Decision rationale: Bugün bildiğimiz Galata Kulesi'nin 1348'e tarihlenmesi, incelenen kurumsal kaynaklarla destekleniyor. Daha eski yapı olasılığı ve 1335–1349 tahkimat dönemi farklı kapsamlar olarak ayrıldı.
-- Reviewer: `user_project_owner`
-- Review date: `2026-12-15`
-- Gold Label status: `approved`
+- İnceleyen: `user_project_owner`
+- İnceleme tarihi: `2026-12-15`
+- Gold Label durumu: `approved`
 
 Karar seçenekleri:
 - `correct`: Dar kapsamlı atomik iddia doğru kabul ediliyor.
