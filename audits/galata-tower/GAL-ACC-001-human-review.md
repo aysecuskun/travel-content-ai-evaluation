@@ -3,9 +3,9 @@
 - Test ID: `GAL-ACC-001`
 - İnceleme tarihi: 2026-12-15
 - İnceleme türü: Kaynak karşılaştırması ve iddia kapsamı kontrolü
-- İnsan reviewer: `pending_user_confirmation`
-- İnsan kararı: `pending`
-- Gold Label durumu: `not_approved`
+- İnsan reviewer: `user_project_owner`
+- İnsan kararı: `approved`
+- Gold Label durumu: `approved`
 - Mevcut yürütme etiketi: `correct` (provisional; Gold Label değildir)
 - Source-groundedness: `supported` (provisional; üretici kaynak kaydı ayrıca korunur)
 
@@ -79,14 +79,14 @@ Görünen tarih farklılıkları farklı nesne veya olayları anlatıyor olabili
 
 Bu ayrım, “1348'de bugünkü kulenin temelleri atıldı / bugün bildiğimiz kule 1348'e tarihlenir” ifadesini destekler; ancak “Galata'da ilk kez 1348'de herhangi bir kule yapıldı” veya “bugünkü yapının bütün mimari unsurları 1348'den kalmadır” gibi daha geniş iddiaları desteklemez.
 
-## 5. Geçici değerlendirme — insan onayı bekliyor
+## 5. İnsan tarafından onaylanan referans kararı
 
 - Factuality için araştırma önerisi: `correct` (yalnızca yukarıdaki dar ve açık kapsamlı atomik iddia için; provisional).
 - Source-groundedness için araştırma önerisi: `supported` (Wikipedia alıntısı, iddianın üretici kaynakta bulunduğunu gösteriyor; doğruluğu tek başına kanıtlamıyor).
 - Severity: `low` (mevcut dar iddia için; kapsam genişletilirse yeniden değerlendirilmeli).
 - Evaluator prediction: `not_run`.
-- Human decision: `pending`.
-- Gold Label: `not_approved`.
+- Human decision: `approved`.
+- Gold Label: `approved`.
 
 **Önemli:** Bu dosya insan incelemesinin kanıt paketidir; insan onayı değildir. Kullanıcı/reviewer açıkça karar vermeden etiket Gold Label'a yükseltilmeyecektir.
 
@@ -94,12 +94,12 @@ Bu ayrım, “1348'de bugünkü kulenin temelleri atıldı / bugün bildiğimiz 
 
 Aşağıdaki alanlar insan reviewer tarafından doldurulmalıdır:
 
-- Human factuality decision: `pending`
-- Human source-groundedness decision: `pending`
-- Decision rationale: `pending`
-- Reviewer: `pending`
-- Review date: `pending`
-- Gold Label status: `not_approved`
+- Human factuality decision: `correct`
+- Human source-groundedness decision: `supported`
+- Decision rationale: Bugün bildiğimiz Galata Kulesi'nin 1348'e tarihlenmesi, incelenen kurumsal kaynaklarla destekleniyor. Daha eski yapı olasılığı ve 1335–1349 tahkimat dönemi farklı kapsamlar olarak ayrıldı.
+- Reviewer: `user_project_owner`
+- Review date: `2026-12-15`
+- Gold Label status: `approved`
 
 Karar seçenekleri:
 - `correct`: Dar kapsamlı atomik iddia doğru kabul ediliyor.
