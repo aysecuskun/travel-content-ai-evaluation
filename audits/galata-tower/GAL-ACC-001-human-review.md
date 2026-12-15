@@ -82,8 +82,8 @@ Bu ayrım, “1348'de bugünkü kulenin temelleri atıldı / bugün bildiğimiz 
 
 ## 5. İnsan tarafından onaylanan referans kararı
 
-- Factuality için araştırma önerisi: `correct` (yalnızca yukarıdaki dar ve açık kapsamlı atomik iddia için; provisional).
-- Source-groundedness için araştırma önerisi: `supported` (Wikipedia alıntısı, iddianın üretici kaynakta bulunduğunu gösteriyor; doğruluğu tek başına kanıtlamıyor).
+- Olgusal doğruluk için araştırma önerisi: `correct` (yalnızca yukarıdaki dar ve açık kapsamlı atomik iddia için; provisional).
+- Kaynakla temellendirme için araştırma önerisi: `supported` (Wikipedia alıntısı, iddianın üretici kaynakta bulunduğunu gösteriyor; doğruluğu tek başına kanıtlamıyor).
 - Önem derecesi: `low` (mevcut dar iddia için; kapsam genişletilirse yeniden değerlendirilmeli).
 - Değerlendirici tahmini: `not_run`.
 - İnsan kararı: `approved`.
