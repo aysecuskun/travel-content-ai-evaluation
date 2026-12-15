@@ -2,7 +2,7 @@
 ## Değerlendirme girdi kaydı
 
 - Kayıt durumu: `captured_from_conversation`
-- Değerlendirme durumu: `not_evaluated`
+- Değerlendirme durumu: `partially_evaluated` (story bölümü için 10/10 iddia değerlendirildi; `why_visit` ve `visitor_tips` henüz değerlendirilmedi)
 - Veri kümesi durumu: `working_record`
 - Ajan deposu: `aysecuskun/travel-content-ai-agent`
 - Değerlendirme deposu: `aysecuskun/travel-content-ai-evaluation`
@@ -82,7 +82,9 @@ Paylaşılan tüm kanıt alıntıları aynı kaynak kaydına aittir:
 ## 5. Sonraki çalışmalar
 
 - [ ] Yukarıda özetlendiği belirtilen dört alıntı başta olmak üzere 11 özgün kanıt alıntısının tam metnini geri kazanın.
-- [ ] Önce `story` bölümü için atomik iddia envanteri oluşturun.
-- [ ] Her iddia için bağımsız Ground Truth kaynakları belirleyin.
-- [ ] Gerekçeleri ve kanıtlarıyla ilk test senaryolarını hazırlayıp çalıştırın.
-- [ ] İlk bölüm netleştirildikten sonra `why_visit` ve `visitor_tips` bölümlerine geçin.
+- [x] `story` bölümü için atomik iddia envanteri oluşturuldu.
+- [x] `story` bölümündeki 10 iddia için bağımsız Ground Truth araştırması ve yürütme kayıtları oluşturuldu.
+- [ ] `story` kayıtlarının toplu tutarlılık ve kanıt kalitesi denetimini tamamlayın.
+- [ ] `why_visit` bölümünü ayrı iddia envanteri ve test senaryolarıyla değerlendirin.
+- [ ] `visitor_tips` bölümünü ayrı iddia envanteri ve özellikle güncellik kontrolleriyle değerlendirin.
+- [ ] Eksik dört özgün kaynak alıntısını geri kazanın; alıntı düzeyinde source-groundedness denetimini tamamlayın.
