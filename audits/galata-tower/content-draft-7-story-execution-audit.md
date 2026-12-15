@@ -63,14 +63,14 @@ Bu tablo, insan onaylarının güncel envanteridir. GAL-ACC-001–010 vakaların
 - [x] GAL-ACC-002–010 için atomik hedefleri, kabul kriterlerini ve referans başlangıçlarını içeren standart test senaryosu dosyası oluşturuldu: [content-draft-7-story-gal-acc-002-010-scenarios.md](https://github.com/aysecuskun/travel-content-ai-evaluation/blob/master/test-cases/galata-tower/content-draft-7-story-gal-acc-002-010-scenarios.md). GAL-ACC-002 ve GAL-ACC-004–010 iki boyutta; GAL-ACC-003 factuality boyutunda insan onaylıdır.
 - [ ] GAL-ACC-001–002 için yürütme tarihi bulunabiliyorsa kanıtla kaydet; bulunamıyorsa not_recorded bırak.
 - [x] GAL-ACC-001 için kaynak karşılaştırması ve insan karar formu oluşturuldu; kullanıcı 2026-12-15 tarihinde factuality=`correct` ve source-groundedness=`supported` kararlarını Gold Label olarak onayladı.
-- [ ] On kaydın tamamında evaluator_type, human_reviewer, human_review_status ve gold_label_status alanlarını birbirinden ayır.
+- [x] GAL-ACC-001–010 kayıtlarının tamamına ortak execution record metadata alanları eklendi; human Gold Label, otomatik evaluator tahmini ve yürütme durumu birbirinden ayrıldı. Eksik tarih/hash/trace/token/cost gibi alanlar uydurulmadan `not_recorded` bırakıldı.
 - [x] GAL-ACC-001 için insan onayı alındı; factuality=`correct` ve source-groundedness=`supported` Gold Label olarak kaydedildi.
 - [x] GAL-ACC-002 ve GAL-ACC-004–010 için factuality=`correct` ve source-groundedness=`supported` Gold Label onayları kaydedildi.
 - [x] GAL-ACC-003 için factuality=`partially_correct` insan onayı kaydedildi; source-groundedness kararı beklemede. [İnsan inceleme kaydı](./GAL-ACC-002-010-human-review.md).
 - [x] GAL-ACC-002–010 insan onayları ayrı inceleme kaydına aktarıldı; GAL-ACC-003 source-groundedness boyutu beklemede.
 - [x] GAL-ACC-004 ve GAL-ACC-008 kapsam/tarih nüansları kullanıcı incelemesinde ele alındı; onaylanan etiketler insan inceleme kaydına işlendi.
 - [ ] Her atomik alt iddia için referans kaynağın tam pasajını ve URL'sini kaydet.
-- [ ] AI Evaluator karşılaştırması için kontrol örneklerini seç; AI tahmini ile insan kararı aynı alana yazılmasın.
+- [x] AI Evaluator karşılaştırması için başlangıç kontrol seti GAL-ACC-001–010 olarak belirlendi; insan Gold Label ve evaluator tahmin alanları ayrı tutuldu. Otomatik evaluator henüz çalıştırılmadı.
 
 ## 4. Audit sonucu
 
