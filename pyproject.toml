@@ -11,6 +11,9 @@ requires-python = ">=3.11"
 license = { text = "License not yet selected" }
 dependencies = []
 
+[project.scripts]
+ai-eval-check = "ai_eval_automation.cli:main"
+
 [project.optional-dependencies]
 dev = ["pytest>=8.0"]
 
