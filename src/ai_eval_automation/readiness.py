@@ -159,16 +159,17 @@ def validate_evaluation_package(
                     "artifact_hash": "ARTIFACT_HASH_MISSING",
                 }[field]
                 issues.append(ReadinessIssue(code, f"{field} is required.", test_id))
-        if _non_empty_string(scenario.get("artifact_content")) and not _sha256_matches(
-            scenario.get("artifact_content"), scenario.get("artifact_hash")
-        ):
-            issues.append(
-                ReadinessIssue(
-                    "ARTIFACT_HASH_MISMATCH",
-                    "artifact_hash does not match the SHA-256 of artifact_content (UTF-8).",
-                    test_id,
+        if _non_empty_string(scenario.get("artifact_content")):
+            if not _non_empty_string(scenario.get("artifact_hash")):
+                pass  # The missing-hash issue was recorded above.
+            elif not _sha256_matches(scenario.get("artifact_content"), scenario.get("artifact_hash")):
+                issues.append(
+                    ReadinessIssue(
+                        "ARTIFACT_HASH_MISMATCH",
+                        "artifact_hash does not match the SHA-256 of artifact_content (UTF-8).",
+                        test_id,
+                    )
                 )
-            )
 
         evidence = scenario.get("evidence")
         if not isinstance(evidence, list):
@@ -200,6 +201,10 @@ def validate_evaluation_package(
             if not _non_empty_string(item.get("content")):
                 issues.append(
                     ReadinessIssue("EVIDENCE_CONTENT_MISSING", "Each evidence item requires content.", test_id)
+                )
+            elif not _non_empty_string(item.get("content_hash")):
+                issues.append(
+                    ReadinessIssue("EVIDENCE_HASH_MISSING", "Each evidence item requires content_hash.", test_id)
                 )
             elif not _sha256_matches(item.get("content"), item.get("content_hash")):
                 issues.append(
