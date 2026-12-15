@@ -29,8 +29,8 @@ Bu dosya, ContentDraft #7'nin `story` alanında daha önce yürütülmüş GAL-A
 | Test ID | Atomik iddia / test hedefi | Fact category | Önceki provisional factuality | Öncelik |
 |---|---|---|---|---|
 | GAL-ACC-002 | 1348'de inşa edilme; surların baş kulesi olma; gözetleme işlevi | Historical / Architectural | `correct` | Medium |
-| GAL-ACC-003 | 1453 fethinden sonra hasarlı bölümlerin onarıldığı iddiası | Historical | `unknown_unverified` | Medium |
-| GAL-ACC-004 | Kule sonraki yüzyıllarda savaş esirlerini barındırmak için kullanıldı | Historical / Use | `partially_correct` | Medium |
+| GAL-ACC-003 | 1453 sonrası müdahaleler/onarım; kesin tarih belirsiz | Historical | `partially_correct` (factuality Gold Label approved) | Medium |
+| GAL-ACC-004 | Kule sonraki yüzyıllarda savaş esirlerini barındırmak için kullanıldı | Historical / Use | `correct` (human-approved) | Medium |
 | GAL-ACC-005 | Kule levazım ambarı olarak kullanıldı | Historical / Use | `correct` | Low |
 | GAL-ACC-006 | Kule Mehterhâne Ocağı tarafından kullanıldı | Historical / Use | `correct` | Low |
 | GAL-ACC-007 | Kule yangınları gözlemleme amacıyla kullanıldı | Historical / Use | `correct` | Low |
@@ -69,7 +69,7 @@ Birleşik cümledeki tarih, sur sistemi içindeki konum/işlev ve gözetleme iş
 - [TDV İslâm Ansiklopedisi — Galata Kulesi](https://islamansiklopedisi.org.tr/galata-kulesi)
 - [Vakıflar Genel Müdürlüğü — Galata Kulesi restorasyon sonrası açılışı](https://www.vgm.gov.tr/haberler/galata-kulesi-restorasyon-sonrasi-acilisi-kultur-ve)
 
-**Önceki değerlendirme:** `correct`; üç alt iddia için destek bulunduğu raporlanmıştı. Bu etiket henüz kullanıcı onaylı Gold Label değildir.
+**İnsan onaylı Gold Label:** factuality `correct`; source-groundedness `supported`.
 
 **İnsan incelemesinde karar verilecek nokta:** İnşa tarihi, savunma işlevi ve gözetleme işlevi ayrı ayrı `correct` / `supported` olarak onaylanıyor mu?
 
@@ -135,7 +135,7 @@ Tarihsel kullanımın gerçekten belgelenen dönemi ile cümledeki geniş zaman 
 - [İstanbul Ansiklopedisi — Galata Kulesi](https://istanbulansiklopedisi.org/handle/rek/11473) — XVI. yüzyıl esir anlatıları ile Evliya Çelebi'nin XVII. yüzyıl ilk yarısındaki ambar kullanımını ayırmak için.
 - [TDV İslâm Ansiklopedisi — Galata Kulesi](https://islamansiklopedisi.org.tr/galata-kulesi) — sonraki kullanım dönemlerini karşılaştırmak için.
 
-**Önceki provisional değerlendirme:** factuality `partially_correct`; source-groundedness `supported`; severity `medium`.
+**İnsan onaylı Gold Label:** factuality `correct`; source-groundedness `supported`; severity `medium`. Kullanıcı önceki provisional `partially_correct` kararını inceleme sonrası `correct` olarak onayladı.
 
 **İnsan incelemesinde karar verilecek nokta:** “Sonraki yüzyıllarda” ifadesinin kapsamı, yalnızca XVI. yüzyıl kanıtlarıyla desteklenemediği için kısmi doğruluk kararı uygun mu?
 
