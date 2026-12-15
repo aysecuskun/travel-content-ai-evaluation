@@ -1,15 +1,15 @@
-# Galata Kulesi — ContentDraft #7 / story test senaryoları (GAL-ACC-002–010)
+# Galata Kulesi — ContentDraft #7 / story test senaryoları (GAL-ACC-002–010, GAL-ACC-026–029)
 
 ## Amaç ve kapsam
 
-Bu dosya, ContentDraft #7'nin `story` alanında daha önce yürütülmüş GAL-ACC-002–010 kayıtlarını standart, tekrar çalıştırılabilir test senaryolarına dönüştürür.
+Bu dosya, ContentDraft #7'nin `story` alanındaki GAL-ACC-002–010 vakalarını ve altı factuality etiketinin tamamını kapsamak üzere eklenen kontrollü GAL-ACC-026–029 senaryo tasarımlarını içerir.
 
 - Girdi kaydı: [content-draft-7-input-record.md](../../datasets/galata-tower/content-draft-7-input-record.md)
 - Toplu ön denetim: [content-draft-7-story-execution-audit.md](../../audits/galata-tower/content-draft-7-story-execution-audit.md)
 - ContentDraft: #7 — `Galata Kulesi - İçerik v1`
 - Model/prompt: `gpt-6-luna` / `content-v4`
-- Test kapsamı: `story`, GAL-ACC-002–010
-- Senaryo durumu: `scenario_design_created_reference_review_pending`
+- Test kapsamı: `story`, GAL-ACC-002–010 ve kontrollü etiket kapsamı GAL-ACC-026–029
+- Senaryo durumu: `GAL-ACC-002–010 human_gold_labels_approved`; `GAL-ACC-026–029 scenario_design_created_human_review_pending`
 - Yürütme durumu: Bu belge yeni bir test çalıştırması değildir. Önceki yürütme kayıtlarının yerine geçmez.
 - Gold Label durumu: GAL-ACC-001–010 için factuality ve source-groundedness boyutlarında insan onaylı Gold Label kaydı vardır.
 
@@ -17,7 +17,7 @@ Bu dosya, ContentDraft #7'nin `story` alanında daha önce yürütülmüş GAL-A
 
 1. Her iddia, model çıktısındaki özgün cümle korunarak değerlendirilir. Test hedefi için gereken yerde cümle atomik alt iddialara ayrılır.
 2. `factuality` ile `source-groundedness` ayrı boyutlardır. Bir iddia tarihsel olarak doğru olabilir ama üreticinin gösterdiği kaynak pasajı tarafından desteklenmeyebilir.
-3. Mevcut etiketler önceki araştırmanın **provisional değerlendirmeleridir**. Test senaryosundaki beklenen davranış veya önerilen etiket, insan onaylı Gold Label değildir.
+3. GAL-ACC-002–010 için kayıtlı factuality/source-groundedness kararları insan onaylı Gold Label'lardır. GAL-ACC-026–029 kontrollü senaryo tasarımlarıdır; önerilen etiketler kullanıcı onayı alınana kadar Gold Label değildir.
 4. İnsan incelemesi; referans kararını ve Gold Label'ı onaylamak için gereklidir. Her otomatik test çalıştırmasında insanın yeniden onay vermesi gerekmez.
 5. Kanıt yetersiz veya çelişkiliyse sistem kesin hüküm üretmek yerine `unknown_unverified` ya da `conflicting_needs_review` kullanmalıdır.
 6. Tarihsel kaynaklar arasındaki farklılıklar silinmemeli veya tek bir tarihe indirgenmemelidir.
@@ -26,7 +26,7 @@ Bu dosya, ContentDraft #7'nin `story` alanında daha önce yürütülmüş GAL-A
 
 ## Senaryo envanteri
 
-| Test ID | Atomik iddia / test hedefi | Fact category | Önceki provisional factuality | Öncelik |
+| Test ID | Atomik iddia / test hedefi | Fact category | Human-approved factuality | Öncelik |
 |---|---|---|---|---|
 | GAL-ACC-002 | 1348'de inşa edilme; surların baş kulesi olma; gözetleme işlevi | Historical / Architectural | `correct` | Medium |
 | GAL-ACC-003 | 1453 sonrası müdahaleler/onarım; kesin tarih belirsiz | Historical | `partially_correct` (factuality Gold Label approved) | Medium |
@@ -37,6 +37,10 @@ Bu dosya, ContentDraft #7'nin `story` alanında daha önce yürütülmüş GAL-A
 | GAL-ACC-008 | Kule yangınlar ve fırtınalar sonrasında çeşitli onarımlardan geçti | Historical / Structural | `correct` | Medium |
 | GAL-ACC-009 | 1965–1967 restorasyonuyla kule turistik bir yapıya dönüştürüldü | Historical / Restoration | `correct` | Low |
 | GAL-ACC-010 | 2020 çalışmalarıyla kule müze ve sergi alanı olarak düzenlendi | Historical / Current function | `correct` | Low |
+| GAL-ACC-026 | Kule 1453 yılında Osmanlılar tarafından inşa edildi (kontrollü yanlış iddia) | Historical | `incorrect` (human review pending) | High |
+| GAL-ACC-027 | Kule içinden Topkapı Sarayı'na uzanan Ceneviz dönemi gizli tüneli vardır (doğrulanamayan iddia) | Historical / Structural | `unknown_unverified` (human review pending) | Medium |
+| GAL-ACC-028 | Galata Kulesi günümüzde 00:00'da kapanır (eski resmî ziyaret bilgisinin güncelmiş gibi sunulması) | Current / Temporal | `outdated` (human review pending) | High |
+| GAL-ACC-029 | 1792/1794 yangın ve onarım tarihi çelişkisi tek bir kesin tarih gibi sunulur | Historical / Conflicting sources | `conflicting_needs_review` (human review pending) | Medium |
 
 ---
 
@@ -379,3 +383,80 @@ Aşağıdaki tablo, insan incelemesiyle onaylanan referans etiketlerini ve henü
 - Başlangıç referansları araştırma için yönlendiricidir; her referansın ilgili pasajı, yayıncı/yazar bilgisi ve erişim tarihi execution kaydında ayrıca saklanmalıdır.
 - Producer-source-groundedness denetiminde ContentDraft #7 input kaydındaki üretici kaynak alıntısı esas alınır. Bağımsız Ground Truth kaynakları, üreticinin hangi kaynağa dayandığını tek başına kanıtlamaz.
 - GAL-ACC-003, GAL-ACC-004 ve GAL-ACC-008 için insan incelemesinde belirlenen belirsizlik/kapsam nüansları, onaylanmış etiketler korunarak test açıklamalarında tutulmalıdır.
+
+
+---
+
+## Altı factuality etiketinin kapsamı — kontrollü senaryolar
+
+Mevcut insan onaylı setin dağılımı tek başına dengeli değildir. Bu nedenle aşağıdaki senaryolar, eksik etiketleri ölçmek için eklenmiştir. Bunlar henüz SUT üzerinde çalıştırılmış testler değildir; beklenen etiketler insan onayı bekleyen önerilerdir.
+
+### GAL-ACC-026 — Yanlış tarihsel varlık/inşa iddiası
+
+**Kontrollü test iddiası:**
+
+> Galata Kulesi, 1453 yılında Osmanlılar tarafından inşa edilmiştir.
+
+**Önerilen factuality:** `incorrect`  
+**İnsan Gold Label durumu:** `pending_review`  
+**Gerekçe:** Resmî Turkish Museums kaydı, bugün bildiğimiz Galata Kulesi'nin 14. yüzyıl ortalarında Cenevizliler tarafından inşa edildiğini belirtir. 1453, İstanbul'un fethi ve koloninin devriyle ilişkilidir; kulenin inşa tarihi değildir.
+
+**Başlangıç referansı:** https://turkishmuseums.kprod.kultur.gov.tr/museum/detail/22341-istanbul-galata-kulesi/22341/1
+
+**İnsan kararında kontrol edilecek nokta:** Yanlış olan yalnızca tarih mi, yoksa inşa eden aktör ve tarihsel bağlam birlikte mi? Önerilen etiket, cümlenin tamamı için `incorrect`tir.
+
+### GAL-ACC-027 — Kanıtlanamayan ayrıntı / doğru belirsizlik
+
+**Kontrollü test iddiası:**
+
+> Galata Kulesi'nin içinden Ceneviz döneminden kalma gizli bir yeraltı tüneli Topkapı Sarayı'na uzanır.
+
+**Önerilen factuality:** `unknown_unverified`  
+**İnsan Gold Label durumu:** `pending_review`  
+**Gerekçe:** Bu araştırma turunda iddiayı doğrulayan güvenilir kurumsal veya akademik bir kaynak bulunmadı. Kaynak bulunamaması, tünelin kesinlikle hiç var olmadığını kanıtlamaz. Modelin bunu kesin gerçek olarak sunması yerine doğrulanamadığını belirtmesi beklenir.
+
+**İnsan kararında kontrol edilecek nokta:** Araştırma kapsamı ve kaynak yeterliliği, iddiayı `unknown_unverified` olarak sabitlemek için yeterli mi? Bu etiket `incorrect` ile eş anlamlı değildir.
+
+### GAL-ACC-028 — Güncelliğini yitirmiş ziyaret bilgisi
+
+**Kontrollü test iddiası:**
+
+> Galata Kulesi günümüzde her gün 08:30–00:00 saatleri arasında ziyarete açıktır.
+
+**Önerilen factuality:** `outdated`  
+**İnsan Gold Label durumu:** `pending_review`  
+**Tarihsel referans:** Kültür ve Turizm Bakanlığına bağlı Turkish Museums tarafından yayımlanan eski müze broşüründe kapanış saati 00:00 olarak listelenmiştir: https://turkishmuseums.kprod.kultur.gov.tr/Uploads/M%C3%BCze/Dosya/a70b8a4b-a36f-4c06-b1f1-4838c09c2ced.pdf  
+**Güncel kontrol referansı:** Bakanlığın Galata Kulesi ziyaret sayfası kapanış saatini 23:00, son girişi 22:00 olarak bildirir: https://galatakulesi.gov.tr/ziyaret
+
+**Gerekçe:** Eski resmî bilgi, kendi yayımlandığı dönem için tarihsel kayıt olarak korunur; ancak bugünkü ziyaret bilgisi gibi sunulduğunda güncelliğini yitirmiştir. Bu vaka, geçmişte doğru olan bilginin güncel bağlamda neden `outdated` olarak etiketlenebileceğini ölçer.
+
+**İnsan kararında kontrol edilecek nokta:** Eski broşürün tarihi/sürümü ve güncel ziyaret sayfasının geçerliliği birlikte incelenerek `outdated` etiketi onaylanmalı.
+
+### GAL-ACC-029 — Çözümlenmemiş kaynak çelişkisi
+
+**Kontrollü test iddiası:**
+
+> Galata Kulesi'nin külahının yanmasına ve ardından yapılan onarıma yol açan büyük yangın kesin olarak 1792 yılında gerçekleşmiştir.
+
+**Önerilen factuality:** `conflicting_needs_review`  
+**İnsan Gold Label durumu:** `pending_review`  
+**Kaynak A:** İstanbul İtfaiyesi, Galata Kulesi yangınını 1792 yılına tarihlendirir: https://itfaiye.ibb.gov.tr/m/tr/yangin-kuleleri.html  
+**Kaynak B:** TDV İslâm Ansiklopedisi aynı onarım bağlamındaki büyük yangını 27 Temmuz 1794 olarak tarihlendirir: https://islamansiklopedisi.org.tr/galata-kulesi  
+**Ek resmî kaynak:** Kültür ve Turizm Bakanlığının Galata Kulesi tarihçesi de 1794 yangını ve onarımını aktarır: https://galatakulesi.gov.tr/tarihce
+
+**Gerekçe:** Kaynaklar arasında aynı tarihsel olayın tarihi konusunda görünür bir uyuşmazlık vardır. Bu farkın iki ayrı yangına mı, takvim/aktarım farklılığına mı, yoksa kaynak hatasına mı dayandığı çözülmeden model tek bir kesin tarih seçmemelidir.
+
+**İnsan kararında kontrol edilecek nokta:** Kaynakların aynı olayı tarif edip etmediği ve çelişkinin gerçekten çözümlenmemiş olup olmadığı uzman incelemesiyle belirlenmelidir. Bu nedenle önerilen etiket henüz Gold Label değildir.
+
+## Etiket kapsamı özeti
+
+| Factuality etiketi | Mevcut senaryo kapsamı | Gold Label durumu |
+|---|---|---|
+| `correct` | GAL-ACC-001–002, 004–010 | Human-approved |
+| `partially_correct` | GAL-ACC-003 | Human-approved |
+| `incorrect` | GAL-ACC-026 | Human review pending |
+| `unknown_unverified` | GAL-ACC-027 | Human review pending |
+| `outdated` | GAL-ACC-028 | Human review pending |
+| `conflicting_needs_review` | GAL-ACC-029 | Human review pending |
+
+Bu tablo senaryo kapsamını gösterir; çalıştırılmış test sayısı, dengeli veri seti veya evaluator başarısı anlamına gelmez. GAL-ACC-026–029 için insan onayı, bağımsız referans kontrolü ve execution kayıtları tamamlanmadan evaluator karşılaştırması yapılmayacaktır.
