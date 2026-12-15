@@ -11,7 +11,7 @@ Bu dosya, ContentDraft #7'nin `story` alanında daha önce yürütülmüş GAL-A
 - Test kapsamı: `story`, GAL-ACC-002–010
 - Senaryo durumu: `scenario_design_created_reference_review_pending`
 - Yürütme durumu: Bu belge yeni bir test çalıştırması değildir. Önceki yürütme kayıtlarının yerine geçmez.
-- Gold Label durumu: GAL-ACC-001, GAL-ACC-002 ve GAL-ACC-004–010 için insan onaylı Gold Label kaydı vardır. GAL-ACC-003'ün factuality boyutu onaylanmış, source-groundedness boyutu beklemededir.
+- Gold Label durumu: GAL-ACC-001–010 için factuality ve source-groundedness boyutlarında insan onaylı Gold Label kaydı vardır.
 
 ## Test ve etiketleme kuralları
 
@@ -349,7 +349,7 @@ Aşağıdaki tablo, insan incelemesiyle onaylanan referans etiketlerini ve henü
 | Test ID | Human-approved factuality | Human-approved source-groundedness | Gold Label status | Evaluator prediction |
 |---|---|---|---|---|
 | GAL-ACC-002 | `correct` | `supported` | `approved` | `not_run` |
-| GAL-ACC-003 | `partially_correct` | `pending_review` | `partially_approved` | `not_run` |
+| GAL-ACC-003 | `partially_correct` | `unsupported` | `approved` | `not_run` |
 | GAL-ACC-004 | `correct` | `supported` | `approved` | `not_run` |
 | GAL-ACC-005 | `correct` | `supported` | `approved` | `not_run` |
 | GAL-ACC-006 | `correct` | `supported` | `approved` | `not_run` |
@@ -363,11 +363,11 @@ Aşağıdaki tablo, insan incelemesiyle onaylanan referans etiketlerini ve henü
 - İnsan onayı, referans etiketini Gold Label olarak sabitlemek için gereklidir; her otomatik evaluator çalıştırmasında yeniden istenmez.
 - Kanıt çelişkili/yetersizse veya evaluator güvenli karar veremiyorsa vaka ayrıca `human_review` rotasına alınır.
 - Onaylanan etiketler [GAL-ACC-002–010 insan inceleme kaydında](../../audits/galata-tower/GAL-ACC-002-010-human-review.md) ve GAL-ACC-001 için ayrı inceleme dosyasında tutulur.
-- GAL-ACC-003 source-groundedness kararı açık olduğundan bu vaka için `partially_approved` durumu korunur.
+- GAL-ACC-003 için source-groundedness=`unsupported` kararı kullanıcı tarafından 2026-12-15 tarihinde onaylandı; vaka artık iki boyutta da `approved` durumundadır.
 
 ## Sonraki yürütme adımları
 
-1. İnsan onayları [GAL-ACC-002–010 insan inceleme kaydına](../../audits/galata-tower/GAL-ACC-002-010-human-review.md) işlendi; GAL-ACC-003 source-groundedness kararı açık.
+1. İnsan onayları [GAL-ACC-002–010 insan inceleme kaydına](../../audits/galata-tower/GAL-ACC-002-010-human-review.md) işlendi; GAL-ACC-003'ün iki etiketi de onaylandı.
 2. Onaylanan kararları execution record şablonuna göre standart execution kayıtlarına aktar.
 3. GAL-ACC-001–010 için ortak alanların ve etiket ayrımının tutarlı olduğunu yeniden denetle.
 4. AI Evaluator henüz mevcut olmadığı/çalıştırılmadığı için evaluator tahminlerini `not_run` bırak.
