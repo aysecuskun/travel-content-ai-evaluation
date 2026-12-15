@@ -13,7 +13,7 @@
 
 | Test ID | Mevcut factuality etiketi | Source-groundedness | Audit notu |
 |---|---|---|---|
-| GAL-ACC-001 | correct | supported | 1348 tarihi için üç kurumsal kaynak aktarılmış; daha eski yapı olasılığına ilişkin nüans kaydedilmiş. |
+| GAL-ACC-001 | correct (provisional) | supported (provisional) | 1348 iddiasının kapsamı kurumsal ve akademik kaynaklarla yeniden karşılaştırıldı. İnsan kararı bekleniyor; Gold Label değil. [İnsan inceleme dosyası](./GAL-ACC-001-human-review.md). |
 | GAL-ACC-002 | correct | supported | Tahkimat ve gözetleme işlevleri iki alt iddiaya ayrılmış; her biri için destek sunulmuş. |
 | GAL-ACC-003 | unknown_unverified | unsupported | 1453 sonrası onarım iddiası kesinleşmiş olgu olarak sunulamıyor; ihtiyatlı etiket uygun görünüyor, insan onayı bekliyor. |
 | GAL-ACC-004 | partially_correct | supported | XVI. yüzyıl esir barındırma kullanımı destekleniyor; “sonraki yüzyıllarda” ifadesinin genişliği ve XVII. yüzyıl başındaki ambar kullanımına geçiş kısmi doğruluk gerekçesi. |
@@ -61,6 +61,7 @@ Bu tablo, mevcut yürütme kayıtlarında yazılı olan kararların envanteridir
 
 - [x] Ortak execution record şablonu oluşturuldu: [execution-record-template.md](https://github.com/aysecuskun/travel-content-ai-evaluation/blob/master/templates/execution-record-template.md). GAL-ACC-001–010 kayıtlarına uygulama henüz bekliyor.
 - [ ] GAL-ACC-001–002 için yürütme tarihi bulunabiliyorsa kanıtla kaydet; bulunamıyorsa not_recorded bırak.
+- [x] GAL-ACC-001 için kaynak karşılaştırması ve insan karar formu oluşturuldu; reviewer kararı ve Gold Label onayı bekleniyor.
 - [ ] On kaydın tamamında evaluator_type, human_reviewer, human_review_status ve gold_label_status alanlarını birbirinden ayır.
 - [ ] İnsan tarafından onaylanan factuality etiketlerini ayrı Gold Label alanına aktar; onaylanmayanları provisional tut.
 - [ ] GAL-ACC-004 kararının dönem kapsamını ve GAL-ACC-008 tarih farklılığını insan reviewer ile teyit et.
