@@ -16,7 +16,7 @@
 - İçerik üretim modeli: `gpt-6-luna`
 - Prompt sürümü: `content-v4`
 
-> Bu dosya, değerlendirme amacıyla oluşturulmuş bir kopya/kayıttır. Ajan uygulamasındaki özgün ContentDraft kaydını değiştirmeyin. Henüz hiçbir doğruluk etiketi atanmadı.
+> Bu dosya, değerlendirme amacıyla oluşturulmuş bir kopya/kayıttır. Ajan uygulamasındaki özgün ContentDraft kaydını değiştirmeyin. GAL-ACC-001 için factuality=`correct` ve source-groundedness=`supported` insan tarafından onaylanmış Gold Label olarak kaydedildi; GAL-ACC-002–010 etiketleri provisional durumdadır.
 
 ## 1. Üretilen çıktı (özgün hâli korunmuştur)
 
