@@ -27,7 +27,7 @@
 ### Input and output references
 
 - Exact generated output: [ContentDraft #7 input record](../../../datasets/galata-tower/content-draft-7-input-record.md), section `story`; original claim is retained below.
-- Test scenario: [GAL-ACC-002–010 scenarios](../content-draft-7-story-gal-acc-002-010-scenarios.md) (for GAL-ACC-001, see [original story scenarios](../content-draft-7-story-scenarios.md)).
+- Test scenario: [GAL-ACC-001 human review and Ground Truth](../../../audits/galata-tower/GAL-ACC-001-human-review.md).
 - Raw model output artifact/hash: `not_recorded`; source record is retained below.
 - SUT execution trace / log: `not_recorded`.
 
