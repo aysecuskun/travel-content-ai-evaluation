@@ -73,6 +73,25 @@ Her değerlendirme Issue'sunda aşağıdaki sıra izlenir:
 7. Issue kapsamındaki test seti tamamlandıktan sonra AI Evaluator çalıştırılır.
 8. Evaluator performansı ölçülür ve Issue raporu hazırlanır.
 
+## İlk çalışan bileşen
+
+Framework'ün ilk Python bileşeni Readiness Validator'dır. Değerlendirme paketinin çalıştırmaya hazır olup olmadığını; senaryo kimlikleri, artefakt/kanıt referansları, insan onayı, Gold Label izolasyonu ve runtime ayarları üzerinden kontrol eder.
+
+Geliştirme kurulumu ve test komutları:
+
+```bash
+python -m pip install -e ".[dev]"
+python -m pytest
+```
+
+İlk uygulama ve veri sözleşmeleri:
+- [Proje klasör yapısı](docs/project-structure.md)
+- [Readiness Validator](docs/readiness-validator.md)
+- [Orchestrator durum makinesi ve veri sözleşmeleri](docs/orchestrator-state-machine-and-data-contracts.md)
+- [Örnek evaluation paketi](examples/minimal-evaluation-package.json)
+
+Bu ilk sürüm henüz Evaluator çalıştırmaz, Gold Label doğruluğunu değerlendirmez veya dashboard sunmaz. Yalnızca çalıştırma öncesi readiness kontrollerini yapar.
+
 ## Depo yapısı
 
 - **datasets/** — Değerlendirme girdileri ve referans veri kayıtları.
