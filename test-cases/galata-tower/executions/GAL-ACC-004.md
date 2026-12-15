@@ -1,26 +1,26 @@
 ## Standardized execution metadata (template v1)
 
-- Execution ID: `EXEC-GAL-ACC-004-BASELINE`
+- Yürütme ID: `EXEC-GAL-ACC-004-BASELINE`
 - Test ID: `GAL-ACC-004`
-- Dataset / reference set version: `ContentDraft-7-working-record` (Git commit: `not_recorded`)
-- SUT repository: `aysecuskun/travel-content-ai-agent`
+- Veri kümesi / referans kümesi sürümü: `ContentDraft-7-working-record` (Git commit: `not_recorded`)
+- SUT deposu: `aysecuskun/travel-content-ai-agent`
 - SUT commit: `not_recorded`
-- Agent: `Content Agent / content generation output`
-- ContentDraft / workflow ID: `ContentDraft-7 / DiscoveryRun-8`
+- Ajan: `Content Agent / content generation output`
+- ContentDraft / iş akışı ID: `ContentDraft-7 / DiscoveryRun-8`
 - Model: `gpt-6-luna`
-- Prompt version: `content-v4`
-- Run date: `2026-12-14`
-- Evaluator type: `human` (manual research and human review; not an automated evaluator run)
-- Evaluator name/version: `manual_research_review / version not recorded`
+- Prompt sürümü: `content-v4`
+- Çalıştırma tarihi: `2026-12-14`
+- Değerlendirici türü: `human` (manual research and human review; not an automated evaluator run)
+- Değerlendirici adı/sürümü: `manual_research_review / version not recorded`
 - SUT execution status: `not_recorded` (the available record documents claim evaluation; it does not establish a reproducible SUT execution event)
 - Technical execution completion: `not_recorded`
 - Human evaluation status: `completed` (manual research and human Gold Label review)
-- Evaluation result: `NOT_EVALUATED` for automated evaluator; no automated prediction has been run
+- Değerlendirme sonucu: `NOT_EVALUATED` for automated evaluator; no automated prediction has been run
 - Human factuality Gold Label: `correct`
 - Human source-groundedness Gold Label: `supported`
-- Gold Label status: `approved`
-- Human reviewer: `user_project_owner`
-- Human review date: `2026-12-15`
+- Gold Label durumu: `approved`
+- İnsan değerlendirici: `user_project_owner`
+- İnsan inceleme tarihi: `2026-12-15`
 - Automated evaluator prediction: `not_run`
 - Evaluator-human agreement: `not_compared`
 
@@ -35,9 +35,9 @@
 
 - Factuality: `correct`
 - Source-groundedness: `supported`
-- Gold Label status: `approved`
-- Reviewer: `user_project_owner`
-- Review date: `2026-12-15`
+- Gold Label durumu: `approved`
+- İnceleyen: `user_project_owner`
+- İnceleme tarihi: `2026-12-15`
 - Rationale: Human-approved decision recorded in [GAL-ACC-001 review](../../../audits/galata-tower/GAL-ACC-001-human-review.md) or [GAL-ACC-002–010 review](../../../audits/galata-tower/GAL-ACC-002-010-human-review.md). Factuality and source-groundedness remain separate dimensions.
 
 ### Automated evaluator decision
@@ -46,10 +46,10 @@
 - Predicted source-groundedness: `not_run`
 - Evaluator rationale / evidence / confidence: `not_available`
 - Policy / schema compliance: `not_evaluated`
-- Routing decision: `not_evaluated`
+- Yönlendirme kararı: `not_evaluated`
 - Evaluator-human agreement: `not_compared`
 
-### Reproducibility and operational evidence
+### Tekrarlanabilirlik ve operasyonel kanıt
 
 - Input/output hashes, token usage, API calls, retry count, latency, cost, environment and screenshots: `not_recorded` unless explicitly documented in the historical record below.
 - Missing metadata is not inferred or backfilled.
