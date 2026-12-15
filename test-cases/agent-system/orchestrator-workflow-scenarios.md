@@ -1,4 +1,4 @@
-# Orchestrator Workflow — System Test Scenarios
+# Orchestrator İş Akışı — Sistem Test Senaryoları
 
 - Test edilen sistem: `aysecuskun/travel-content-ai-agent`
 - İncelenen bileşen: Orchestrator Agent
