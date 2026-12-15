@@ -39,8 +39,8 @@ Kullanıcı, GAL-ACC-002 ve GAL-ACC-004–010 vakalarının factuality etiketler
 
 Kullanıcı, bu vakaların her birini inceleyerek aşağıdaki iki boyutu onayladı:
 
-- Factuality: `correct`
-- Source-groundedness: `supported`
+- Olgusal doğruluk: `correct`
+- Kaynakla temellendirme: `supported`
 
 GAL-ACC-004 için önceki geçici `partially_correct` değerlendirmesi, kullanıcının sonraki insan incelemesi ve açık onayıyla `correct` olarak güncellendi. Bu değişiklik, “sonraki yüzyıllar” ifadesinin kapsamına ilişkin önceki ihtiyatlı değerlendirmeyi kullanıcı incelemesinin sonucu olarak supersede eder; kararın kaynağı ve tarihi bu dosyada korunur.
 
