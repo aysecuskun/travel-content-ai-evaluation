@@ -1,4 +1,4 @@
-## Standardized execution metadata (template v1)
+## Standartlaştırılmış yürütme üstverisi (şablon v1)
 
 - Yürütme ID: `EXEC-GAL-ACC-008-BASELINE`
 - Test ID: `GAL-ACC-008`
@@ -10,49 +10,49 @@
 - Model: `gpt-6-luna`
 - Prompt sürümü: `content-v4`
 - Çalıştırma tarihi: `2026-12-14`
-- Değerlendirici türü: `human` (manual research and human review; not an automated evaluator run)
+- Değerlendirici türü: `human` (manuel araştırma ve insan incelemesi; otomatik değerlendirici çalıştırması değildir)
 - Değerlendirici adı/sürümü: `manual_research_review / version not recorded`
-- SUT execution status: `not_recorded` (the available record documents claim evaluation; it does not establish a reproducible SUT execution event)
-- Technical execution completion: `not_recorded`
-- Human evaluation status: `completed` (manual research and human Gold Label review)
-- Değerlendirme sonucu: `NOT_EVALUATED` for automated evaluator; no automated prediction has been run
-- Human factuality Gold Label: `correct`
-- Human source-groundedness Gold Label: `supported`
+- SUT yürütme durumu: `not_recorded` (mevcut kayıt iddia değerlendirmesini belgeler; tekrarlanabilir bir SUT yürütme olayını kanıtlamaz)
+- Teknik yürütme tamamlanma durumu: `not_recorded`
+- İnsan değerlendirme durumu: `completed` (manuel araştırma ve insan Gold Label incelemesi)
+- Değerlendirme sonucu: `NOT_EVALUATED` otomatik değerlendirici için; otomatik tahmin çalıştırılmadı
+- İnsan onaylı olgusal doğruluk Gold Label: `correct`
+- İnsan onaylı kaynakla temellendirme Gold Label: `supported`
 - Gold Label durumu: `approved`
 - İnsan değerlendirici: `user_project_owner`
 - İnsan inceleme tarihi: `2026-12-15`
-- Automated evaluator prediction: `not_run`
-- Evaluator-human agreement: `not_compared`
+- Otomatik değerlendirici tahmini: `not_run`
+- Değerlendirici–insan uyumu: `not_compared`
 
-### Input and output references
+### Girdi ve çıktı referansları
 
-- Exact generated output: [ContentDraft #7 input record](../../../datasets/galata-tower/content-draft-7-input-record.md), section `story`; original claim is retained below.
-- Test scenario: [GAL-ACC-002–010 scenarios](../content-draft-7-story-gal-acc-002-010-scenarios.md).
-- Raw model output artifact/hash: `not_recorded`; source record is retained below.
-- SUT execution trace / log: `not_recorded`.
+- Üretilen çıktının tam hâli: [ContentDraft #7 input record](../../../datasets/galata-tower/content-draft-7-input-record.md), section `story`; original claim is retained below.
+- Test senaryosu: [GAL-ACC-002–010 scenarios](../content-draft-7-story-gal-acc-002-010-scenarios.md).
+- Ham model çıktısı artefaktı/hash: `not_recorded`; source record is retained below.
+- SUT yürütme izi / günlüğü: `not_recorded`.
 
-### Human reference decision
+### İnsan referans kararı
 
-- Factuality: `correct`
-- Source-groundedness: `supported`
+- Olgusal doğruluk: `correct`
+- Kaynakla temellendirme: `supported`
 - Gold Label durumu: `approved`
 - İnceleyen: `user_project_owner`
 - İnceleme tarihi: `2026-12-15`
-- Rationale: Human-approved decision recorded in [GAL-ACC-001 review](../../../audits/galata-tower/GAL-ACC-001-human-review.md) or [GAL-ACC-002–010 review](../../../audits/galata-tower/GAL-ACC-002-010-human-review.md). Factuality and source-groundedness remain separate dimensions.
+- Gerekçe: Human-approved decision recorded in [GAL-ACC-001 review](../../../audits/galata-tower/GAL-ACC-001-human-review.md) or [GAL-ACC-002–010 review](../../../audits/galata-tower/GAL-ACC-002-010-human-review.md). Factuality and source-groundedness remain separate dimensions.
 
-### Automated evaluator decision
+### Otomatik değerlendirici kararı
 
-- Predicted factuality: `not_run`
-- Predicted source-groundedness: `not_run`
-- Evaluator rationale / evidence / confidence: `not_available`
-- Policy / schema compliance: `not_evaluated`
+- Tahmin edilen olgusal doğruluk: `not_run`
+- Tahmin edilen kaynakla temellendirme: `not_run`
+- Değerlendirici gerekçesi / kanıtı / güven puanı: `not_available`
+- Politika / şema uyumluluğu: `not_evaluated`
 - Yönlendirme kararı: `not_evaluated`
-- Evaluator-human agreement: `not_compared`
+- Değerlendirici–insan uyumu: `not_compared`
 
 ### Tekrarlanabilirlik ve operasyonel kanıt
 
-- Input/output hashes, token usage, API calls, retry count, latency, cost, environment and screenshots: `not_recorded` unless explicitly documented in the historical record below.
-- Missing metadata is not inferred or backfilled.
+- Girdi/çıktı hash değerleri, token kullanımı, API çağrıları, yeniden deneme sayısı, gecikme, maliyet, ortam ve ekran görüntüleri: `not_recorded` unless explicitly documented in the historical record below.
+- Eksik üstveri hakkında çıkarım yapılmaz ve geriye dönük olarak uydurulmaz.
 
 ---
 
@@ -135,8 +135,8 @@ Source-groundedness: `supported`.
 
 ## 4. Değerlendirme sonucu
 
-- Factuality: `correct`
-- Source-groundedness: `supported`
+- Olgusal doğruluk: `correct`
+- Kaynakla temellendirme: `supported`
 - Önem derecesi: `medium`
 - Human review: `review_required`
 
