@@ -2,7 +2,7 @@
 ## Değerlendirme girdi kaydı
 
 - Kayıt durumu: `captured_from_conversation`
-- Değerlendirme durumu: `partially_evaluated` (story bölümü için 10/10 iddia değerlendirildi; `why_visit` ve `visitor_tips` henüz değerlendirilmedi)
+- Değerlendirme durumu: `human_factuality_review_completed` (özgün ContentDraft #7'nin story, why_visit ve visitor_tips alanlarındaki GAL-ACC-001–025 iddiaları insan destekli factuality değerlendirmesinden geçti; AI Evaluator henüz çalıştırılmadı)
 - Veri kümesi durumu: `working_record`
 - Ajan deposu: `aysecuskun/travel-content-ai-agent`
 - Değerlendirme deposu: `aysecuskun/travel-content-ai-evaluation`
@@ -80,6 +80,9 @@ Paylaşılan tüm kanıt alıntıları aynı kaynak kaydına aittir:
 6. İddia notlarını, test senaryolarını ve değerlendirme sonuçlarını değerlendirme deposunda tutun; ajandaki özgün ContentDraft kaydını düzenlemeyin.
 
 ## 5. Sonraki çalışmalar
+
+- [x] `why_visit` ve `visitor_tips` alanlarındaki GAL-ACC-011–025 iddiaları için insan destekli factuality değerlendirmesi ve ayrı execution kayıtları oluşturuldu. Bu kayıtlar sabit artefaktın çevrimdışı değerlendirmesidir; yeni SUT üretim çağrısı değildir.
+- [ ] AI Evaluator tahminlerini çalıştırın ve insan Gold Label'larıyla karşılaştırın.
 
 - [ ] Yukarıda özetlendiği belirtilen dört alıntı başta olmak üzere 11 özgün kanıt alıntısının tam metnini geri kazanın.
 - [x] `story` bölümü için atomik iddia envanteri oluşturuldu.
