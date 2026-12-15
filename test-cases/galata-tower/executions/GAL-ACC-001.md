@@ -63,7 +63,7 @@
 - Test ID: `GAL-ACC-001`
 - İlgili veri kaydı: `datasets/galata-tower/content-draft-7-input-record.md`
 - İlgili çıktı: ContentDraft `7`, bölüm `story`
-- Test durumu: `executed`
+- Test durumu: `human_reviewed_static_artifact` (mevcut ContentDraft çıktısının insan tarafından değerlendirilmesi; yeni SUT üretim çalıştırması değildir)
 - Değerlendirme etiketi: `correct`
 - Önem derecesi: `medium`
 - Değerlendirme türü: Tarihsel olgusal doğruluk
