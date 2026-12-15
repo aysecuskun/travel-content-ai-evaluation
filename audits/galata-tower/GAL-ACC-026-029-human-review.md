@@ -2,14 +2,14 @@
 
 - Dataset: Galata Tower / ContentDraft #7
 - Evaluation issue: #1 — AI Content Factuality Evaluation
-- Review date: 2026-12-15
-- Reviewer: `user_project_owner`
-- Review status: `approved`
+- İnceleme tarihi: 2026-12-15
+- İnceleyen: `user_project_owner`
+- İnceleme durumu: `approved`
 - Review type: human approval of proposed factuality Gold Labels
 - Scope: factuality only. Source-groundedness is a separate dimension and is not implicitly approved by this review.
 - Evaluator prediction: `not_run`
 
-## Approval record
+## Onay kaydı
 
 The project owner explicitly approved all four proposed factuality Gold Labels in the conversation on 2026-12-15. These are now human-approved Gold Labels. This approval does not mean the SUT has been executed or that the AI Evaluator has made predictions.
 
@@ -20,7 +20,7 @@ The project owner explicitly approved all four proposed factuality Gold Labels i
 | GAL-ACC-028 | “Galata Kulesi günümüzde her gün 08:30–00:00 saatleri arasında ziyarete açıktır.” | `outdated` | Approved |
 | GAL-ACC-029 | “Galata Kulesi'nin külahının yanmasına ve ardından yapılan onarıma yol açan büyük yangın kesin olarak 1792 yılında gerçekleşmiştir.” | `conflicting_needs_review` | Approved |
 
-## Reference basis and interpretation
+## Referans temeli ve yorum
 
 ### GAL-ACC-026 — `incorrect`
 
@@ -56,7 +56,7 @@ The Istanbul Fire Department's historical page attributes the burning of the tow
 
 The approved label is `conflicting_needs_review`, not a claim that 1792 or 1794 has been conclusively resolved.
 
-## Execution and evaluator status
+## Yürütme ve değerlendirici durumu
 
 - Scenario design: completed.
 - Human factuality Gold Label approval: completed for all four cases.
@@ -67,6 +67,6 @@ The approved label is `conflicting_needs_review`, not a claim that 1792 or 1794 
 - AI Evaluator prediction: `not_run`.
 - Issue #1: remains open.
 
-## Reproducibility note
+## Tekrarlanabilirlik notu
 
 These cases are controlled test claims designed to extend label coverage. They are not assertions that ContentDraft #7 originally contained these exact sentences. Keep the original generated content immutable and store these as separately identified test inputs.
