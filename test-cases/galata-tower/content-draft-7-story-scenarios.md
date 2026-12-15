@@ -4,9 +4,9 @@
 - Veri kümesi kaydı: `datasets/galata-tower/content-draft-7-input-record.md`
 - Taslak ID: `7`
 - Test edilen bölüm: `story`
-- Durum: `partially_executed` (10/10 senaryo için yürütme kaydı oluşturuldu)
-- Değerlendirme etiketleri: henüz atanmadı
-- Ground Truth: henüz toplanmadı
+- Durum: `completed_pending_audit` (10/10 senaryo için yürütme kaydı oluşturuldu)
+- Değerlendirme etiketleri: Her yürütme kaydında atandı; toplu tutarlılık denetimi bekliyor.
+- Ground Truth: Her senaryo için bağımsız kaynak araştırması yürütme kayıtlarında belgelendi; kaynak kalitesi ve kanıt bağımsızlığı toplu denetimde gözden geçirilecek.
 
 Bu senaryolar özellikle küçük ve uygulamalı tutulmuştur. Amaçları nelerin doğrulanması gerektiğini tanımlamaktır; herhangi bir iddianın doğru veya yanlış olduğunu peşinen kabul etmezler.
 
