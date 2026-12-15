@@ -14,7 +14,7 @@ Kullanıcı, GAL-ACC-002 ve GAL-ACC-004–010 vakalarının factuality etiketler
 | Test ID | Human-approved factuality Gold Label | Human-approved source-groundedness Gold Label | Gold Label status |
 |---|---|---|---|
 | GAL-ACC-002 | `correct` | `supported` | `approved` |
-| GAL-ACC-003 | `partially_correct` | `pending_review` | `partially_approved` |
+| GAL-ACC-003 | `partially_correct` | `unsupported` | `approved` |
 | GAL-ACC-004 | `correct` | `supported` | `approved` |
 | GAL-ACC-005 | `correct` | `supported` | `approved` |
 | GAL-ACC-006 | `correct` | `supported` | `approved` |
@@ -27,11 +27,13 @@ Kullanıcı, GAL-ACC-002 ve GAL-ACC-004–010 vakalarının factuality etiketler
 
 **İnsan tarafından onaylanan factuality etiketi:** `partially_correct`
 
+**İnsan tarafından onaylanan source-groundedness etiketi:** `unsupported` (2026-12-15).
+
 **Karar gerekçesi:** 1453 sonrasında Galata Kulesi'nde yapısal müdahaleler ve onarımlar gerçekleştiğine ilişkin tarihsel bilgiler vardır. Bununla birlikte bilgiler tek bir kesin tarihe, tek bir onarım olayına veya bütünüyle kesinleşmiş bir kronolojiye indirgenemez. Kaynaklar farklı dönem ve müdahalelere işaret eder; Zağanos Paşa tarafından yeniden yükseltildiği anlatısı rivayet niteliğindedir. Bu nedenle özgün iddianın genel yönü bütünüyle yanlış değildir, ancak kesin ve tekil bir olay gibi sunulması aşırı kesinlik yaratır.
 
-**Source-groundedness:** `pending_review`. ContentDraft girdi kaydında üretici tarafından sunulan Wikipedia alıntısı fetih sonrasındaki devri anlatır; onarım iddiasını doğrudan destekleyen alıntı değildir. Bağımsız Ground Truth bulguları, üreticinin gösterdiği kaynağın iddiayı desteklediği anlamına gelmez.
+**Source-groundedness gerekçesi:** ContentDraft girdi kaydındaki üretici Wikipedia alıntısı, 1453 sonrasında Pera'daki Cenevizlilerin koloniyi Osmanlı yönetimine devretmesini anlatır; kuledeki hasarlı bölümlerin onarıldığını söylemez. Bu nedenle üreticinin sunduğu kanıt, onarım iddiasını desteklememektedir. Bağımsız Ground Truth bulguları, üreticinin gösterdiği kaynağın iddiayı desteklediği anlamına gelmez.
 
-**Gold Label durumu:** Factuality boyutu insan tarafından onaylandı; source-groundedness boyutu henüz onaylanmadı. İki boyut birlikte tamamlanana kadar bu vaka için genel Gold Label tamamlanmış sayılmaz.
+**Gold Label durumu:** Kullanıcı 2026-12-15 tarihinde factuality=`partially_correct` ve source-groundedness=`unsupported` kararlarını onayladı. İki boyut da onaylandığından GAL-ACC-003 Gold Label durumu `approved` olarak güncellendi.
 
 ## GAL-ACC-002 ve GAL-ACC-004–010 — Onay kaydı
 
@@ -47,5 +49,5 @@ GAL-ACC-004 için önceki geçici `partially_correct` değerlendirmesi, kullanı
 1. Bu dosya insan onayını kaydeder; otomatik evaluator çalıştırması değildir.
 2. Tüm evaluator tahminleri `not_run` olarak kalır.
 3. İnsan onaylı Gold Label, içerik yayımlama izni veya Orchestrator PASS kararı değildir.
-4. GAL-ACC-003'ün source-groundedness boyutu açık kalır; bağımsız factuality kanıtı ile üreticinin kaynak alıntısı birbirine karıştırılmamalıdır.
+4. GAL-ACC-003 source-groundedness kararı 2026-12-15 tarihinde kullanıcı tarafından `unsupported` olarak onaylandı; bağımsız factuality kanıtı ile üreticinin kaynak alıntısı birbirine karıştırılmamalıdır.
 5. Bu kararlar yalnızca ContentDraft #7'nin `story` iddiaları ve burada belirtilen test ID'leri için geçerlidir.
