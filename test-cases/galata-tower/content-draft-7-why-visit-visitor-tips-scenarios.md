@@ -92,7 +92,7 @@ Bu bölüm, senaryo iddialarının ContentDraft üreticisinin atıf yaptığı V
 | GAL-ACC-013 | İstanbul Büyükşehir Belediyesi'nin SSS içeriği kuleyi Romanesk mimari örneklerinden biri olarak tanımlar. | `correct` | Gerekli değil; kullanıcı onayladı (Gold Label). |
 | GAL-ACC-014 | Turkish Museums ve AKM, kulenin silindirik gövdesinin taştan olduğunu belirtir. | `correct` | Gerekli değil; kullanıcı onayladı (Gold Label). |
 | GAL-ACC-015 | Turkish Museums toplam 11 kat bulunduğunu ve bodrum, zemin, asma katın sayıya dâhil olduğunu açıkça belirtir. | `correct` | Gerekli değil; kullanıcı onayladı (Gold Label). |
-| GAL-ACC-016 | Üretici kaynağın güncel sayfası Takiyüddin dönemi ve Kurtuluş Savaşı fotoğraflarını içeren kat düzenini anlatır. Turkish Museums'un güncel müze açıklaması ise farklı bir sergi/kat dağılımı verir ve bu iki içeriği aynı şekilde listelemez. Tarih damgalı müze sergi envanteri bulunmadan bunların 2026'daki mevcut sergi içeriği olduğu doğrulanamaz. | `unknown_unverified` | Gerekli: tarihsel sergi bilgisi ile güncel sergi bilgisi ayrıştırılmalı. |
+| GAL-ACC-016 | Üretici kaynağın güncel sayfası Takiyüddin dönemi ve Kurtuluş Savaşı fotoğraflarını içeren kat düzenini anlatır. Turkish Museums'un güncel müze açıklaması ise farklı bir sergi/kat dağılımı verir ve bu iki içeriği aynı şekilde listelemez. Tarih damgalı müze sergi envanteri bulunmadan bunların 2026'daki mevcut sergi içeriği olduğu doğrulanamaz. | `unknown_unverified` | İnsan incelemesi tamamlandı; kullanıcı Gold Label olarak onayladı. |
 | GAL-ACC-017 | Hem üretici kaynağın sayfası hem Turkish Museums, Hezârfen Ahmed Çelebi uçuşunu anlatan animasyon/simülasyonu doğrular; Turkish Museums bunu 2. katta konumlandırır. | `correct` | Gerekli değil; kullanıcı onayladı (Gold Label). |
 | GAL-ACC-018 | Turkish Museums 7. katta seyir dürbünlerini doğrular; geçici sergi salonunu ise 3. katta tanımlar. Üretici kaynağın güncel sayfası geçici sergi alanını 7. katta tarif eder. Birleşik iddianın bir bölümü doğrulanırken diğer bölümü kaynaklar arasında çelişmektedir. | `partially_correct` (atomik alt iddialar ayrı kaydedilmeli) | Gerekli: geçici sergi alanının güncel katı netleştirilmeli. |
 | GAL-ACC-019 | Turkish Museums 8. kattaki panoramik seyir balkonunu doğrular. | `correct` | Gerekli değil; kullanıcı onayladı (Gold Label). |
@@ -165,4 +165,10 @@ Bu onay yalnızca factuality etiketlerini kapsar; source-groundedness onayı de�
 ### Ek insan Gold Label onayı — GAL-ACC-012 (2026-12-15)
 
 Kullanıcı, Galata Kulesi'nin 62,59 m yüksekliği iddiası için kaynakların ölçüm referans noktaları arasındaki uyuşmazlık nedeniyle önerilen `conflicting_needs_review` factuality etiketini açıkça onayladı. Bu karar GAL-ACC-012'nin Gold Label'ını sabitler. Bu etiket, ölçümün kendisi hakkında tek bir kesin yükseklik hükmü değildir; referans tanımlarının çelişkili olduğunu ve kararın bu bağlamla raporlanması gerektiğini belirtir.
+
+
+
+### Ek insan Gold Label onayı — GAL-ACC-016 (2026-12-15)
+
+Kullanıcı, GAL-ACC-016 için önerilen `unknown_unverified` factuality etiketini açıkça onayladı. Gerekçe: üretici kaynağın anlattığı tarihsel sergi içeriği ile Turkish Museums'un güncel müze/kat açıklaması aynı değildir; tarih damgalı güncel sergi envanteri bulunmadığından bu eserlerin 2026'daki mevcut sergide yer aldığı doğrulanamamaktadır. Bu karar iddianın kesin olarak yanlış olduğunu söylemez; mevcut kanıtla doğrulanamadığını belirtir. Onay yalnızca factuality boyutundadır, source-groundedness kararını kapsamaz.
 
