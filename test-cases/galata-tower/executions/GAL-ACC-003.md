@@ -12,8 +12,9 @@
 - Run date: `2026-12-14`
 - Evaluator type: `human` (manual research and human review; not an automated evaluator run)
 - Evaluator name/version: `manual_research_review / version not recorded`
-- Execution status: `executed` (historical manual evaluation record)
-- Execution completed technically: `yes` (manual research record exists)
+- SUT execution status: `not_recorded` (the available record documents claim evaluation; it does not establish a reproducible SUT execution event)
+- Technical execution completion: `not_recorded`
+- Human evaluation status: `completed` (manual research and human Gold Label review)
 - Evaluation result: `NOT_EVALUATED` for automated evaluator; no automated prediction has been run
 - Human factuality Gold Label: `partially_correct`
 - Human source-groundedness Gold Label: `unsupported`
@@ -23,9 +24,9 @@
 - Automated evaluator prediction: `not_run`
 - Evaluator-human agreement: `not_compared`
 
-### Immutable input and output references
+### Input and output references
 
-- Exact generated output: [ContentDraft #7 input record](../../../../datasets/galata-tower/content-draft-7-input-record.md), section `story`; original claim is retained below.
+- Exact generated output: [ContentDraft #7 input record](../../../datasets/galata-tower/content-draft-7-input-record.md), section `story`; original claim is retained below.
 - Test scenario: [GAL-ACC-002–010 scenarios](../content-draft-7-story-gal-acc-002-010-scenarios.md) (for GAL-ACC-001, see [original story scenarios](../content-draft-7-story-scenarios.md)).
 - Raw model output artifact/hash: `not_recorded`; source record is retained below.
 - SUT execution trace / log: `not_recorded`.
@@ -37,7 +38,7 @@
 - Gold Label status: `approved`
 - Reviewer: `user_project_owner`
 - Review date: `2026-12-15`
-- Rationale: Human-approved decision recorded in [GAL-ACC-001 review](../../audits/galata-tower/GAL-ACC-001-human-review.md) or [GAL-ACC-002–010 review](../../audits/galata-tower/GAL-ACC-002-010-human-review.md). Factuality and source-groundedness remain separate dimensions.
+- Rationale: Human-approved decision recorded in [GAL-ACC-001 review](../../../audits/galata-tower/GAL-ACC-001-human-review.md) or [GAL-ACC-002–010 review](../../../audits/galata-tower/GAL-ACC-002-010-human-review.md). Factuality and source-groundedness remain separate dimensions.
 
 ### Automated evaluator decision
 
