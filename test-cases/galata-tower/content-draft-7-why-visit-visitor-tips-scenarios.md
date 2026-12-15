@@ -130,8 +130,9 @@ Bu bölüm, senaryo iddialarının ContentDraft üreticisinin atıf yaptığı V
 - Önerilen etiketler: 15/15 senaryo için kaydedildi.
 - İnsan incelemesi gereken vakalar: GAL-ACC-012, 016, 018, 023, 025 (araştırma anındaki durum; tümü sonradan kullanıcı tarafından onaylandı).
 - Gold Label onayı: 15 senaryonun tamamı kullanıcı tarafından onaylandı; beş insan incelemesi kararı da tamamlandı.
-- Teknik SUT yürütmesi: yapılmadı.
-- Execution kayıtları: oluşturulmadı.
+- Sabit ContentDraft #7 artefaktı üzerinde insan destekli factuality değerlendirmesi: 15/15 tamamlandı.
+- Execution kayıtları: GAL-ACC-011–025 için 15 ayrı `static_artifact_evaluation` dosyası oluşturuldu.
+- Yeni SUT üretim çağrısı: bu sabit çıktı değerlendirmesi için gerekli değil; özgün çıktı korunur.
 - AI Evaluator: çalıştırılmadı.
 
 
