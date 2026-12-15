@@ -1,7 +1,7 @@
 """Compose package loading and readiness validation into one workflow."""
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
