@@ -87,6 +87,8 @@ python -m pytest
 İlk uygulama ve veri sözleşmeleri:
 - [Proje klasör yapısı](docs/project-structure.md)
 - [Readiness Validator](docs/readiness-validator.md)
+- [Deterministic Validator](docs/deterministic-validator.md)
+- [Deterministic Validator](docs/deterministic-validator.md)
 - [Orchestrator durum makinesi ve veri sözleşmeleri](docs/orchestrator-state-machine-and-data-contracts.md)
 - [Örnek evaluation paketi](examples/minimal-evaluation-package.json)
 
