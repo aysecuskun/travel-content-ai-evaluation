@@ -64,6 +64,9 @@ def _extract_artifact_sections(path: str | Path) -> dict[str, str]:
 def _validate_evidence_record(record: Any) -> tuple[bool, str]:
     if not isinstance(record, dict):
         return False, "Evidence record must be an object."
+    evidence_id = record.get("evidence_id")
+    if not isinstance(evidence_id, str) or not evidence_id.strip():
+        return False, "Evidence ID is missing."
     if record.get("evidence_role") != "independent_factuality_reference":
         return False, "Only independent factuality references may enter this package."
     content = record.get("content")
@@ -79,6 +82,8 @@ def _validate_evidence_record(record: Any) -> tuple[bool, str]:
         value = source.get(field)
         if not isinstance(value, str) or not value.strip():
             return False, f"Evidence source metadata is missing {field}."
+    if not source["url"].startswith(("https://", "http://")):
+        return False, "Evidence source URL must use HTTP or HTTPS."
     return True, ""
 
 
@@ -108,6 +113,8 @@ def build_bulk_package(
         raise BulkPackageError("Scenario manifest must contain scenarios.")
     if not isinstance(evidence_records, list):
         raise BulkPackageError("Evidence capture dataset must contain an evidence list.")
+    if evidence_dataset.get("status") not in {"captured_not_package_validated", "approved"}:
+        raise BulkPackageError("Evidence capture dataset is not in an accepted capture state.")
 
     expected_count = manifest.get("scenario_count")
     if expected_count != len(manifest_scenarios):
@@ -132,6 +139,8 @@ def build_bulk_package(
     sections = _extract_artifact_sections(artifact_record_path)
     evidence_by_test: dict[str, list[dict[str, Any]]] = {}
     evidence_issues_by_test: dict[str, list[str]] = {}
+    known_test_ids = set(manifest_ids)
+    seen_evidence_ids: set[str] = set()
     for record in evidence_records:
         if not isinstance(record, dict):
             raise BulkPackageError("Evidence capture contains a non-object record.")
@@ -139,6 +148,16 @@ def build_bulk_package(
         if not isinstance(applies_to, list) or any(not isinstance(item, str) for item in applies_to):
             raise BulkPackageError("Every evidence record requires applies_to_test_ids.")
         valid, reason = _validate_evidence_record(record)
+        evidence_id = record.get("evidence_id")
+        if isinstance(evidence_id, str):
+            if evidence_id in seen_evidence_ids:
+                raise BulkPackageError(f"Duplicate evidence_id in capture dataset: {evidence_id}.")
+            seen_evidence_ids.add(evidence_id)
+        unknown_test_ids = sorted(set(applies_to) - known_test_ids)
+        if unknown_test_ids:
+            raise BulkPackageError(
+                f"Evidence {evidence_id} references unknown test IDs: {unknown_test_ids}."
+            )
         for test_id in applies_to:
             if valid:
                 source = record["source"]
@@ -170,6 +189,14 @@ def build_bulk_package(
 
         mode = item.get("execution_mode")
         section = item.get("content_section")
+        dimensions = item.get("required_dimensions", ["factuality"])
+        if dimensions != ["factuality"]:
+            blocked.append({
+                "test_id": test_id,
+                "reason_code": "EVALUATION_DIMENSION_MISMATCH",
+                "detail": "Issue #1 bulk preparation accepts factuality-only scenarios.",
+            })
+            continue
         if mode == "static_artifact_evaluation":
             artifact_content = sections.get(section)
             if not artifact_content:
@@ -221,7 +248,7 @@ def build_bulk_package(
             "gold_label_status": "approved",
             "evaluator_input": {
                 "claim": item["claim"],
-                "evaluation_dimensions": list(item.get("required_dimensions", ["factuality"])),
+                "evaluation_dimensions": list(dimensions),
                 "evidence_ids": evidence_ids,
                 "scope_note": item.get(
                     "scope_note",
