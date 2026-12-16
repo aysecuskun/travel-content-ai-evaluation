@@ -24,6 +24,8 @@ SOURCE_GROUNDEDNESS_LABELS = {
     "insufficient_evidence",
     "conflicting_evidence",
 }
+SUPPORTED_DIMENSIONS = {"factuality", "source_groundedness"}
+DEFAULT_DIMENSIONS = ("factuality", "source_groundedness")
 
 
 class EvaluatorInputError(ValueError):
@@ -69,10 +71,17 @@ class EvaluatorInput:
             raise EvaluatorInputError(
                 "evaluation_dimensions must be a non-empty list of unique strings."
             )
+        unsupported = sorted(set(dimensions) - SUPPORTED_DIMENSIONS)
+        if unsupported:
+            raise EvaluatorInputError(
+                "Unsupported evaluation dimensions: " + ", ".join(unsupported)
+            )
         if not isinstance(evidence_ids, list) or any(
             not isinstance(item, str) or not item.strip() for item in evidence_ids
         ):
             raise EvaluatorInputError("evidence_ids must be a list of non-empty strings.")
+        if len(evidence_ids) != len(set(evidence_ids)):
+            raise EvaluatorInputError("evaluator_input.evidence_ids must not contain duplicates.")
         if not isinstance(scope_note, str):
             raise EvaluatorInputError("scope_note must be a string.")
 
@@ -102,11 +111,11 @@ class EvaluatorInput:
 
 @dataclass(frozen=True)
 class EvaluatorOutput:
-    """Normalized, validated Evaluator decision for the supported dimensions."""
+    """Normalized decision; unrequested dimensions are represented as None."""
 
     test_id: str
-    factuality: str
-    source_groundedness: str
+    factuality: str | None
+    source_groundedness: str | None
     rationale: str
     confidence: float
     evidence_refs: tuple[str, ...]
@@ -114,6 +123,10 @@ class EvaluatorOutput:
     def to_dict(self) -> dict[str, Any]:
         result = asdict(self)
         result["evidence_refs"] = list(self.evidence_refs)
+        if self.factuality is None:
+            result.pop("factuality")
+        if self.source_groundedness is None:
+            result.pop("source_groundedness")
         return result
 
 
@@ -125,25 +138,44 @@ class Evaluator(Protocol):
 
 
 def validate_evaluator_output(
-    raw_output: Any, *, expected_test_id: str, allowed_evidence_ids: set[str]
+    raw_output: Any,
+    *,
+    expected_test_id: str,
+    allowed_evidence_ids: set[str],
+    expected_dimensions: tuple[str, ...] | list[str] = DEFAULT_DIMENSIONS,
 ) -> EvaluatorOutput:
-    """Validate shape and labels; this does not verify whether the decision is true."""
+    """Validate only the requested dimensions and reject unrequested labels."""
     if not isinstance(raw_output, Mapping):
         raise EvaluatorOutputError("Evaluator output must be an object.")
+    if (
+        not isinstance(expected_dimensions, (tuple, list))
+        or not expected_dimensions
+        or len(set(expected_dimensions)) != len(expected_dimensions)
+        or set(expected_dimensions) - SUPPORTED_DIMENSIONS
+    ):
+        raise EvaluatorOutputError("Expected evaluation dimensions are invalid.")
 
-    factuality = raw_output.get("factuality")
-    source_groundedness = raw_output.get("source_groundedness")
+    test_id = raw_output.get("test_id")
+    if test_id != expected_test_id:
+        raise EvaluatorOutputError("Evaluator output test_id does not match the input.")
+
+    dimension_fields = {
+        "factuality": FACTUALITY_LABELS,
+        "source_groundedness": SOURCE_GROUNDEDNESS_LABELS,
+    }
+    for dimension in SUPPORTED_DIMENSIONS:
+        if dimension in expected_dimensions:
+            if raw_output.get(dimension) not in dimension_fields[dimension]:
+                raise EvaluatorOutputError(f"Unsupported {dimension} label.")
+        elif dimension in raw_output:
+            raise EvaluatorOutputError(
+                f"Evaluator output contains unrequested dimension: {dimension}."
+            )
+
     rationale = raw_output.get("rationale")
     confidence = raw_output.get("confidence")
     evidence_refs = raw_output.get("evidence_refs")
-    test_id = raw_output.get("test_id")
 
-    if test_id != expected_test_id:
-        raise EvaluatorOutputError("Evaluator output test_id does not match the input.")
-    if factuality not in FACTUALITY_LABELS:
-        raise EvaluatorOutputError("Unsupported factuality label.")
-    if source_groundedness not in SOURCE_GROUNDEDNESS_LABELS:
-        raise EvaluatorOutputError("Unsupported source_groundedness label.")
     if not isinstance(rationale, str) or not rationale.strip():
         raise EvaluatorOutputError("rationale must be a non-empty string.")
     if (
@@ -166,8 +198,8 @@ def validate_evaluator_output(
 
     return EvaluatorOutput(
         test_id=test_id,
-        factuality=factuality,
-        source_groundedness=source_groundedness,
+        factuality=raw_output.get("factuality"),
+        source_groundedness=raw_output.get("source_groundedness"),
         rationale=rationale.strip(),
         confidence=float(confidence),
         evidence_refs=tuple(evidence_refs),
@@ -189,11 +221,12 @@ class MockEvaluator:
 def run_evaluator(
     evaluator: Evaluator, evaluator_input: EvaluatorInput
 ) -> EvaluatorOutput:
-    """Run an Evaluator and validate its untrusted response against the input."""
+    """Run an Evaluator and validate its response against the requested dimensions."""
     raw_output = evaluator.evaluate(evaluator_input)
     allowed_ids = {str(item["evidence_id"]) for item in evaluator_input.evidence}
     return validate_evaluator_output(
         raw_output,
         expected_test_id=evaluator_input.test_id,
         allowed_evidence_ids=allowed_ids,
+        expected_dimensions=evaluator_input.evaluation_dimensions,
     )
