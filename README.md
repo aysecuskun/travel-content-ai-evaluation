@@ -1,151 +1,164 @@
 # Travel Content AI Evaluation
 
-**Bağımsız bir yapay zekâ değerlendirme çerçevesi | An independent AI evaluation framework**
+**Bağımsız AI Evaluation çalışma laboratuvarı | Independent AI Evaluation practice lab**
+
+[![Python](https://img.shields.io/badge/Python-3.15-blue)](https://www.python.org/)
+[![Tests](https://img.shields.io/badge/tests-pytest-informational)](https://docs.pytest.org/)
+[![License: PolyForm Noncommercial](https://img.shields.io/badge/License-PolyForm_Noncommercial_1.0.0-lightgrey)](LICENSE)
+
+## Türkçe
+
+### Proje hakkında
+
+Travel Content AI Evaluation; LLM tabanlı uygulamaların ve AI agent sistemlerinin çıktısını, değerlendirme yöntemlerini ve otomatik evaluator kararlarını incelemek için geliştirilmiş bağımsız bir çalışma ve deney deposudur.
+
+Bu depo, [Travel Content AI Agent](https://github.com/aysecuskun/travel-content-ai-agent) projesinden ayrı tutulur. Agent deposu gerçek uygulamanın geliştirilmesi ve canlı uçtan uca (E2E) sistem testleri içindir. Bu depo ise AI Evaluation pratiği, test verisi, Gold Label yönetimi, evaluator deneyleri, maliyet ölçümü ve sonuçların raporlanmasına odaklanır.
+
+### Bu depoda neler var?
+
+- **Manuel AI değerlendirmesi:** Galata Kulesi ContentDraft #7 üzerinde iddia incelemesi, Ground Truth, kaynak kontrolü ve insan onaylı Gold Label çalışmaları.
+- **Evaluation veri kümeleri:** Test senaryoları, değerlendirme paketleri, referans kararlar ve kanıt kayıtları.
+- **Evaluator otomasyonu:** Mock ve canlı evaluator adaptörleri; senaryo bazında çalıştırma kayıtları.
+- **Evaluator ölçümü:** Otomatik kararların insan onaylı Gold Label kararlarıyla karşılaştırılması.
+- **Maliyet ve token takibi:** Canlı değerlendirme çağrılarının token kullanımı ve tahmini API maliyeti.
+- **Evaluation Studio:** Sonuçları incelemek için Streamlit tabanlı dashboard.
+- **Raporlama:** JSON raporları ve tekrar incelenebilir execution kayıtları.
+
+### Galata Kulesi factuality çalışması
+
+**GitHub Issue #1 – AI İçerik Doğruluğu Değerlendirmesi** tamamlandı.
+
+| Çalışma | Sonuç |
+|---|---:|
+| Ayrı pilot | GAL-ACC-001 |
+| Toplu canlı değerlendirme | 28 senaryo |
+| Başarılı / başarısız çağrı | 28 / 0 |
+| Gold Label ile uyum | 17 |
+| Gold Label ile uyuşmazlık | 11 |
+| Uyum oranı | %60,71 |
+| Toplam token | 28.176 |
+| Tahmini toplu API maliyeti | $0.00547920 |
+
+**Önemli yorum:** %60,71 modelin factuality doğruluk oranı değildir. Bu oran, otomatik evaluator kararlarının insan tarafından onaylanmış Gold Label kararlarıyla uyuşma oranıdır. Uyuşmazlıklar insan incelemesi olmadan Gold Label'ları değiştirmek için kullanılmaz.
+
+Raporlar:
+- [GAL-ACC-001 canlı pilot raporu](datasets/galata-tower/reports/GAL-ACC-001-live-pilot-report.json)
+- [28 senaryoluk toplu canlı rapor](datasets/galata-tower/reports/GALATA-ISSUE-1-bulk-live-report.json)
+
+### Kapsam ve repo ayrımı
+
+Bu repo, tamamlanan Issue #1 çalışmasının yöntemlerini, kodunu ve kanıtlarını koruyan AI Evaluation laboratuvarıdır. Issue #2–#9, mevcut proje kapsamı dışında bırakılarak `not_planned` gerekçesiyle kapatılmıştır; bu başlıkların tamamlandığı iddia edilmez.
+
+Gerçek uygulamanın canlı E2E sistem testleri, workflow çalışma kayıtları ve operasyonel test raporları **[travel-content-ai-agent](https://github.com/aysecuskun/travel-content-ai-agent)** reposunda tutulacaktır. Bu repo yeni bir E2E test yürütme alanı değildir.
+
+### Kurulum
+
+Python ortamında geliştirme bağımlılıklarını kur:
+
+```bash
+python -m pip install -e ".[dev,openai]"
+```
+
+Testleri çalıştır:
+
+```bash
+python -m pytest -q
+```
+
+Dashboard'u başlat:
+
+```bash
+streamlit run dashboard/app.py
+```
+
+Canlı OpenAI evaluator çağrıları için `.env` içinde gerekli API anahtarı ve model yapılandırması bulunmalıdır. Gerçek API çağrıları ücret oluşturabilir. Birim testleri ve mock evaluator çalıştırmaları gerçek API çağrısı yapmaz.
+
+Toplu factuality değerlendirmesini yeniden çalıştırmak için:
+
+```bash
+python -m ai_eval_automation.bulk_live_runner \
+  --package datasets/galata-tower/automated/GALATA-ISSUE-1-bulk-package.json \
+  --gold-labels datasets/galata-tower/gold-labels/gold-labels-v2.json
+```
+
+### Proje yapısı
+
+- `datasets/` — Evaluation girdileri, senaryolar, Gold Label'lar ve raporlar.
+- `evaluation_runs/` — Senaryo bazında çalıştırma kayıtları.
+- `src/ai_eval_automation/` — Paket yükleme, doğrulama, evaluator adaptörleri ve workflow otomasyonu.
+- `dashboard/` — Streamlit Evaluation Studio.
+- `tests/` — Otomasyon bileşenlerinin testleri.
+- `docs/`, `audits/`, `templates/` — Dokümantasyon, inceleme ve kayıt şablonları.
+
+### Temel ilkeler
+
+- Kanıt, varsayımdan önce gelir.
+- Factuality ile source-groundedness ayrı değerlendirilir.
+- İnsan onaylı Gold Label ile AI tahmini birbirine karıştırılmaz.
+- Evaluator'ın çalışması, kararının doğru olduğunu kanıtlamaz.
+- Belirsizlik ve kaynak çelişkisi açıkça raporlanır.
+- Maliyet, token kullanımı, hatalar ve sınırlamalar görünür tutulur.
+- Yalnızca gerçekten elde edilmiş sonuçlar raporlanır.
+
+### Lisans ve kullanım
+
+Bu deponun özgün yazılım kodu **PolyForm Noncommercial License 1.0.0** ile sunulur. Lisans, ticari olmayan amaçlarla kullanıma, değiştirmeye ve dağıtıma izin verir; ticari kullanım bu lisans kapsamında değildir. Dağıtılan kopyalarda lisans ve telif bildirimi korunmalıdır.
+
+- [LICENSE](LICENSE)
+- [PolyForm Noncommercial 1.0.0 – resmi lisans metni](https://polyformproject.org/licenses/noncommercial/1.0.0)
+
+Lisans, telif hakkıyla korunabilen yazılım kodu ve ilgili özgün ifadeler içindir; tek başına soyut fikirleri, yöntemleri, proje konseptini veya üçüncü taraf içeriklerinin haklarını sahiplenmez. Veri kümeleri, raporlar, kaynak alıntıları, görseller ve üçüncü taraf materyaller kendi kaynaklarına ve geçerli haklarına tabi olabilir. Ticari kullanım veya farklı lisanslama ihtiyacı için hak sahibiyle ayrıca iletişime geçilmelidir.
 
 ---
 
-# Türkçe
+## English
 
-## Proje hakkında
+### About
 
-Travel Content AI Evaluation; yapay zekâ uygulamalarının, LLM tabanlı sistemlerin ve ajan iş akışlarının doğruluğunu, güvenilirliğini, tutarlılığını ve operasyonel davranışını ölçmek için geliştirilen bağımsız bir değerlendirme projesidir.
+Travel Content AI Evaluation is an independent practice and experimentation repository for evaluating LLM-based applications, AI agent outputs, and automated evaluator decisions.
 
-Amaç yalnızca yapay zekâ çıktısı üretmek değil; bu çıktının hangi kanıtlara dayandığını, belirsizliği nasıl yönettiğini, talimatlara uyup uymadığını ve tüm sistemin beklenen şekilde çalışıp çalışmadığını ölçülebilir ve tekrarlanabilir biçimde değerlendirmektir.
+It is intentionally separate from [Travel Content AI Agent](https://github.com/aysecuskun/travel-content-ai-agent). The agent repository owns application development and live end-to-end system testing. This repository focuses on AI Evaluation practice: datasets, human-approved Gold Labels, evaluator experiments, token and cost measurements, dashboards, and auditable reports.
 
-## Temel hedefler
+### What this repository contains
 
-- Üretilen iddiaların olgusal doğruluğunu değerlendirmek.
-- Desteklenmeyen iddiaları ve olası halüsinasyonları belirlemek.
-- Kaynakların iddiaları gerçekten destekleyip desteklemediğini incelemek.
-- Tekrarlanan çıktılar arasındaki tutarlılığı ölçmek.
-- Prompt ve talimatlara uyumu test etmek.
-- Çok dilli içerik kalitesini değerlendirmek.
-- Adversarial ve uç durum senaryoları tasarlamak.
-- Model ve prompt değişikliklerinden kaynaklanan regresyonları tespit etmek.
-- Token kullanımı, API maliyeti ve yanıt süresini izlemek.
-- Ajan davranışlarını ve uçtan uca iş akışlarını doğrulamak.
-- AI Evaluator'ın kendi kararlarının doğruluğunu insan onaylı referanslarla ölçmek.
+- Manual claim review and evidence-based evaluation using the Galata Tower ContentDraft #7 pilot.
+- Evaluation datasets, scenarios, reference decisions, and evidence records.
+- Mock and live evaluator adapters with per-scenario execution records.
+- Comparison of automated evaluator decisions against human-approved Gold Labels.
+- Token usage and estimated API cost reporting.
+- A Streamlit-based Evaluation Studio dashboard.
+- Reproducible JSON reports and execution artifacts.
 
-## Değerlendirme yaklaşımı
+### Galata Tower factuality evaluation
 
-Projede deterministik kontroller, kanıta dayalı inceleme, LLM destekli değerlendirme, insan değerlendirmesi ve AI Evaluator'ın bağımsız ölçümü birlikte kullanılacaktır. Deterministik kontroller önceden tanımlanmış kuralları uygular; tek başına olgusal doğruluk veya kaynak desteği kararı vermez.
+**GitHub Issue #1 – AI Content Factuality Evaluation** is completed.
 
-## İki değerlendirme katmanı
+- Separate pilot: GAL-ACC-001.
+- Bulk live evaluation: 28 scenarios; 28 successful calls and 0 failed calls.
+- Evaluator agreement with human Gold Labels: 17/28 (60.71%).
+- Total usage: 28,176 tokens.
+- Estimated bulk API cost: $0.00547920.
 
-- **System Under Test (SUT):** Test edilen yapay zekâ uygulaması. İçerik üretimi, araştırma, görsel, telif, kalite ve orkestrasyon davranışları bu katmanda değerlendirilir.
-- **Evaluator Under Test (EUT):** SUT çıktısını değerlendiren otomatik değerlendirici. EUT'nin doğruluğu, insan onaylı referans kararlarla ölçülür.
+The 60.71% figure is **evaluator-to-Gold-Label agreement**, not the model's factual accuracy. Disagreements require human review; automated predictions do not overwrite Gold Labels.
 
-SUT'nin başarılı çalışması, EUT'nin doğru karar verdiğini kanıtlamaz. Bu iki sonuç ayrı raporlanır.
+Reports: [GAL-ACC-001 pilot](datasets/galata-tower/reports/GAL-ACC-001-live-pilot-report.json) · [28-scenario bulk run](datasets/galata-tower/reports/GALATA-ISSUE-1-bulk-live-report.json)
 
-## Test iş akışı
+### Scope
 
-Her değerlendirme Issue'sunda senaryo kapsamı tamamlanır, gerekli Gold Label kararları insan tarafından onaylanır, Ground Truth ve kanıtlar doğrulanır, testler yürütülüp kaydedilir. AI Evaluator ancak bu aşamalardan sonra çalıştırılır ve performansı ayrıca ölçülür.
+Issues #2–#9 were closed as `not_planned` because they are outside the current scope; they are not claimed as completed. Live end-to-end tests of the actual application and their operational records belong in the [Travel Content AI Agent](https://github.com/aysecuskun/travel-content-ai-agent) repository.
 
-## İlk çalışan otomasyon bileşenleri
-
-- **JSON Package Loader:** Evaluation paketini yükler ve kontrollü dosya/JSON hataları üretir.
-- **Readiness Validator:** Paket ve senaryoların çalıştırma ön koşullarını kontrol eder.
-- **Deterministic Validator:** Etkinleştirildiğinde her senaryonun artefakt metnini açıkça tanımlanmış kurallara göre kontrol eder.
-- **Package Workflow:** Bu aşamaları sırayla çalıştırır; readiness ve deterministik sonuçları ayrı tutar.
-
-Deterministik kurallar `contains`, `not_contains` ve `matches_regex` seçeneklerini destekler. Bu kontroller metin eşleşmesini değerlendirir; bilginin doğru olduğunu veya kanıtın iddiayı desteklediğini kanıtlamaz.
-
-Kurulum ve test:
+### Setup
 
 ```bash
-python -m pip install -e ".[dev]"
-python -m pytest
+python -m pip install -e ".[dev,openai]"
+python -m pytest -q
+streamlit run dashboard/app.py
 ```
 
-İlk uygulama ve veri sözleşmeleri:
-- [Proje klasör yapısı](docs/project-structure.md)
-- [Readiness Validator](docs/readiness-validator.md)
-- [Deterministic Validator](docs/deterministic-validator.md)
-- [Package Workflow](docs/package-readiness-workflow.md)
-- [Command-Line Interface](docs/command-line-interface.md)
-- [Örnek evaluation paketi](examples/minimal-evaluation-package.json)
+Live OpenAI evaluator calls require API credentials and may incur costs. Unit tests and mock evaluator runs do not make real API calls.
 
-Bu sürüm henüz SUT çağırmaz, AI Evaluator çalıştırmaz, Gold Label doğruluğunu ölçmez veya dashboard sunmaz.
+### License
 
-## Depo yapısı
+The original software code in this repository is licensed under the **PolyForm Noncommercial License 1.0.0**. Noncommercial use, modification, and redistribution are permitted under its terms; commercial use is not. Preserve the license and copyright notice when redistributing copies.
 
-- **datasets/** — Değerlendirme girdileri ve referans veri kayıtları.
-- **test-cases/** — Test senaryoları ve yürütme kayıtları.
-- **audits/** — İnsan incelemeleri ve denetim raporları.
-- **templates/** — Standart kayıt şablonları.
-- **EVALUATION_STANDARD.md** — Etiketleri, karar kurallarını ve metrikleri tanımlayan temel standart.
-
-## İlgili proje
-
-[Travel Content AI Agent](https://github.com/aysecuskun/travel-content-ai-agent) içerik ve ajan iş akışlarını üretir/yürütür. Bu depo ise söz konusu sistemin çıktılarını ve davranışlarını bağımsız olarak değerlendirir.
-
-## Geliştirme durumu
-
-Proje aktif geliştirme ve değerlendirme tasarımı aşamasındadır. İlk pilot çalışma Galata Kulesi / ContentDraft #7 üzerinden yürütülmektedir. Issue #1 henüz tamamlanmamıştır; senaryo tasarımı, referans doğrulama, teknik yürütme ve AI Evaluator ölçümü ayrı aşamalar olarak takip edilir.
-
-## Temel ilkeler
-
-- Varsayım yerine kanıt.
-- Olgusal doğruluk ile kaynak desteğini ayrı değerlendirme.
-- İnsan Gold Label'ı ile AI tahminini birbirine karıştırmama.
-- Belirsizliği yanlışlık olarak etiketlememe.
-- Tekrarlanabilir ve izlenebilir kayıtlar.
-- Başarısız ve belirsiz sonuçları da raporlama.
-- Sınırlılıkları açıkça belirtme.
-
-## Lisans
-
-Lisans seçimi henüz kesinleştirilmemiştir.
-
----
-
-# English
-
-## About the project
-
-Travel Content AI Evaluation is an independent framework for evaluating the factual accuracy, reliability, consistency, and operational behavior of AI applications, LLM-based systems, and agent workflows.
-
-It combines deterministic checks, evidence-based review, LLM-assisted evaluation, human review, and independent measurement of the AI Evaluator. Deterministic checks enforce explicit rules; they do not establish factual accuracy or evidence support.
-
-## Evaluation layers
-
-- **System Under Test (SUT):** The AI application being tested, including research, content, image, copyright, quality, and orchestration behavior.
-- **Evaluator Under Test (EUT):** The automated evaluator assessing the SUT. Its predictions are measured against human-approved reference decisions.
-
-Successful SUT execution does not prove that the EUT is accurate. These outcomes are reported separately.
-
-## Current automation components
-
-- **JSON Package Loader** loads evaluation packages and reports controlled file/JSON errors.
-- **Readiness Validator** checks package and scenario prerequisites.
-- **Deterministic Validator** applies explicit text rules to each scenario when enabled.
-- **Package Workflow** runs these stages in order and keeps readiness and deterministic outcomes separate.
-
-Supported deterministic rules are `contains`, `not_contains`, and `matches_regex`. A passing text check does not prove that a claim is true or supported by evidence.
-
-Install and test:
-
-```bash
-python -m pip install -e ".[dev]"
-python -m pytest
-```
-
-See [Package Workflow](docs/package-readiness-workflow.md), [Command-Line Interface](docs/command-line-interface.md), and the [example evaluation package](examples/minimal-evaluation-package.json).
-
-This version does not call the SUT, run an AI Evaluator, measure Gold Label accuracy, or provide a dashboard.
-
-## Related project
-
-[Travel Content AI Agent](https://github.com/aysecuskun/travel-content-ai-agent) produces content and orchestrates agent workflows. This repository independently evaluates that system's outputs and behavior.
-
-## Project status
-
-The project is under active development. The first pilot focuses on Galata Tower / ContentDraft #7. Issue #1 remains in progress; scenario design, reference validation, technical execution, and AI Evaluator measurement are tracked as separate stages.
-
-## Principles
-
-Evidence over assumptions; separate factuality from source support; keep human Gold Labels separate from AI predictions; do not treat uncertainty as an error; preserve reproducible records; report failures and limitations transparently.
-
-## License
-
-The license has not yet been selected.
+See [LICENSE](LICENSE) and the [official license text](https://polyformproject.org/licenses/noncommercial/1.0.0). The license does not grant rights to third-party datasets, images, quotations, or other materials, and copyright does not by itself protect abstract ideas or methods.

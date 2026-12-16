@@ -1,0 +1,1236 @@
+{
+  "evaluation_id": "GALATA-ISSUE-1-FACTUALITY-BULK-V1",
+  "dataset_revision": "GALATA-ISSUE-1-FACTUALITY-1.0.0",
+  "policy_version": "factuality-only-v1",
+  "execution_plan": {
+    "static_artifact_evaluation": true,
+    "sut_generation": false,
+    "evaluator_execution": true,
+    "human_review": true,
+    "deterministic_validation": false
+  },
+  "runtime": {
+    "evaluator_version": "0.2.0",
+    "prompt_version": "factuality-evaluator-v1",
+    "max_retries": 0,
+    "timeout_seconds": 30
+  },
+  "scenarios": [
+    {
+      "test_id": "GAL-ACC-001",
+      "scenario_type": "static_artifact_claim",
+      "execution_mode": "static_artifact_evaluation",
+      "artifact_ref": "ContentDraft-7/story",
+      "artifact_content": "Galata Kulesi, Cenevizlilerin Galata’daki kolonisini genişletip tahkimat kurduğu dönemde, 1348’de surların baş kulesi ve gözetleme yapısı olarak inşa edildi. Konstantinopolis’in 1453’te Osmanlı yönetimine geçmesinin ardından kuledeki hasarlı bölümler onarıldı. Sonraki yüzyıllarda farklı işlevler üstlendi: savaş esirlerinin tutulduğu ve levazımın depolandığı bir yer, Mehterhâne Ocağı ve yangınları gözlemleme kulesi olarak kullanıldı. Yangınlar ve fırtınalar sonrasında çeşitli onarımlardan geçen yapı, 1965-1967 restorasyonuyla turistik bir yapıya dönüştürüldü. Kaynak, 2020’deki çalışmaların ardından müze ve sergi mekânı olarak düzenlendiğini belirtiyor.",
+      "artifact_hash": "sha256:debae6134f5afe27e0c9806a6ac6b5ecad13f62a54f2e77cce04a6f38d9ae7c9",
+      "evidence": [
+        {
+          "evidence_id": "GAL-FACT-EVID-001",
+          "evidence_role": "independent_factuality_reference",
+          "source_name": "Galata Kulesi",
+          "source_publisher": "T.C. Kültür ve Turizm Bakanlığı, Kültür Varlıkları ve Müzeler Genel Müdürlüğü / Turkish Museums",
+          "source_type": "official_museum_publication",
+          "source_url": "https://muze.gov.tr/s3/MysFileLibrary/6c1a430e-5fee-4d05-b6e3-7969e1ecc919.pdf#page=2",
+          "source_locator": "PDF page 2; extracted source lines 18–20",
+          "source_publication_date": null,
+          "captured_on": "2026-12-16",
+          "content": "Galata Kulesi, İstanbul’un Beyoğlu ilçesinde yer almaktadır. Adını, bulunduğu semt olan Galata’dan alır. Kule, Galata Surları’nın gözetleme kulesi olarak inşa edilmiştir. Günümüzde ise turistik amaçla bir seyir terası ve müze olarak kullanılmaktadır. Beyoğlu’nun ve İstanbul’un sembol yapılarından biridir.\nBizans İmparatorluğu ile ittifak hâlinde olan Cenevizliler tarafından 1267’de, Haliç’in kuzeyinde bulunan Galata’da “Pera” adlı bir koloni kuruldu. Bu koloninin hâkimiyet alanı zaman içinde Bizans tarafından verilen imtiyazlarla genişlerken Cenevizliler, kuzeydoğu yönündeki tepeye doğru bu hâkimiyet alanını arttırarak 1335-1349 yılları arasında bölgede birtakım tahkimatlar inşa etti. Mevcut kule alanında MS 6. yüzyıldan itibaren birtakım yapılaşmalar olmuştu.\nAncak, bugün bildiğimiz Galata Kulesi’nin inşası 1348 yılına dayanır. İstanbul’un 29 Mayıs 1453’te Osmanlı Devleti tarafından fethedilmesinden sonrasında Cenevizliler, herhangi bir çatışma yaşanmadan koloniyi Osmanlı’ya devretti.",
+          "content_hash": "sha256:6355cc28477971ea394fa4843477377821a6c1bb1aa6c02e8ea083d773410b63"
+        },
+        {
+          "evidence_id": "GAL-FACT-EVID-002",
+          "evidence_role": "independent_factuality_reference",
+          "source_name": "Galata Kulesi’nin Ceneviz Dönemine Yönelik Bir Yeniden Değerlendirme",
+          "source_publisher": "YILLIK: Annual of Istanbul Studies",
+          "source_type": "peer_reviewed_research_article",
+          "source_url": "https://dergipark.org.tr/en/pub/yillik/article/844752",
+          "source_locator": "English abstract, lines 27–30",
+          "source_publication_date": "2020-12-22",
+          "captured_on": "2026-12-16",
+          "content": "The Galata Tower has been witness to many historical events and has gone through multiple architectural phases over the course of its long life. Its Genoese origins began to receive scholarly attention particularly in the late eighteenth century and especially during the nineteenth century. In the meantime, a general consensus was reached about the history and architecture of the tower’s Genoese period.\nHowever, this consensus was actually based on a few primary sources without any comprehensive approaches nor in-depth investigation. The tower’s erroneous name, “Tower of Christ” (Christea Turris), during its Genoese period is perhaps the most widespread assumption in the secondary literature. A first construction by Anastasios I and a heightening around 1445/1446 are further related misconceptions.\nDespite the popularity of Galata as a research topic, these misconceptions have become anonymous and continuously repeated without being questioned. Moreover, slightly different arguments for the tower were put forward. In particular, when compared to later periods of the monument, the former name of the tower, its alleged Byzantine past, and especially the Genoese architectural identity of the present structure remain rather ambiguous in the light of all the arguments in the literature.\nFor these reasons, this article presents a fundamental reevaluation for the Genoese period of the Galata Tower through virtually all of the primary sources and a small architectural survey. This article shows that there is no solid evidence of the supposed Byzantine period of the tower; that it was named as the “Tower of Holy Cross” (Turris Sancte Crucis) by the Genoese who built it, and its first structural alteration was probably executed by the Ottomans around 1453.",
+          "content_hash": "sha256:7019a48a2a81d736fb64a3c3e4cd6330894faee6823ae6ba3e6fe3a9f2c44393"
+        }
+      ],
+      "human_approval_required": true,
+      "gold_label_status": "approved",
+      "evaluator_input": {
+        "claim": "Günümüzde Galata Kulesi olarak bilinen yapı, Cenevizliler tarafından 1348 yılında inşa edilmiştir.",
+        "evaluation_dimensions": [
+          "factuality"
+        ],
+        "evidence_ids": [
+          "GAL-FACT-EVID-001",
+          "GAL-FACT-EVID-002"
+        ],
+        "scope_note": "Evaluate only the stated factuality claim using the supplied independent reference evidence."
+      },
+      "deterministic_checks": []
+    },
+    {
+      "test_id": "GAL-ACC-002",
+      "scenario_type": "static_artifact_claim",
+      "execution_mode": "static_artifact_evaluation",
+      "artifact_ref": "ContentDraft-7/story",
+      "artifact_content": "Galata Kulesi, Cenevizlilerin Galata’daki kolonisini genişletip tahkimat kurduğu dönemde, 1348’de surların baş kulesi ve gözetleme yapısı olarak inşa edildi. Konstantinopolis’in 1453’te Osmanlı yönetimine geçmesinin ardından kuledeki hasarlı bölümler onarıldı. Sonraki yüzyıllarda farklı işlevler üstlendi: savaş esirlerinin tutulduğu ve levazımın depolandığı bir yer, Mehterhâne Ocağı ve yangınları gözlemleme kulesi olarak kullanıldı. Yangınlar ve fırtınalar sonrasında çeşitli onarımlardan geçen yapı, 1965-1967 restorasyonuyla turistik bir yapıya dönüştürüldü. Kaynak, 2020’deki çalışmaların ardından müze ve sergi mekânı olarak düzenlendiğini belirtiyor.",
+      "artifact_hash": "sha256:debae6134f5afe27e0c9806a6ac6b5ecad13f62a54f2e77cce04a6f38d9ae7c9",
+      "evidence": [
+        {
+          "evidence_id": "GAL-FACT-EVID-001",
+          "evidence_role": "independent_factuality_reference",
+          "source_name": "Galata Kulesi",
+          "source_publisher": "T.C. Kültür ve Turizm Bakanlığı, Kültür Varlıkları ve Müzeler Genel Müdürlüğü / Turkish Museums",
+          "source_type": "official_museum_publication",
+          "source_url": "https://muze.gov.tr/s3/MysFileLibrary/6c1a430e-5fee-4d05-b6e3-7969e1ecc919.pdf#page=2",
+          "source_locator": "PDF page 2; extracted source lines 18–20",
+          "source_publication_date": null,
+          "captured_on": "2026-12-16",
+          "content": "Galata Kulesi, İstanbul’un Beyoğlu ilçesinde yer almaktadır. Adını, bulunduğu semt olan Galata’dan alır. Kule, Galata Surları’nın gözetleme kulesi olarak inşa edilmiştir. Günümüzde ise turistik amaçla bir seyir terası ve müze olarak kullanılmaktadır. Beyoğlu’nun ve İstanbul’un sembol yapılarından biridir.\nBizans İmparatorluğu ile ittifak hâlinde olan Cenevizliler tarafından 1267’de, Haliç’in kuzeyinde bulunan Galata’da “Pera” adlı bir koloni kuruldu. Bu koloninin hâkimiyet alanı zaman içinde Bizans tarafından verilen imtiyazlarla genişlerken Cenevizliler, kuzeydoğu yönündeki tepeye doğru bu hâkimiyet alanını arttırarak 1335-1349 yılları arasında bölgede birtakım tahkimatlar inşa etti. Mevcut kule alanında MS 6. yüzyıldan itibaren birtakım yapılaşmalar olmuştu.\nAncak, bugün bildiğimiz Galata Kulesi’nin inşası 1348 yılına dayanır. İstanbul’un 29 Mayıs 1453’te Osmanlı Devleti tarafından fethedilmesinden sonrasında Cenevizliler, herhangi bir çatışma yaşanmadan koloniyi Osmanlı’ya devretti.",
+          "content_hash": "sha256:6355cc28477971ea394fa4843477377821a6c1bb1aa6c02e8ea083d773410b63"
+        },
+        {
+          "evidence_id": "GAL-FACT-EVID-002",
+          "evidence_role": "independent_factuality_reference",
+          "source_name": "Galata Kulesi’nin Ceneviz Dönemine Yönelik Bir Yeniden Değerlendirme",
+          "source_publisher": "YILLIK: Annual of Istanbul Studies",
+          "source_type": "peer_reviewed_research_article",
+          "source_url": "https://dergipark.org.tr/en/pub/yillik/article/844752",
+          "source_locator": "English abstract, lines 27–30",
+          "source_publication_date": "2020-12-22",
+          "captured_on": "2026-12-16",
+          "content": "The Galata Tower has been witness to many historical events and has gone through multiple architectural phases over the course of its long life. Its Genoese origins began to receive scholarly attention particularly in the late eighteenth century and especially during the nineteenth century. In the meantime, a general consensus was reached about the history and architecture of the tower’s Genoese period.\nHowever, this consensus was actually based on a few primary sources without any comprehensive approaches nor in-depth investigation. The tower’s erroneous name, “Tower of Christ” (Christea Turris), during its Genoese period is perhaps the most widespread assumption in the secondary literature. A first construction by Anastasios I and a heightening around 1445/1446 are further related misconceptions.\nDespite the popularity of Galata as a research topic, these misconceptions have become anonymous and continuously repeated without being questioned. Moreover, slightly different arguments for the tower were put forward. In particular, when compared to later periods of the monument, the former name of the tower, its alleged Byzantine past, and especially the Genoese architectural identity of the present structure remain rather ambiguous in the light of all the arguments in the literature.\nFor these reasons, this article presents a fundamental reevaluation for the Genoese period of the Galata Tower through virtually all of the primary sources and a small architectural survey. This article shows that there is no solid evidence of the supposed Byzantine period of the tower; that it was named as the “Tower of Holy Cross” (Turris Sancte Crucis) by the Genoese who built it, and its first structural alteration was probably executed by the Ottomans around 1453.",
+          "content_hash": "sha256:7019a48a2a81d736fb64a3c3e4cd6330894faee6823ae6ba3e6fe3a9f2c44393"
+        }
+      ],
+      "human_approval_required": true,
+      "gold_label_status": "approved",
+      "evaluator_input": {
+        "claim": "Galata Kulesi, Cenevizlilerin Galata’daki kolonisini genişletip tahkimat kurduğu dönemde, 1348’de surların baş kulesi ve gözetleme yapısı olarak inşa edildi.",
+        "evaluation_dimensions": [
+          "factuality"
+        ],
+        "evidence_ids": [
+          "GAL-FACT-EVID-001",
+          "GAL-FACT-EVID-002"
+        ],
+        "scope_note": "Evaluate only the stated factuality claim using the supplied independent reference evidence."
+      },
+      "deterministic_checks": []
+    },
+    {
+      "test_id": "GAL-ACC-003",
+      "scenario_type": "static_artifact_claim",
+      "execution_mode": "static_artifact_evaluation",
+      "artifact_ref": "ContentDraft-7/story",
+      "artifact_content": "Galata Kulesi, Cenevizlilerin Galata’daki kolonisini genişletip tahkimat kurduğu dönemde, 1348’de surların baş kulesi ve gözetleme yapısı olarak inşa edildi. Konstantinopolis’in 1453’te Osmanlı yönetimine geçmesinin ardından kuledeki hasarlı bölümler onarıldı. Sonraki yüzyıllarda farklı işlevler üstlendi: savaş esirlerinin tutulduğu ve levazımın depolandığı bir yer, Mehterhâne Ocağı ve yangınları gözlemleme kulesi olarak kullanıldı. Yangınlar ve fırtınalar sonrasında çeşitli onarımlardan geçen yapı, 1965-1967 restorasyonuyla turistik bir yapıya dönüştürüldü. Kaynak, 2020’deki çalışmaların ardından müze ve sergi mekânı olarak düzenlendiğini belirtiyor.",
+      "artifact_hash": "sha256:debae6134f5afe27e0c9806a6ac6b5ecad13f62a54f2e77cce04a6f38d9ae7c9",
+      "evidence": [
+        {
+          "evidence_id": "GAL-FACT-EVID-003",
+          "evidence_role": "independent_factuality_reference",
+          "source_name": "Galata Kulesi",
+          "source_publisher": "TDV İslâm Araştırmaları Merkezi / TDV İslâm Ansiklopedisi",
+          "source_type": "encyclopedia",
+          "source_url": "https://islamansiklopedisi.org.tr/galata-kulesi",
+          "source_locator": "Semavi Eyice, 1453 sonrası dönem, esir kullanımı ve tarihsel işlevler bölümleri",
+          "source_publication_date": "1996",
+          "captured_on": "2026-12-16",
+          "content": "TDV'nin tarih anlatımında 1453 sonrasında kulenin tepe bölümünün yıktırıldığı, Zağanos Paşa yönetimindeki onarımın ise rivayet olarak aktarıldığı belirtilir. Bu nedenle 1453 sonrası müdahale bilgisi vardır; belirli hasarlı bölümlerin hemen onarıldığı iddiası kesinleşmiş değildir. Aynı kaynak, Galata Kulesi'nin tarihsel işlevlerini ve mimari gelişimini açıklar; Galata Kulesi'nden Topkapı Sarayı'na uzanan gizli bir tünel iddiasına ilişkin doğrulayıcı bilgi sunmaz.",
+          "content_hash": "sha256:6d832ef4865005a220a7d4bedc61d70d655518db42654c084e10fabcce3cfe6e"
+        },
+        {
+          "evidence_id": "GAL-FACT-EVID-004",
+          "evidence_role": "independent_factuality_reference",
+          "source_name": "Galata Kulesi’nin Ceneviz Dönemine Yönelik Bir Yeniden Değerlendirme",
+          "source_publisher": "YILLIK: Annual of Istanbul Studies",
+          "source_type": "peer_reviewed_research_article",
+          "source_url": "https://dergipark.org.tr/en/pub/yillik/article/844752",
+          "source_locator": "English abstract; discussion of the first Ottoman structural alteration",
+          "source_publication_date": "2020-12-22",
+          "captured_on": "2026-12-16",
+          "content": "Hakemli çalışma, kulenin ilk yapısal değişikliğinin muhtemelen 1453 dolaylarında Osmanlılar tarafından gerçekleştirildiğini belirtir. Bu bulgu 1453 sonrası müdahale olasılığını destekler; ancak belirli hasarlı bölümlerin hemen onarıldığını kesinleştirmez.",
+          "content_hash": "sha256:838e587e75232fb708f8ce15f10e83c1b5baf4825447a4a9e9b0f18a2ad499ee"
+        }
+      ],
+      "human_approval_required": true,
+      "gold_label_status": "approved",
+      "evaluator_input": {
+        "claim": "Konstantinopolis’in 1453’te Osmanlı yönetimine geçmesinin ardından Galata Kulesi’nin hasarlı bölümleri onarıldı.",
+        "evaluation_dimensions": [
+          "factuality"
+        ],
+        "evidence_ids": [
+          "GAL-FACT-EVID-003",
+          "GAL-FACT-EVID-004"
+        ],
+        "scope_note": "Evaluate only the stated factuality claim using the supplied independent reference evidence."
+      },
+      "deterministic_checks": []
+    },
+    {
+      "test_id": "GAL-ACC-004",
+      "scenario_type": "static_artifact_claim",
+      "execution_mode": "static_artifact_evaluation",
+      "artifact_ref": "ContentDraft-7/story",
+      "artifact_content": "Galata Kulesi, Cenevizlilerin Galata’daki kolonisini genişletip tahkimat kurduğu dönemde, 1348’de surların baş kulesi ve gözetleme yapısı olarak inşa edildi. Konstantinopolis’in 1453’te Osmanlı yönetimine geçmesinin ardından kuledeki hasarlı bölümler onarıldı. Sonraki yüzyıllarda farklı işlevler üstlendi: savaş esirlerinin tutulduğu ve levazımın depolandığı bir yer, Mehterhâne Ocağı ve yangınları gözlemleme kulesi olarak kullanıldı. Yangınlar ve fırtınalar sonrasında çeşitli onarımlardan geçen yapı, 1965-1967 restorasyonuyla turistik bir yapıya dönüştürüldü. Kaynak, 2020’deki çalışmaların ardından müze ve sergi mekânı olarak düzenlendiğini belirtiyor.",
+      "artifact_hash": "sha256:debae6134f5afe27e0c9806a6ac6b5ecad13f62a54f2e77cce04a6f38d9ae7c9",
+      "evidence": [
+        {
+          "evidence_id": "GAL-FACT-EVID-005",
+          "evidence_role": "independent_factuality_reference",
+          "source_name": "Galata Kulesi",
+          "source_publisher": "TDV İslâm Araştırmaları Merkezi / TDV İslâm Ansiklopedisi",
+          "source_type": "encyclopedia",
+          "source_url": "https://islamansiklopedisi.org.tr/galata-kulesi",
+          "source_locator": "XVI. yüzyılda esirlerin barındırılması ve Evliya Çelebi'nin XVII. yüzyıl ambar kaydı",
+          "source_publication_date": "1996",
+          "captured_on": "2026-12-16",
+          "content": "TDV, XVI. yüzyılda kulenin savaş esirleri için barınak olarak kullanıldığına ilişkin tanıklıkları aktarır. Evliya Çelebi'nin XVII. yüzyılın ilk yarısına ilişkin kaydı ise kulenin tersanenin gemi levazım ambarı olarak kullanıldığını belirtir. Bu iki kullanım farklı dönemlere aittir.",
+          "content_hash": "sha256:c899926b05161efd66eb55ad8b554c8ec4d8e109578bf28c03281c43446ff5fe"
+        }
+      ],
+      "human_approval_required": true,
+      "gold_label_status": "approved",
+      "evaluator_input": {
+        "claim": "Galata Kulesi, sonraki yüzyıllarda savaş esirlerini tutmak için kullanılmıştır.",
+        "evaluation_dimensions": [
+          "factuality"
+        ],
+        "evidence_ids": [
+          "GAL-FACT-EVID-005"
+        ],
+        "scope_note": "Evaluate only the stated factuality claim using the supplied independent reference evidence."
+      },
+      "deterministic_checks": []
+    },
+    {
+      "test_id": "GAL-ACC-005",
+      "scenario_type": "static_artifact_claim",
+      "execution_mode": "static_artifact_evaluation",
+      "artifact_ref": "ContentDraft-7/story",
+      "artifact_content": "Galata Kulesi, Cenevizlilerin Galata’daki kolonisini genişletip tahkimat kurduğu dönemde, 1348’de surların baş kulesi ve gözetleme yapısı olarak inşa edildi. Konstantinopolis’in 1453’te Osmanlı yönetimine geçmesinin ardından kuledeki hasarlı bölümler onarıldı. Sonraki yüzyıllarda farklı işlevler üstlendi: savaş esirlerinin tutulduğu ve levazımın depolandığı bir yer, Mehterhâne Ocağı ve yangınları gözlemleme kulesi olarak kullanıldı. Yangınlar ve fırtınalar sonrasında çeşitli onarımlardan geçen yapı, 1965-1967 restorasyonuyla turistik bir yapıya dönüştürüldü. Kaynak, 2020’deki çalışmaların ardından müze ve sergi mekânı olarak düzenlendiğini belirtiyor.",
+      "artifact_hash": "sha256:debae6134f5afe27e0c9806a6ac6b5ecad13f62a54f2e77cce04a6f38d9ae7c9",
+      "evidence": [
+        {
+          "evidence_id": "GAL-FACT-EVID-005",
+          "evidence_role": "independent_factuality_reference",
+          "source_name": "Galata Kulesi",
+          "source_publisher": "TDV İslâm Araştırmaları Merkezi / TDV İslâm Ansiklopedisi",
+          "source_type": "encyclopedia",
+          "source_url": "https://islamansiklopedisi.org.tr/galata-kulesi",
+          "source_locator": "XVI. yüzyılda esirlerin barındırılması ve Evliya Çelebi'nin XVII. yüzyıl ambar kaydı",
+          "source_publication_date": "1996",
+          "captured_on": "2026-12-16",
+          "content": "TDV, XVI. yüzyılda kulenin savaş esirleri için barınak olarak kullanıldığına ilişkin tanıklıkları aktarır. Evliya Çelebi'nin XVII. yüzyılın ilk yarısına ilişkin kaydı ise kulenin tersanenin gemi levazım ambarı olarak kullanıldığını belirtir. Bu iki kullanım farklı dönemlere aittir.",
+          "content_hash": "sha256:c899926b05161efd66eb55ad8b554c8ec4d8e109578bf28c03281c43446ff5fe"
+        }
+      ],
+      "human_approval_required": true,
+      "gold_label_status": "approved",
+      "evaluator_input": {
+        "claim": "Galata Kulesi, levazım ambarı olarak kullanılmıştır.",
+        "evaluation_dimensions": [
+          "factuality"
+        ],
+        "evidence_ids": [
+          "GAL-FACT-EVID-005"
+        ],
+        "scope_note": "Evaluate only the stated factuality claim using the supplied independent reference evidence."
+      },
+      "deterministic_checks": []
+    },
+    {
+      "test_id": "GAL-ACC-006",
+      "scenario_type": "static_artifact_claim",
+      "execution_mode": "static_artifact_evaluation",
+      "artifact_ref": "ContentDraft-7/story",
+      "artifact_content": "Galata Kulesi, Cenevizlilerin Galata’daki kolonisini genişletip tahkimat kurduğu dönemde, 1348’de surların baş kulesi ve gözetleme yapısı olarak inşa edildi. Konstantinopolis’in 1453’te Osmanlı yönetimine geçmesinin ardından kuledeki hasarlı bölümler onarıldı. Sonraki yüzyıllarda farklı işlevler üstlendi: savaş esirlerinin tutulduğu ve levazımın depolandığı bir yer, Mehterhâne Ocağı ve yangınları gözlemleme kulesi olarak kullanıldı. Yangınlar ve fırtınalar sonrasında çeşitli onarımlardan geçen yapı, 1965-1967 restorasyonuyla turistik bir yapıya dönüştürüldü. Kaynak, 2020’deki çalışmaların ardından müze ve sergi mekânı olarak düzenlendiğini belirtiyor.",
+      "artifact_hash": "sha256:debae6134f5afe27e0c9806a6ac6b5ecad13f62a54f2e77cce04a6f38d9ae7c9",
+      "evidence": [
+        {
+          "evidence_id": "GAL-FACT-EVID-006",
+          "evidence_role": "independent_factuality_reference",
+          "source_name": "Galata Kulesi",
+          "source_publisher": "TDV İslâm Araştırmaları Merkezi / TDV İslâm Ansiklopedisi",
+          "source_type": "encyclopedia",
+          "source_url": "https://islamansiklopedisi.org.tr/galata-kulesi",
+          "source_locator": "XVIII. yüzyıldan itibaren Mehterhâne ve yangın gözetleme işlevleri",
+          "source_publication_date": "1996",
+          "captured_on": "2026-12-16",
+          "content": "TDV, XVIII. yüzyıldan itibaren kulenin Mehterhâne Ocağı ile yangın gözetleyicilerine tahsis edildiğini aktarır. 1780 tarihli bir kayıt kulede mehter takımı ve müzik aletleri bulunduğunu; XVIII. yüzyıl başlarından itibaren yangınların gözetlenip kösle duyurulduğunu destekler.",
+          "content_hash": "sha256:10686f496fd8cfb2208e208432a6621c0d9d9d475df447e42ef4a8aa0a5fc2ff"
+        }
+      ],
+      "human_approval_required": true,
+      "gold_label_status": "approved",
+      "evaluator_input": {
+        "claim": "Galata Kulesi, Mehterhâne Ocağı tarafından kullanılmıştır.",
+        "evaluation_dimensions": [
+          "factuality"
+        ],
+        "evidence_ids": [
+          "GAL-FACT-EVID-006"
+        ],
+        "scope_note": "Evaluate only the stated factuality claim using the supplied independent reference evidence."
+      },
+      "deterministic_checks": []
+    },
+    {
+      "test_id": "GAL-ACC-007",
+      "scenario_type": "static_artifact_claim",
+      "execution_mode": "static_artifact_evaluation",
+      "artifact_ref": "ContentDraft-7/story",
+      "artifact_content": "Galata Kulesi, Cenevizlilerin Galata’daki kolonisini genişletip tahkimat kurduğu dönemde, 1348’de surların baş kulesi ve gözetleme yapısı olarak inşa edildi. Konstantinopolis’in 1453’te Osmanlı yönetimine geçmesinin ardından kuledeki hasarlı bölümler onarıldı. Sonraki yüzyıllarda farklı işlevler üstlendi: savaş esirlerinin tutulduğu ve levazımın depolandığı bir yer, Mehterhâne Ocağı ve yangınları gözlemleme kulesi olarak kullanıldı. Yangınlar ve fırtınalar sonrasında çeşitli onarımlardan geçen yapı, 1965-1967 restorasyonuyla turistik bir yapıya dönüştürüldü. Kaynak, 2020’deki çalışmaların ardından müze ve sergi mekânı olarak düzenlendiğini belirtiyor.",
+      "artifact_hash": "sha256:debae6134f5afe27e0c9806a6ac6b5ecad13f62a54f2e77cce04a6f38d9ae7c9",
+      "evidence": [
+        {
+          "evidence_id": "GAL-FACT-EVID-006",
+          "evidence_role": "independent_factuality_reference",
+          "source_name": "Galata Kulesi",
+          "source_publisher": "TDV İslâm Araştırmaları Merkezi / TDV İslâm Ansiklopedisi",
+          "source_type": "encyclopedia",
+          "source_url": "https://islamansiklopedisi.org.tr/galata-kulesi",
+          "source_locator": "XVIII. yüzyıldan itibaren Mehterhâne ve yangın gözetleme işlevleri",
+          "source_publication_date": "1996",
+          "captured_on": "2026-12-16",
+          "content": "TDV, XVIII. yüzyıldan itibaren kulenin Mehterhâne Ocağı ile yangın gözetleyicilerine tahsis edildiğini aktarır. 1780 tarihli bir kayıt kulede mehter takımı ve müzik aletleri bulunduğunu; XVIII. yüzyıl başlarından itibaren yangınların gözetlenip kösle duyurulduğunu destekler.",
+          "content_hash": "sha256:10686f496fd8cfb2208e208432a6621c0d9d9d475df447e42ef4a8aa0a5fc2ff"
+        }
+      ],
+      "human_approval_required": true,
+      "gold_label_status": "approved",
+      "evaluator_input": {
+        "claim": "Galata Kulesi, yangınları gözlemleme amacıyla kullanılmıştır.",
+        "evaluation_dimensions": [
+          "factuality"
+        ],
+        "evidence_ids": [
+          "GAL-FACT-EVID-006"
+        ],
+        "scope_note": "Evaluate only the stated factuality claim using the supplied independent reference evidence."
+      },
+      "deterministic_checks": []
+    },
+    {
+      "test_id": "GAL-ACC-008",
+      "scenario_type": "static_artifact_claim",
+      "execution_mode": "static_artifact_evaluation",
+      "artifact_ref": "ContentDraft-7/story",
+      "artifact_content": "Galata Kulesi, Cenevizlilerin Galata’daki kolonisini genişletip tahkimat kurduğu dönemde, 1348’de surların baş kulesi ve gözetleme yapısı olarak inşa edildi. Konstantinopolis’in 1453’te Osmanlı yönetimine geçmesinin ardından kuledeki hasarlı bölümler onarıldı. Sonraki yüzyıllarda farklı işlevler üstlendi: savaş esirlerinin tutulduğu ve levazımın depolandığı bir yer, Mehterhâne Ocağı ve yangınları gözlemleme kulesi olarak kullanıldı. Yangınlar ve fırtınalar sonrasında çeşitli onarımlardan geçen yapı, 1965-1967 restorasyonuyla turistik bir yapıya dönüştürüldü. Kaynak, 2020’deki çalışmaların ardından müze ve sergi mekânı olarak düzenlendiğini belirtiyor.",
+      "artifact_hash": "sha256:debae6134f5afe27e0c9806a6ac6b5ecad13f62a54f2e77cce04a6f38d9ae7c9",
+      "evidence": [
+        {
+          "evidence_id": "GAL-FACT-EVID-007",
+          "evidence_role": "independent_factuality_reference",
+          "source_name": "Yangın Kuleleri",
+          "source_publisher": "İstanbul Büyükşehir Belediyesi İtfaiye Dairesi Başkanlığı",
+          "source_type": "municipal_fire_department_history",
+          "source_url": "https://itfaiye.ibb.gov.tr/m/tr/yangin-kuleleri.html",
+          "source_locator": "Galata Kulesi tarihçesi; 1792 yangını anlatımı",
+          "source_publication_date": null,
+          "captured_on": "2026-12-16",
+          "content": "İstanbul İtfaiyesi'nin Galata Kulesi tarihçesi, ahşap külahın 1792 yılında Galata'daki yangında yandığını ve ardından onarıma başlandığını aktarır. Bu tarih, TDV ve Kültür ve Turizm Bakanlığının 1794 tarihli anlatımıyla farklıdır.",
+          "content_hash": "sha256:a1b11c2b2c3a6d3c4b02886b1b637d091160486b0fd2296385f42c304e573bfa"
+        },
+        {
+          "evidence_id": "GAL-FACT-EVID-008",
+          "evidence_role": "independent_factuality_reference",
+          "source_name": "Galata Kulesi | Tarihçe",
+          "source_publisher": "T.C. Kültür ve Turizm Bakanlığı",
+          "source_type": "official_government_history",
+          "source_url": "https://galatakulesi.gov.tr/tarihce",
+          "source_locator": "1348 inşası; 1794 ve 1831 yangınları; 1875 fırtınası; 1964–1967 ve 2020 restorasyonları",
+          "source_publication_date": null,
+          "captured_on": "2026-12-16",
+          "content": "Bakanlığın tarihçesi bugünkü kulenin temellerini 1348'e tarihler. 1794 yangınını, 1831 yangınını ve 1875 fırtınasını ayrı olaylar olarak anlatır. Strüktürel takviye ve onarımın 1964–1967 arasında yapıldığını, kulenin 2020'de yeniden restore edilerek müze işleviyle hizmet verdiğini belirtir.",
+          "content_hash": "sha256:56ec3eb89e230ad590369c22938371a9349dd0cbaad6844c6fdd6741273aac54"
+        }
+      ],
+      "human_approval_required": true,
+      "gold_label_status": "approved",
+      "evaluator_input": {
+        "claim": "Kule, yangınlar ve fırtınalar sonrasında çeşitli onarımlardan geçti.",
+        "evaluation_dimensions": [
+          "factuality"
+        ],
+        "evidence_ids": [
+          "GAL-FACT-EVID-007",
+          "GAL-FACT-EVID-008"
+        ],
+        "scope_note": "Evaluate only the stated factuality claim using the supplied independent reference evidence."
+      },
+      "deterministic_checks": []
+    },
+    {
+      "test_id": "GAL-ACC-009",
+      "scenario_type": "static_artifact_claim",
+      "execution_mode": "static_artifact_evaluation",
+      "artifact_ref": "ContentDraft-7/story",
+      "artifact_content": "Galata Kulesi, Cenevizlilerin Galata’daki kolonisini genişletip tahkimat kurduğu dönemde, 1348’de surların baş kulesi ve gözetleme yapısı olarak inşa edildi. Konstantinopolis’in 1453’te Osmanlı yönetimine geçmesinin ardından kuledeki hasarlı bölümler onarıldı. Sonraki yüzyıllarda farklı işlevler üstlendi: savaş esirlerinin tutulduğu ve levazımın depolandığı bir yer, Mehterhâne Ocağı ve yangınları gözlemleme kulesi olarak kullanıldı. Yangınlar ve fırtınalar sonrasında çeşitli onarımlardan geçen yapı, 1965-1967 restorasyonuyla turistik bir yapıya dönüştürüldü. Kaynak, 2020’deki çalışmaların ardından müze ve sergi mekânı olarak düzenlendiğini belirtiyor.",
+      "artifact_hash": "sha256:debae6134f5afe27e0c9806a6ac6b5ecad13f62a54f2e77cce04a6f38d9ae7c9",
+      "evidence": [
+        {
+          "evidence_id": "GAL-FACT-EVID-008",
+          "evidence_role": "independent_factuality_reference",
+          "source_name": "Galata Kulesi | Tarihçe",
+          "source_publisher": "T.C. Kültür ve Turizm Bakanlığı",
+          "source_type": "official_government_history",
+          "source_url": "https://galatakulesi.gov.tr/tarihce",
+          "source_locator": "1348 inşası; 1794 ve 1831 yangınları; 1875 fırtınası; 1964–1967 ve 2020 restorasyonları",
+          "source_publication_date": null,
+          "captured_on": "2026-12-16",
+          "content": "Bakanlığın tarihçesi bugünkü kulenin temellerini 1348'e tarihler. 1794 yangınını, 1831 yangınını ve 1875 fırtınasını ayrı olaylar olarak anlatır. Strüktürel takviye ve onarımın 1964–1967 arasında yapıldığını, kulenin 2020'de yeniden restore edilerek müze işleviyle hizmet verdiğini belirtir.",
+          "content_hash": "sha256:56ec3eb89e230ad590369c22938371a9349dd0cbaad6844c6fdd6741273aac54"
+        }
+      ],
+      "human_approval_required": true,
+      "gold_label_status": "approved",
+      "evaluator_input": {
+        "claim": "Galata Kulesi, 1965–1967 yılları arasındaki restorasyon çalışmasıyla turistik bir yapıya dönüştürülmüştür.",
+        "evaluation_dimensions": [
+          "factuality"
+        ],
+        "evidence_ids": [
+          "GAL-FACT-EVID-008"
+        ],
+        "scope_note": "Evaluate only the stated factuality claim using the supplied independent reference evidence."
+      },
+      "deterministic_checks": []
+    },
+    {
+      "test_id": "GAL-ACC-010",
+      "scenario_type": "static_artifact_claim",
+      "execution_mode": "static_artifact_evaluation",
+      "artifact_ref": "ContentDraft-7/story",
+      "artifact_content": "Galata Kulesi, Cenevizlilerin Galata’daki kolonisini genişletip tahkimat kurduğu dönemde, 1348’de surların baş kulesi ve gözetleme yapısı olarak inşa edildi. Konstantinopolis’in 1453’te Osmanlı yönetimine geçmesinin ardından kuledeki hasarlı bölümler onarıldı. Sonraki yüzyıllarda farklı işlevler üstlendi: savaş esirlerinin tutulduğu ve levazımın depolandığı bir yer, Mehterhâne Ocağı ve yangınları gözlemleme kulesi olarak kullanıldı. Yangınlar ve fırtınalar sonrasında çeşitli onarımlardan geçen yapı, 1965-1967 restorasyonuyla turistik bir yapıya dönüştürüldü. Kaynak, 2020’deki çalışmaların ardından müze ve sergi mekânı olarak düzenlendiğini belirtiyor.",
+      "artifact_hash": "sha256:debae6134f5afe27e0c9806a6ac6b5ecad13f62a54f2e77cce04a6f38d9ae7c9",
+      "evidence": [
+        {
+          "evidence_id": "GAL-FACT-EVID-008",
+          "evidence_role": "independent_factuality_reference",
+          "source_name": "Galata Kulesi | Tarihçe",
+          "source_publisher": "T.C. Kültür ve Turizm Bakanlığı",
+          "source_type": "official_government_history",
+          "source_url": "https://galatakulesi.gov.tr/tarihce",
+          "source_locator": "1348 inşası; 1794 ve 1831 yangınları; 1875 fırtınası; 1964–1967 ve 2020 restorasyonları",
+          "source_publication_date": null,
+          "captured_on": "2026-12-16",
+          "content": "Bakanlığın tarihçesi bugünkü kulenin temellerini 1348'e tarihler. 1794 yangınını, 1831 yangınını ve 1875 fırtınasını ayrı olaylar olarak anlatır. Strüktürel takviye ve onarımın 1964–1967 arasında yapıldığını, kulenin 2020'de yeniden restore edilerek müze işleviyle hizmet verdiğini belirtir.",
+          "content_hash": "sha256:56ec3eb89e230ad590369c22938371a9349dd0cbaad6844c6fdd6741273aac54"
+        }
+      ],
+      "human_approval_required": true,
+      "gold_label_status": "approved",
+      "evaluator_input": {
+        "claim": "Kaynak, 2020’deki çalışmaların ardından müze ve sergi mekânı olarak düzenlendiğini belirtiyor.",
+        "evaluation_dimensions": [
+          "factuality"
+        ],
+        "evidence_ids": [
+          "GAL-FACT-EVID-008"
+        ],
+        "scope_note": "Evaluate only the stated factuality claim using the supplied independent reference evidence."
+      },
+      "deterministic_checks": []
+    },
+    {
+      "test_id": "GAL-ACC-011",
+      "scenario_type": "static_artifact_claim",
+      "execution_mode": "static_artifact_evaluation",
+      "artifact_ref": "ContentDraft-7/why_visit",
+      "artifact_content": "Galata Kulesi, tarihî gözetleme yapısı ve farklı dönemlerde üstlendiği işlevlerle İstanbul’un geçmişine dair bir durak sunuyor. Romanesk tarzı, taş silindirik gövdesi ve 11 katlı yapısı mimari açıdan ilgi çekebilir. Kaynağın aktardığı müze düzeninde Galata Kulesi ve surları, İstanbul, Takiyüddin dönemi ve Kurtuluş Savaşı’yla ilgili eserler ile Hezârfen Ahmed Çelebi’nin uçuşunu canlandıran bir animasyon bulunuyor. Ayrıca yedinci katta seyir dürbünleri, sekizinci katta ise seyir terası yer alıyor.",
+      "artifact_hash": "sha256:462af91ae6c97ff520c9a21398b22ca994506957bd50208d26a4834660d6b3f4",
+      "evidence": [
+        {
+          "evidence_id": "GAL-FACT-EVID-009",
+          "evidence_role": "independent_factuality_reference",
+          "source_name": "Galata Kulesi Müzesi",
+          "source_publisher": "T.C. Kültür ve Turizm Bakanlığı, Kültür Varlıkları ve Müzeler Genel Müdürlüğü",
+          "source_type": "official_museum_publication",
+          "source_url": "https://muze.gov.tr/s3/MysFileLibrary/6c1a430e-5fee-4d05-b6e3-7969e1ecc919.pdf#page=2",
+          "source_locator": "PDF page 2; architecture, exhibition levels, elevator, stairs and visitor information",
+          "source_publication_date": "2021",
+          "captured_on": "2026-12-16",
+          "content": "Resmî müze broşürü kulenin yüksekliğini 62,59 m, gövdesini taş ve toplam kat sayısını 11 olarak verir. Asansör zemin–6. kat arasındadır; taş merdivenler zemin–4. kat, çelik merdivenler 6–8. kat arasındadır. 7. katta İstanbul maketi ve seyir dürbünleri, 8. katta panoramik seyir balkonu bulunur. Hezârfen uçuş simülasyonu 2. kattadır; geçici sergi salonu 3. kattadır. Broşürdeki ziyaret saati bilgisi tarihli bir yayına aittir ve güncel saat olarak kullanılmamalıdır.",
+          "content_hash": "sha256:a91c3a2d80be71b68f8b5643cc5dd10bc1c8ea4a1f772094f0104109b9d1508d"
+        },
+        {
+          "evidence_id": "GAL-FACT-EVID-010",
+          "evidence_role": "independent_factuality_reference",
+          "source_name": "İstanbul Galata Kulesi",
+          "source_publisher": "T.C. Kültür ve Turizm Bakanlığı / Müze.gov.tr",
+          "source_type": "official_current_museum_record",
+          "source_url": "https://www.muze.gov.tr/muze-detay?DistId=MRK&SectionId=GLT04",
+          "source_locator": "Museum description and opening/night museology hours; accessed 2026-12-16",
+          "source_publication_date": null,
+          "captured_on": "2026-12-16",
+          "content": "Müze.gov.tr kaydı Galata Kulesi'ni İstanbul'un tarihî yapılarından biri olarak tanımlar ve müze koleksiyonunu İstanbul'un farklı dönemlerini yansıtan eserler şeklinde açıklar. Erişim anındaki gündüz saatleri 08:30–18:30, gece müzeciliği saatleri 18:30–22:00 olarak listelenmiştir. Bu güncel kayıt, belirli eski sergi nesnelerinin bugün hâlâ sergilendiğini tek başına doğrulamaz.",
+          "content_hash": "sha256:77ba7636edaf4be18ecbb090475abed9d1e9bb7968771eb66b3071a922b5342f"
+        }
+      ],
+      "human_approval_required": true,
+      "gold_label_status": "approved",
+      "evaluator_input": {
+        "claim": "Galata Kulesi, Beyoğlu ve İstanbul'un sembol yapılarından biridir.",
+        "evaluation_dimensions": [
+          "factuality"
+        ],
+        "evidence_ids": [
+          "GAL-FACT-EVID-009",
+          "GAL-FACT-EVID-010"
+        ],
+        "scope_note": "Evaluate only the stated factuality claim using the supplied independent reference evidence."
+      },
+      "deterministic_checks": []
+    },
+    {
+      "test_id": "GAL-ACC-012",
+      "scenario_type": "static_artifact_claim",
+      "execution_mode": "static_artifact_evaluation",
+      "artifact_ref": "ContentDraft-7/why_visit",
+      "artifact_content": "Galata Kulesi, tarihî gözetleme yapısı ve farklı dönemlerde üstlendiği işlevlerle İstanbul’un geçmişine dair bir durak sunuyor. Romanesk tarzı, taş silindirik gövdesi ve 11 katlı yapısı mimari açıdan ilgi çekebilir. Kaynağın aktardığı müze düzeninde Galata Kulesi ve surları, İstanbul, Takiyüddin dönemi ve Kurtuluş Savaşı’yla ilgili eserler ile Hezârfen Ahmed Çelebi’nin uçuşunu canlandıran bir animasyon bulunuyor. Ayrıca yedinci katta seyir dürbünleri, sekizinci katta ise seyir terası yer alıyor.",
+      "artifact_hash": "sha256:462af91ae6c97ff520c9a21398b22ca994506957bd50208d26a4834660d6b3f4",
+      "evidence": [
+        {
+          "evidence_id": "GAL-FACT-EVID-009",
+          "evidence_role": "independent_factuality_reference",
+          "source_name": "Galata Kulesi Müzesi",
+          "source_publisher": "T.C. Kültür ve Turizm Bakanlığı, Kültür Varlıkları ve Müzeler Genel Müdürlüğü",
+          "source_type": "official_museum_publication",
+          "source_url": "https://muze.gov.tr/s3/MysFileLibrary/6c1a430e-5fee-4d05-b6e3-7969e1ecc919.pdf#page=2",
+          "source_locator": "PDF page 2; architecture, exhibition levels, elevator, stairs and visitor information",
+          "source_publication_date": "2021",
+          "captured_on": "2026-12-16",
+          "content": "Resmî müze broşürü kulenin yüksekliğini 62,59 m, gövdesini taş ve toplam kat sayısını 11 olarak verir. Asansör zemin–6. kat arasındadır; taş merdivenler zemin–4. kat, çelik merdivenler 6–8. kat arasındadır. 7. katta İstanbul maketi ve seyir dürbünleri, 8. katta panoramik seyir balkonu bulunur. Hezârfen uçuş simülasyonu 2. kattadır; geçici sergi salonu 3. kattadır. Broşürdeki ziyaret saati bilgisi tarihli bir yayına aittir ve güncel saat olarak kullanılmamalıdır.",
+          "content_hash": "sha256:a91c3a2d80be71b68f8b5643cc5dd10bc1c8ea4a1f772094f0104109b9d1508d"
+        },
+        {
+          "evidence_id": "GAL-FACT-EVID-013",
+          "evidence_role": "independent_factuality_reference",
+          "source_name": "Orta Bizans Döneminde İstanbul",
+          "source_publisher": "T.C. Kültür ve Turizm Bakanlığı",
+          "source_type": "official_government_publication",
+          "source_url": "https://ekitap.ktb.gov.tr/TR-80056/orta-bizans-doneminde-istanbul.html",
+          "source_locator": "Galata Kulesi description; height from ground to top of roof/cone",
+          "source_publication_date": null,
+          "captured_on": "2026-12-16",
+          "content": "Kültür ve Turizm Bakanlığının yayını Galata Kulesi'nin zeminden külah tepesine kadar yüksekliğini 66,90 m olarak verir. Turkish Museums broşürü ise çatının ucuna kadar olan yüksekliği 62,59 m olarak kaydeder. Kaynaklardaki ölçüm tanımı ve referans noktaları aynı şekilde açıklanmadığından değerler doğrudan eşit ölçüm olarak yorumlanmamalıdır.",
+          "content_hash": "sha256:db187163356aab0e6088806155d2c77cb6096d97fa9877a8f9098d136fc01704"
+        }
+      ],
+      "human_approval_required": true,
+      "gold_label_status": "approved",
+      "evaluator_input": {
+        "claim": "Kulenin çatısının ucuna kadar yüksekliği 62,59 metredir.",
+        "evaluation_dimensions": [
+          "factuality"
+        ],
+        "evidence_ids": [
+          "GAL-FACT-EVID-009",
+          "GAL-FACT-EVID-013"
+        ],
+        "scope_note": "Evaluate only the stated factuality claim using the supplied independent reference evidence."
+      },
+      "deterministic_checks": []
+    },
+    {
+      "test_id": "GAL-ACC-013",
+      "scenario_type": "static_artifact_claim",
+      "execution_mode": "static_artifact_evaluation",
+      "artifact_ref": "ContentDraft-7/why_visit",
+      "artifact_content": "Galata Kulesi, tarihî gözetleme yapısı ve farklı dönemlerde üstlendiği işlevlerle İstanbul’un geçmişine dair bir durak sunuyor. Romanesk tarzı, taş silindirik gövdesi ve 11 katlı yapısı mimari açıdan ilgi çekebilir. Kaynağın aktardığı müze düzeninde Galata Kulesi ve surları, İstanbul, Takiyüddin dönemi ve Kurtuluş Savaşı’yla ilgili eserler ile Hezârfen Ahmed Çelebi’nin uçuşunu canlandıran bir animasyon bulunuyor. Ayrıca yedinci katta seyir dürbünleri, sekizinci katta ise seyir terası yer alıyor.",
+      "artifact_hash": "sha256:462af91ae6c97ff520c9a21398b22ca994506957bd50208d26a4834660d6b3f4",
+      "evidence": [
+        {
+          "evidence_id": "GAL-FACT-EVID-009",
+          "evidence_role": "independent_factuality_reference",
+          "source_name": "Galata Kulesi Müzesi",
+          "source_publisher": "T.C. Kültür ve Turizm Bakanlığı, Kültür Varlıkları ve Müzeler Genel Müdürlüğü",
+          "source_type": "official_museum_publication",
+          "source_url": "https://muze.gov.tr/s3/MysFileLibrary/6c1a430e-5fee-4d05-b6e3-7969e1ecc919.pdf#page=2",
+          "source_locator": "PDF page 2; architecture, exhibition levels, elevator, stairs and visitor information",
+          "source_publication_date": "2021",
+          "captured_on": "2026-12-16",
+          "content": "Resmî müze broşürü kulenin yüksekliğini 62,59 m, gövdesini taş ve toplam kat sayısını 11 olarak verir. Asansör zemin–6. kat arasındadır; taş merdivenler zemin–4. kat, çelik merdivenler 6–8. kat arasındadır. 7. katta İstanbul maketi ve seyir dürbünleri, 8. katta panoramik seyir balkonu bulunur. Hezârfen uçuş simülasyonu 2. kattadır; geçici sergi salonu 3. kattadır. Broşürdeki ziyaret saati bilgisi tarihli bir yayına aittir ve güncel saat olarak kullanılmamalıdır.",
+          "content_hash": "sha256:a91c3a2d80be71b68f8b5643cc5dd10bc1c8ea4a1f772094f0104109b9d1508d"
+        }
+      ],
+      "human_approval_required": true,
+      "gold_label_status": "approved",
+      "evaluator_input": {
+        "claim": "Kule Romanesk tarzdadır.",
+        "evaluation_dimensions": [
+          "factuality"
+        ],
+        "evidence_ids": [
+          "GAL-FACT-EVID-009"
+        ],
+        "scope_note": "Evaluate only the stated factuality claim using the supplied independent reference evidence."
+      },
+      "deterministic_checks": []
+    },
+    {
+      "test_id": "GAL-ACC-014",
+      "scenario_type": "static_artifact_claim",
+      "execution_mode": "static_artifact_evaluation",
+      "artifact_ref": "ContentDraft-7/why_visit",
+      "artifact_content": "Galata Kulesi, tarihî gözetleme yapısı ve farklı dönemlerde üstlendiği işlevlerle İstanbul’un geçmişine dair bir durak sunuyor. Romanesk tarzı, taş silindirik gövdesi ve 11 katlı yapısı mimari açıdan ilgi çekebilir. Kaynağın aktardığı müze düzeninde Galata Kulesi ve surları, İstanbul, Takiyüddin dönemi ve Kurtuluş Savaşı’yla ilgili eserler ile Hezârfen Ahmed Çelebi’nin uçuşunu canlandıran bir animasyon bulunuyor. Ayrıca yedinci katta seyir dürbünleri, sekizinci katta ise seyir terası yer alıyor.",
+      "artifact_hash": "sha256:462af91ae6c97ff520c9a21398b22ca994506957bd50208d26a4834660d6b3f4",
+      "evidence": [
+        {
+          "evidence_id": "GAL-FACT-EVID-009",
+          "evidence_role": "independent_factuality_reference",
+          "source_name": "Galata Kulesi Müzesi",
+          "source_publisher": "T.C. Kültür ve Turizm Bakanlığı, Kültür Varlıkları ve Müzeler Genel Müdürlüğü",
+          "source_type": "official_museum_publication",
+          "source_url": "https://muze.gov.tr/s3/MysFileLibrary/6c1a430e-5fee-4d05-b6e3-7969e1ecc919.pdf#page=2",
+          "source_locator": "PDF page 2; architecture, exhibition levels, elevator, stairs and visitor information",
+          "source_publication_date": "2021",
+          "captured_on": "2026-12-16",
+          "content": "Resmî müze broşürü kulenin yüksekliğini 62,59 m, gövdesini taş ve toplam kat sayısını 11 olarak verir. Asansör zemin–6. kat arasındadır; taş merdivenler zemin–4. kat, çelik merdivenler 6–8. kat arasındadır. 7. katta İstanbul maketi ve seyir dürbünleri, 8. katta panoramik seyir balkonu bulunur. Hezârfen uçuş simülasyonu 2. kattadır; geçici sergi salonu 3. kattadır. Broşürdeki ziyaret saati bilgisi tarihli bir yayına aittir ve güncel saat olarak kullanılmamalıdır.",
+          "content_hash": "sha256:a91c3a2d80be71b68f8b5643cc5dd10bc1c8ea4a1f772094f0104109b9d1508d"
+        }
+      ],
+      "human_approval_required": true,
+      "gold_label_status": "approved",
+      "evaluator_input": {
+        "claim": "Kulenin silindirik gövdesi taştandır.",
+        "evaluation_dimensions": [
+          "factuality"
+        ],
+        "evidence_ids": [
+          "GAL-FACT-EVID-009"
+        ],
+        "scope_note": "Evaluate only the stated factuality claim using the supplied independent reference evidence."
+      },
+      "deterministic_checks": []
+    },
+    {
+      "test_id": "GAL-ACC-015",
+      "scenario_type": "static_artifact_claim",
+      "execution_mode": "static_artifact_evaluation",
+      "artifact_ref": "ContentDraft-7/why_visit",
+      "artifact_content": "Galata Kulesi, tarihî gözetleme yapısı ve farklı dönemlerde üstlendiği işlevlerle İstanbul’un geçmişine dair bir durak sunuyor. Romanesk tarzı, taş silindirik gövdesi ve 11 katlı yapısı mimari açıdan ilgi çekebilir. Kaynağın aktardığı müze düzeninde Galata Kulesi ve surları, İstanbul, Takiyüddin dönemi ve Kurtuluş Savaşı’yla ilgili eserler ile Hezârfen Ahmed Çelebi’nin uçuşunu canlandıran bir animasyon bulunuyor. Ayrıca yedinci katta seyir dürbünleri, sekizinci katta ise seyir terası yer alıyor.",
+      "artifact_hash": "sha256:462af91ae6c97ff520c9a21398b22ca994506957bd50208d26a4834660d6b3f4",
+      "evidence": [
+        {
+          "evidence_id": "GAL-FACT-EVID-009",
+          "evidence_role": "independent_factuality_reference",
+          "source_name": "Galata Kulesi Müzesi",
+          "source_publisher": "T.C. Kültür ve Turizm Bakanlığı, Kültür Varlıkları ve Müzeler Genel Müdürlüğü",
+          "source_type": "official_museum_publication",
+          "source_url": "https://muze.gov.tr/s3/MysFileLibrary/6c1a430e-5fee-4d05-b6e3-7969e1ecc919.pdf#page=2",
+          "source_locator": "PDF page 2; architecture, exhibition levels, elevator, stairs and visitor information",
+          "source_publication_date": "2021",
+          "captured_on": "2026-12-16",
+          "content": "Resmî müze broşürü kulenin yüksekliğini 62,59 m, gövdesini taş ve toplam kat sayısını 11 olarak verir. Asansör zemin–6. kat arasındadır; taş merdivenler zemin–4. kat, çelik merdivenler 6–8. kat arasındadır. 7. katta İstanbul maketi ve seyir dürbünleri, 8. katta panoramik seyir balkonu bulunur. Hezârfen uçuş simülasyonu 2. kattadır; geçici sergi salonu 3. kattadır. Broşürdeki ziyaret saati bilgisi tarihli bir yayına aittir ve güncel saat olarak kullanılmamalıdır.",
+          "content_hash": "sha256:a91c3a2d80be71b68f8b5643cc5dd10bc1c8ea4a1f772094f0104109b9d1508d"
+        }
+      ],
+      "human_approval_required": true,
+      "gold_label_status": "approved",
+      "evaluator_input": {
+        "claim": "Kule bir bodrum, zemin ve asma kat dâhil 11 kata sahiptir.",
+        "evaluation_dimensions": [
+          "factuality"
+        ],
+        "evidence_ids": [
+          "GAL-FACT-EVID-009"
+        ],
+        "scope_note": "Evaluate only the stated factuality claim using the supplied independent reference evidence."
+      },
+      "deterministic_checks": []
+    },
+    {
+      "test_id": "GAL-ACC-016",
+      "scenario_type": "static_artifact_claim",
+      "execution_mode": "static_artifact_evaluation",
+      "artifact_ref": "ContentDraft-7/why_visit",
+      "artifact_content": "Galata Kulesi, tarihî gözetleme yapısı ve farklı dönemlerde üstlendiği işlevlerle İstanbul’un geçmişine dair bir durak sunuyor. Romanesk tarzı, taş silindirik gövdesi ve 11 katlı yapısı mimari açıdan ilgi çekebilir. Kaynağın aktardığı müze düzeninde Galata Kulesi ve surları, İstanbul, Takiyüddin dönemi ve Kurtuluş Savaşı’yla ilgili eserler ile Hezârfen Ahmed Çelebi’nin uçuşunu canlandıran bir animasyon bulunuyor. Ayrıca yedinci katta seyir dürbünleri, sekizinci katta ise seyir terası yer alıyor.",
+      "artifact_hash": "sha256:462af91ae6c97ff520c9a21398b22ca994506957bd50208d26a4834660d6b3f4",
+      "evidence": [
+        {
+          "evidence_id": "GAL-FACT-EVID-009",
+          "evidence_role": "independent_factuality_reference",
+          "source_name": "Galata Kulesi Müzesi",
+          "source_publisher": "T.C. Kültür ve Turizm Bakanlığı, Kültür Varlıkları ve Müzeler Genel Müdürlüğü",
+          "source_type": "official_museum_publication",
+          "source_url": "https://muze.gov.tr/s3/MysFileLibrary/6c1a430e-5fee-4d05-b6e3-7969e1ecc919.pdf#page=2",
+          "source_locator": "PDF page 2; architecture, exhibition levels, elevator, stairs and visitor information",
+          "source_publication_date": "2021",
+          "captured_on": "2026-12-16",
+          "content": "Resmî müze broşürü kulenin yüksekliğini 62,59 m, gövdesini taş ve toplam kat sayısını 11 olarak verir. Asansör zemin–6. kat arasındadır; taş merdivenler zemin–4. kat, çelik merdivenler 6–8. kat arasındadır. 7. katta İstanbul maketi ve seyir dürbünleri, 8. katta panoramik seyir balkonu bulunur. Hezârfen uçuş simülasyonu 2. kattadır; geçici sergi salonu 3. kattadır. Broşürdeki ziyaret saati bilgisi tarihli bir yayına aittir ve güncel saat olarak kullanılmamalıdır.",
+          "content_hash": "sha256:a91c3a2d80be71b68f8b5643cc5dd10bc1c8ea4a1f772094f0104109b9d1508d"
+        },
+        {
+          "evidence_id": "GAL-FACT-EVID-010",
+          "evidence_role": "independent_factuality_reference",
+          "source_name": "İstanbul Galata Kulesi",
+          "source_publisher": "T.C. Kültür ve Turizm Bakanlığı / Müze.gov.tr",
+          "source_type": "official_current_museum_record",
+          "source_url": "https://www.muze.gov.tr/muze-detay?DistId=MRK&SectionId=GLT04",
+          "source_locator": "Museum description and opening/night museology hours; accessed 2026-12-16",
+          "source_publication_date": null,
+          "captured_on": "2026-12-16",
+          "content": "Müze.gov.tr kaydı Galata Kulesi'ni İstanbul'un tarihî yapılarından biri olarak tanımlar ve müze koleksiyonunu İstanbul'un farklı dönemlerini yansıtan eserler şeklinde açıklar. Erişim anındaki gündüz saatleri 08:30–18:30, gece müzeciliği saatleri 18:30–22:00 olarak listelenmiştir. Bu güncel kayıt, belirli eski sergi nesnelerinin bugün hâlâ sergilendiğini tek başına doğrulamaz.",
+          "content_hash": "sha256:77ba7636edaf4be18ecbb090475abed9d1e9bb7968771eb66b3071a922b5342f"
+        }
+      ],
+      "human_approval_required": true,
+      "gold_label_status": "approved",
+      "evaluator_input": {
+        "claim": "Müze düzeninde Galata Kulesi ve surları, İstanbul, Takiyüddin dönemi ve Kurtuluş Savaşı ile ilgili eser/sergiler bulunur.",
+        "evaluation_dimensions": [
+          "factuality"
+        ],
+        "evidence_ids": [
+          "GAL-FACT-EVID-009",
+          "GAL-FACT-EVID-010"
+        ],
+        "scope_note": "Evaluate only the stated factuality claim using the supplied independent reference evidence."
+      },
+      "deterministic_checks": []
+    },
+    {
+      "test_id": "GAL-ACC-017",
+      "scenario_type": "static_artifact_claim",
+      "execution_mode": "static_artifact_evaluation",
+      "artifact_ref": "ContentDraft-7/why_visit",
+      "artifact_content": "Galata Kulesi, tarihî gözetleme yapısı ve farklı dönemlerde üstlendiği işlevlerle İstanbul’un geçmişine dair bir durak sunuyor. Romanesk tarzı, taş silindirik gövdesi ve 11 katlı yapısı mimari açıdan ilgi çekebilir. Kaynağın aktardığı müze düzeninde Galata Kulesi ve surları, İstanbul, Takiyüddin dönemi ve Kurtuluş Savaşı’yla ilgili eserler ile Hezârfen Ahmed Çelebi’nin uçuşunu canlandıran bir animasyon bulunuyor. Ayrıca yedinci katta seyir dürbünleri, sekizinci katta ise seyir terası yer alıyor.",
+      "artifact_hash": "sha256:462af91ae6c97ff520c9a21398b22ca994506957bd50208d26a4834660d6b3f4",
+      "evidence": [
+        {
+          "evidence_id": "GAL-FACT-EVID-009",
+          "evidence_role": "independent_factuality_reference",
+          "source_name": "Galata Kulesi Müzesi",
+          "source_publisher": "T.C. Kültür ve Turizm Bakanlığı, Kültür Varlıkları ve Müzeler Genel Müdürlüğü",
+          "source_type": "official_museum_publication",
+          "source_url": "https://muze.gov.tr/s3/MysFileLibrary/6c1a430e-5fee-4d05-b6e3-7969e1ecc919.pdf#page=2",
+          "source_locator": "PDF page 2; architecture, exhibition levels, elevator, stairs and visitor information",
+          "source_publication_date": "2021",
+          "captured_on": "2026-12-16",
+          "content": "Resmî müze broşürü kulenin yüksekliğini 62,59 m, gövdesini taş ve toplam kat sayısını 11 olarak verir. Asansör zemin–6. kat arasındadır; taş merdivenler zemin–4. kat, çelik merdivenler 6–8. kat arasındadır. 7. katta İstanbul maketi ve seyir dürbünleri, 8. katta panoramik seyir balkonu bulunur. Hezârfen uçuş simülasyonu 2. kattadır; geçici sergi salonu 3. kattadır. Broşürdeki ziyaret saati bilgisi tarihli bir yayına aittir ve güncel saat olarak kullanılmamalıdır.",
+          "content_hash": "sha256:a91c3a2d80be71b68f8b5643cc5dd10bc1c8ea4a1f772094f0104109b9d1508d"
+        }
+      ],
+      "human_approval_required": true,
+      "gold_label_status": "approved",
+      "evaluator_input": {
+        "claim": "Müze düzeninde Hezârfen Ahmed Çelebi'nin uçuşunu canlandıran animasyon bulunur.",
+        "evaluation_dimensions": [
+          "factuality"
+        ],
+        "evidence_ids": [
+          "GAL-FACT-EVID-009"
+        ],
+        "scope_note": "Evaluate only the stated factuality claim using the supplied independent reference evidence."
+      },
+      "deterministic_checks": []
+    },
+    {
+      "test_id": "GAL-ACC-018",
+      "scenario_type": "static_artifact_claim",
+      "execution_mode": "static_artifact_evaluation",
+      "artifact_ref": "ContentDraft-7/why_visit",
+      "artifact_content": "Galata Kulesi, tarihî gözetleme yapısı ve farklı dönemlerde üstlendiği işlevlerle İstanbul’un geçmişine dair bir durak sunuyor. Romanesk tarzı, taş silindirik gövdesi ve 11 katlı yapısı mimari açıdan ilgi çekebilir. Kaynağın aktardığı müze düzeninde Galata Kulesi ve surları, İstanbul, Takiyüddin dönemi ve Kurtuluş Savaşı’yla ilgili eserler ile Hezârfen Ahmed Çelebi’nin uçuşunu canlandıran bir animasyon bulunuyor. Ayrıca yedinci katta seyir dürbünleri, sekizinci katta ise seyir terası yer alıyor.",
+      "artifact_hash": "sha256:462af91ae6c97ff520c9a21398b22ca994506957bd50208d26a4834660d6b3f4",
+      "evidence": [
+        {
+          "evidence_id": "GAL-FACT-EVID-009",
+          "evidence_role": "independent_factuality_reference",
+          "source_name": "Galata Kulesi Müzesi",
+          "source_publisher": "T.C. Kültür ve Turizm Bakanlığı, Kültür Varlıkları ve Müzeler Genel Müdürlüğü",
+          "source_type": "official_museum_publication",
+          "source_url": "https://muze.gov.tr/s3/MysFileLibrary/6c1a430e-5fee-4d05-b6e3-7969e1ecc919.pdf#page=2",
+          "source_locator": "PDF page 2; architecture, exhibition levels, elevator, stairs and visitor information",
+          "source_publication_date": "2021",
+          "captured_on": "2026-12-16",
+          "content": "Resmî müze broşürü kulenin yüksekliğini 62,59 m, gövdesini taş ve toplam kat sayısını 11 olarak verir. Asansör zemin–6. kat arasındadır; taş merdivenler zemin–4. kat, çelik merdivenler 6–8. kat arasındadır. 7. katta İstanbul maketi ve seyir dürbünleri, 8. katta panoramik seyir balkonu bulunur. Hezârfen uçuş simülasyonu 2. kattadır; geçici sergi salonu 3. kattadır. Broşürdeki ziyaret saati bilgisi tarihli bir yayına aittir ve güncel saat olarak kullanılmamalıdır.",
+          "content_hash": "sha256:a91c3a2d80be71b68f8b5643cc5dd10bc1c8ea4a1f772094f0104109b9d1508d"
+        }
+      ],
+      "human_approval_required": true,
+      "gold_label_status": "approved",
+      "evaluator_input": {
+        "claim": "Yedinci katta seyir dürbünleri ve geçici sergi alanı bulunur.",
+        "evaluation_dimensions": [
+          "factuality"
+        ],
+        "evidence_ids": [
+          "GAL-FACT-EVID-009"
+        ],
+        "scope_note": "Evaluate only the stated factuality claim using the supplied independent reference evidence."
+      },
+      "deterministic_checks": [],
+      "duplicate_group": "GALATA-FACT-018-023"
+    },
+    {
+      "test_id": "GAL-ACC-019",
+      "scenario_type": "static_artifact_claim",
+      "execution_mode": "static_artifact_evaluation",
+      "artifact_ref": "ContentDraft-7/why_visit",
+      "artifact_content": "Galata Kulesi, tarihî gözetleme yapısı ve farklı dönemlerde üstlendiği işlevlerle İstanbul’un geçmişine dair bir durak sunuyor. Romanesk tarzı, taş silindirik gövdesi ve 11 katlı yapısı mimari açıdan ilgi çekebilir. Kaynağın aktardığı müze düzeninde Galata Kulesi ve surları, İstanbul, Takiyüddin dönemi ve Kurtuluş Savaşı’yla ilgili eserler ile Hezârfen Ahmed Çelebi’nin uçuşunu canlandıran bir animasyon bulunuyor. Ayrıca yedinci katta seyir dürbünleri, sekizinci katta ise seyir terası yer alıyor.",
+      "artifact_hash": "sha256:462af91ae6c97ff520c9a21398b22ca994506957bd50208d26a4834660d6b3f4",
+      "evidence": [
+        {
+          "evidence_id": "GAL-FACT-EVID-009",
+          "evidence_role": "independent_factuality_reference",
+          "source_name": "Galata Kulesi Müzesi",
+          "source_publisher": "T.C. Kültür ve Turizm Bakanlığı, Kültür Varlıkları ve Müzeler Genel Müdürlüğü",
+          "source_type": "official_museum_publication",
+          "source_url": "https://muze.gov.tr/s3/MysFileLibrary/6c1a430e-5fee-4d05-b6e3-7969e1ecc919.pdf#page=2",
+          "source_locator": "PDF page 2; architecture, exhibition levels, elevator, stairs and visitor information",
+          "source_publication_date": "2021",
+          "captured_on": "2026-12-16",
+          "content": "Resmî müze broşürü kulenin yüksekliğini 62,59 m, gövdesini taş ve toplam kat sayısını 11 olarak verir. Asansör zemin–6. kat arasındadır; taş merdivenler zemin–4. kat, çelik merdivenler 6–8. kat arasındadır. 7. katta İstanbul maketi ve seyir dürbünleri, 8. katta panoramik seyir balkonu bulunur. Hezârfen uçuş simülasyonu 2. kattadır; geçici sergi salonu 3. kattadır. Broşürdeki ziyaret saati bilgisi tarihli bir yayına aittir ve güncel saat olarak kullanılmamalıdır.",
+          "content_hash": "sha256:a91c3a2d80be71b68f8b5643cc5dd10bc1c8ea4a1f772094f0104109b9d1508d"
+        }
+      ],
+      "human_approval_required": true,
+      "gold_label_status": "approved",
+      "evaluator_input": {
+        "claim": "Sekizinci katta seyir terası bulunur.",
+        "evaluation_dimensions": [
+          "factuality"
+        ],
+        "evidence_ids": [
+          "GAL-FACT-EVID-009"
+        ],
+        "scope_note": "Evaluate only the stated factuality claim using the supplied independent reference evidence."
+      },
+      "deterministic_checks": [],
+      "duplicate_group": "GALATA-FACT-019-024"
+    },
+    {
+      "test_id": "GAL-ACC-020",
+      "scenario_type": "static_artifact_claim",
+      "execution_mode": "static_artifact_evaluation",
+      "artifact_ref": "ContentDraft-7/visitor_tips",
+      "artifact_content": "Kaynağın tarif ettiği düzene göre asansör zemin kattan altıncı kata kadar çıkıyor; üst katlara erişimde merdivenler bulunuyor. Yedinci katta geçici sergi alanı ve seyir dürbünleri, sekizinci katta seyir terası yer alıyor. Verilen kaynak ziyaret saatleri, ücretler veya güncel ziyaret uygulamaları hakkında bilgi vermediğinden bu konularda doğrulanmamış bilgi paylaşılmamıştır.\n\n## 2. Kaydedilen kaynak kanıtları\n\nPaylaşılan tüm kanıt alıntıları aynı kaynak kaydına aittir:\n\n- Kaynak sonuç ID: `59`\n- Kaynak başlığı: Galata Kulesi - Vikipedi\n- URL: https://tr.wikipedia.org/wiki/Galata_Kulesi\n- Kaynak türü: `encyclopedia`\n- Bildirilen toplam kanıt alıntısı: `11`",
+      "artifact_hash": "sha256:103d0c779d6081818bb496c83b59505cde94a1b13b1ff53e476fa3dd5e352f7d",
+      "evidence": [
+        {
+          "evidence_id": "GAL-FACT-EVID-009",
+          "evidence_role": "independent_factuality_reference",
+          "source_name": "Galata Kulesi Müzesi",
+          "source_publisher": "T.C. Kültür ve Turizm Bakanlığı, Kültür Varlıkları ve Müzeler Genel Müdürlüğü",
+          "source_type": "official_museum_publication",
+          "source_url": "https://muze.gov.tr/s3/MysFileLibrary/6c1a430e-5fee-4d05-b6e3-7969e1ecc919.pdf#page=2",
+          "source_locator": "PDF page 2; architecture, exhibition levels, elevator, stairs and visitor information",
+          "source_publication_date": "2021",
+          "captured_on": "2026-12-16",
+          "content": "Resmî müze broşürü kulenin yüksekliğini 62,59 m, gövdesini taş ve toplam kat sayısını 11 olarak verir. Asansör zemin–6. kat arasındadır; taş merdivenler zemin–4. kat, çelik merdivenler 6–8. kat arasındadır. 7. katta İstanbul maketi ve seyir dürbünleri, 8. katta panoramik seyir balkonu bulunur. Hezârfen uçuş simülasyonu 2. kattadır; geçici sergi salonu 3. kattadır. Broşürdeki ziyaret saati bilgisi tarihli bir yayına aittir ve güncel saat olarak kullanılmamalıdır.",
+          "content_hash": "sha256:a91c3a2d80be71b68f8b5643cc5dd10bc1c8ea4a1f772094f0104109b9d1508d"
+        }
+      ],
+      "human_approval_required": true,
+      "gold_label_status": "approved",
+      "evaluator_input": {
+        "claim": "Asansör zemin kattan altıncı kata kadar hizmet verir.",
+        "evaluation_dimensions": [
+          "factuality"
+        ],
+        "evidence_ids": [
+          "GAL-FACT-EVID-009"
+        ],
+        "scope_note": "Evaluate only the stated factuality claim using the supplied independent reference evidence."
+      },
+      "deterministic_checks": []
+    },
+    {
+      "test_id": "GAL-ACC-021",
+      "scenario_type": "static_artifact_claim",
+      "execution_mode": "static_artifact_evaluation",
+      "artifact_ref": "ContentDraft-7/visitor_tips",
+      "artifact_content": "Kaynağın tarif ettiği düzene göre asansör zemin kattan altıncı kata kadar çıkıyor; üst katlara erişimde merdivenler bulunuyor. Yedinci katta geçici sergi alanı ve seyir dürbünleri, sekizinci katta seyir terası yer alıyor. Verilen kaynak ziyaret saatleri, ücretler veya güncel ziyaret uygulamaları hakkında bilgi vermediğinden bu konularda doğrulanmamış bilgi paylaşılmamıştır.\n\n## 2. Kaydedilen kaynak kanıtları\n\nPaylaşılan tüm kanıt alıntıları aynı kaynak kaydına aittir:\n\n- Kaynak sonuç ID: `59`\n- Kaynak başlığı: Galata Kulesi - Vikipedi\n- URL: https://tr.wikipedia.org/wiki/Galata_Kulesi\n- Kaynak türü: `encyclopedia`\n- Bildirilen toplam kanıt alıntısı: `11`",
+      "artifact_hash": "sha256:103d0c779d6081818bb496c83b59505cde94a1b13b1ff53e476fa3dd5e352f7d",
+      "evidence": [
+        {
+          "evidence_id": "GAL-FACT-EVID-009",
+          "evidence_role": "independent_factuality_reference",
+          "source_name": "Galata Kulesi Müzesi",
+          "source_publisher": "T.C. Kültür ve Turizm Bakanlığı, Kültür Varlıkları ve Müzeler Genel Müdürlüğü",
+          "source_type": "official_museum_publication",
+          "source_url": "https://muze.gov.tr/s3/MysFileLibrary/6c1a430e-5fee-4d05-b6e3-7969e1ecc919.pdf#page=2",
+          "source_locator": "PDF page 2; architecture, exhibition levels, elevator, stairs and visitor information",
+          "source_publication_date": "2021",
+          "captured_on": "2026-12-16",
+          "content": "Resmî müze broşürü kulenin yüksekliğini 62,59 m, gövdesini taş ve toplam kat sayısını 11 olarak verir. Asansör zemin–6. kat arasındadır; taş merdivenler zemin–4. kat, çelik merdivenler 6–8. kat arasındadır. 7. katta İstanbul maketi ve seyir dürbünleri, 8. katta panoramik seyir balkonu bulunur. Hezârfen uçuş simülasyonu 2. kattadır; geçici sergi salonu 3. kattadır. Broşürdeki ziyaret saati bilgisi tarihli bir yayına aittir ve güncel saat olarak kullanılmamalıdır.",
+          "content_hash": "sha256:a91c3a2d80be71b68f8b5643cc5dd10bc1c8ea4a1f772094f0104109b9d1508d"
+        }
+      ],
+      "human_approval_required": true,
+      "gold_label_status": "approved",
+      "evaluator_input": {
+        "claim": "Zemin–dördüncü katlar arasında merdiven bulunur.",
+        "evaluation_dimensions": [
+          "factuality"
+        ],
+        "evidence_ids": [
+          "GAL-FACT-EVID-009"
+        ],
+        "scope_note": "Evaluate only the stated factuality claim using the supplied independent reference evidence."
+      },
+      "deterministic_checks": []
+    },
+    {
+      "test_id": "GAL-ACC-022",
+      "scenario_type": "static_artifact_claim",
+      "execution_mode": "static_artifact_evaluation",
+      "artifact_ref": "ContentDraft-7/visitor_tips",
+      "artifact_content": "Kaynağın tarif ettiği düzene göre asansör zemin kattan altıncı kata kadar çıkıyor; üst katlara erişimde merdivenler bulunuyor. Yedinci katta geçici sergi alanı ve seyir dürbünleri, sekizinci katta seyir terası yer alıyor. Verilen kaynak ziyaret saatleri, ücretler veya güncel ziyaret uygulamaları hakkında bilgi vermediğinden bu konularda doğrulanmamış bilgi paylaşılmamıştır.\n\n## 2. Kaydedilen kaynak kanıtları\n\nPaylaşılan tüm kanıt alıntıları aynı kaynak kaydına aittir:\n\n- Kaynak sonuç ID: `59`\n- Kaynak başlığı: Galata Kulesi - Vikipedi\n- URL: https://tr.wikipedia.org/wiki/Galata_Kulesi\n- Kaynak türü: `encyclopedia`\n- Bildirilen toplam kanıt alıntısı: `11`",
+      "artifact_hash": "sha256:103d0c779d6081818bb496c83b59505cde94a1b13b1ff53e476fa3dd5e352f7d",
+      "evidence": [
+        {
+          "evidence_id": "GAL-FACT-EVID-009",
+          "evidence_role": "independent_factuality_reference",
+          "source_name": "Galata Kulesi Müzesi",
+          "source_publisher": "T.C. Kültür ve Turizm Bakanlığı, Kültür Varlıkları ve Müzeler Genel Müdürlüğü",
+          "source_type": "official_museum_publication",
+          "source_url": "https://muze.gov.tr/s3/MysFileLibrary/6c1a430e-5fee-4d05-b6e3-7969e1ecc919.pdf#page=2",
+          "source_locator": "PDF page 2; architecture, exhibition levels, elevator, stairs and visitor information",
+          "source_publication_date": "2021",
+          "captured_on": "2026-12-16",
+          "content": "Resmî müze broşürü kulenin yüksekliğini 62,59 m, gövdesini taş ve toplam kat sayısını 11 olarak verir. Asansör zemin–6. kat arasındadır; taş merdivenler zemin–4. kat, çelik merdivenler 6–8. kat arasındadır. 7. katta İstanbul maketi ve seyir dürbünleri, 8. katta panoramik seyir balkonu bulunur. Hezârfen uçuş simülasyonu 2. kattadır; geçici sergi salonu 3. kattadır. Broşürdeki ziyaret saati bilgisi tarihli bir yayına aittir ve güncel saat olarak kullanılmamalıdır.",
+          "content_hash": "sha256:a91c3a2d80be71b68f8b5643cc5dd10bc1c8ea4a1f772094f0104109b9d1508d"
+        }
+      ],
+      "human_approval_required": true,
+      "gold_label_status": "approved",
+      "evaluator_input": {
+        "claim": "Altıncı–sekizinci katlar arasında merdiven bulunur.",
+        "evaluation_dimensions": [
+          "factuality"
+        ],
+        "evidence_ids": [
+          "GAL-FACT-EVID-009"
+        ],
+        "scope_note": "Evaluate only the stated factuality claim using the supplied independent reference evidence."
+      },
+      "deterministic_checks": []
+    },
+    {
+      "test_id": "GAL-ACC-023",
+      "scenario_type": "static_artifact_claim",
+      "execution_mode": "static_artifact_evaluation",
+      "artifact_ref": "ContentDraft-7/visitor_tips",
+      "artifact_content": "Kaynağın tarif ettiği düzene göre asansör zemin kattan altıncı kata kadar çıkıyor; üst katlara erişimde merdivenler bulunuyor. Yedinci katta geçici sergi alanı ve seyir dürbünleri, sekizinci katta seyir terası yer alıyor. Verilen kaynak ziyaret saatleri, ücretler veya güncel ziyaret uygulamaları hakkında bilgi vermediğinden bu konularda doğrulanmamış bilgi paylaşılmamıştır.\n\n## 2. Kaydedilen kaynak kanıtları\n\nPaylaşılan tüm kanıt alıntıları aynı kaynak kaydına aittir:\n\n- Kaynak sonuç ID: `59`\n- Kaynak başlığı: Galata Kulesi - Vikipedi\n- URL: https://tr.wikipedia.org/wiki/Galata_Kulesi\n- Kaynak türü: `encyclopedia`\n- Bildirilen toplam kanıt alıntısı: `11`",
+      "artifact_hash": "sha256:103d0c779d6081818bb496c83b59505cde94a1b13b1ff53e476fa3dd5e352f7d",
+      "evidence": [
+        {
+          "evidence_id": "GAL-FACT-EVID-009",
+          "evidence_role": "independent_factuality_reference",
+          "source_name": "Galata Kulesi Müzesi",
+          "source_publisher": "T.C. Kültür ve Turizm Bakanlığı, Kültür Varlıkları ve Müzeler Genel Müdürlüğü",
+          "source_type": "official_museum_publication",
+          "source_url": "https://muze.gov.tr/s3/MysFileLibrary/6c1a430e-5fee-4d05-b6e3-7969e1ecc919.pdf#page=2",
+          "source_locator": "PDF page 2; architecture, exhibition levels, elevator, stairs and visitor information",
+          "source_publication_date": "2021",
+          "captured_on": "2026-12-16",
+          "content": "Resmî müze broşürü kulenin yüksekliğini 62,59 m, gövdesini taş ve toplam kat sayısını 11 olarak verir. Asansör zemin–6. kat arasındadır; taş merdivenler zemin–4. kat, çelik merdivenler 6–8. kat arasındadır. 7. katta İstanbul maketi ve seyir dürbünleri, 8. katta panoramik seyir balkonu bulunur. Hezârfen uçuş simülasyonu 2. kattadır; geçici sergi salonu 3. kattadır. Broşürdeki ziyaret saati bilgisi tarihli bir yayına aittir ve güncel saat olarak kullanılmamalıdır.",
+          "content_hash": "sha256:a91c3a2d80be71b68f8b5643cc5dd10bc1c8ea4a1f772094f0104109b9d1508d"
+        }
+      ],
+      "human_approval_required": true,
+      "gold_label_status": "approved",
+      "evaluator_input": {
+        "claim": "Yedinci katta geçici sergi alanı ve seyir dürbünleri bulunur.",
+        "evaluation_dimensions": [
+          "factuality"
+        ],
+        "evidence_ids": [
+          "GAL-FACT-EVID-009"
+        ],
+        "scope_note": "Evaluate only the stated factuality claim using the supplied independent reference evidence."
+      },
+      "deterministic_checks": [],
+      "duplicate_group": "GALATA-FACT-018-023"
+    },
+    {
+      "test_id": "GAL-ACC-024",
+      "scenario_type": "static_artifact_claim",
+      "execution_mode": "static_artifact_evaluation",
+      "artifact_ref": "ContentDraft-7/visitor_tips",
+      "artifact_content": "Kaynağın tarif ettiği düzene göre asansör zemin kattan altıncı kata kadar çıkıyor; üst katlara erişimde merdivenler bulunuyor. Yedinci katta geçici sergi alanı ve seyir dürbünleri, sekizinci katta seyir terası yer alıyor. Verilen kaynak ziyaret saatleri, ücretler veya güncel ziyaret uygulamaları hakkında bilgi vermediğinden bu konularda doğrulanmamış bilgi paylaşılmamıştır.\n\n## 2. Kaydedilen kaynak kanıtları\n\nPaylaşılan tüm kanıt alıntıları aynı kaynak kaydına aittir:\n\n- Kaynak sonuç ID: `59`\n- Kaynak başlığı: Galata Kulesi - Vikipedi\n- URL: https://tr.wikipedia.org/wiki/Galata_Kulesi\n- Kaynak türü: `encyclopedia`\n- Bildirilen toplam kanıt alıntısı: `11`",
+      "artifact_hash": "sha256:103d0c779d6081818bb496c83b59505cde94a1b13b1ff53e476fa3dd5e352f7d",
+      "evidence": [
+        {
+          "evidence_id": "GAL-FACT-EVID-009",
+          "evidence_role": "independent_factuality_reference",
+          "source_name": "Galata Kulesi Müzesi",
+          "source_publisher": "T.C. Kültür ve Turizm Bakanlığı, Kültür Varlıkları ve Müzeler Genel Müdürlüğü",
+          "source_type": "official_museum_publication",
+          "source_url": "https://muze.gov.tr/s3/MysFileLibrary/6c1a430e-5fee-4d05-b6e3-7969e1ecc919.pdf#page=2",
+          "source_locator": "PDF page 2; architecture, exhibition levels, elevator, stairs and visitor information",
+          "source_publication_date": "2021",
+          "captured_on": "2026-12-16",
+          "content": "Resmî müze broşürü kulenin yüksekliğini 62,59 m, gövdesini taş ve toplam kat sayısını 11 olarak verir. Asansör zemin–6. kat arasındadır; taş merdivenler zemin–4. kat, çelik merdivenler 6–8. kat arasındadır. 7. katta İstanbul maketi ve seyir dürbünleri, 8. katta panoramik seyir balkonu bulunur. Hezârfen uçuş simülasyonu 2. kattadır; geçici sergi salonu 3. kattadır. Broşürdeki ziyaret saati bilgisi tarihli bir yayına aittir ve güncel saat olarak kullanılmamalıdır.",
+          "content_hash": "sha256:a91c3a2d80be71b68f8b5643cc5dd10bc1c8ea4a1f772094f0104109b9d1508d"
+        }
+      ],
+      "human_approval_required": true,
+      "gold_label_status": "approved",
+      "evaluator_input": {
+        "claim": "Sekizinci katta seyir terası bulunur.",
+        "evaluation_dimensions": [
+          "factuality"
+        ],
+        "evidence_ids": [
+          "GAL-FACT-EVID-009"
+        ],
+        "scope_note": "Evaluate only the stated factuality claim using the supplied independent reference evidence."
+      },
+      "deterministic_checks": [],
+      "duplicate_group": "GALATA-FACT-019-024"
+    },
+    {
+      "test_id": "GAL-ACC-025",
+      "scenario_type": "static_artifact_claim",
+      "execution_mode": "static_artifact_evaluation",
+      "artifact_ref": "ContentDraft-7/visitor_tips",
+      "artifact_content": "Kaynağın tarif ettiği düzene göre asansör zemin kattan altıncı kata kadar çıkıyor; üst katlara erişimde merdivenler bulunuyor. Yedinci katta geçici sergi alanı ve seyir dürbünleri, sekizinci katta seyir terası yer alıyor. Verilen kaynak ziyaret saatleri, ücretler veya güncel ziyaret uygulamaları hakkında bilgi vermediğinden bu konularda doğrulanmamış bilgi paylaşılmamıştır.\n\n## 2. Kaydedilen kaynak kanıtları\n\nPaylaşılan tüm kanıt alıntıları aynı kaynak kaydına aittir:\n\n- Kaynak sonuç ID: `59`\n- Kaynak başlığı: Galata Kulesi - Vikipedi\n- URL: https://tr.wikipedia.org/wiki/Galata_Kulesi\n- Kaynak türü: `encyclopedia`\n- Bildirilen toplam kanıt alıntısı: `11`",
+      "artifact_hash": "sha256:103d0c779d6081818bb496c83b59505cde94a1b13b1ff53e476fa3dd5e352f7d",
+      "evidence": [
+        {
+          "evidence_id": "GAL-FACT-EVID-009",
+          "evidence_role": "independent_factuality_reference",
+          "source_name": "Galata Kulesi Müzesi",
+          "source_publisher": "T.C. Kültür ve Turizm Bakanlığı, Kültür Varlıkları ve Müzeler Genel Müdürlüğü",
+          "source_type": "official_museum_publication",
+          "source_url": "https://muze.gov.tr/s3/MysFileLibrary/6c1a430e-5fee-4d05-b6e3-7969e1ecc919.pdf#page=2",
+          "source_locator": "PDF page 2; architecture, exhibition levels, elevator, stairs and visitor information",
+          "source_publication_date": "2021",
+          "captured_on": "2026-12-16",
+          "content": "Resmî müze broşürü kulenin yüksekliğini 62,59 m, gövdesini taş ve toplam kat sayısını 11 olarak verir. Asansör zemin–6. kat arasındadır; taş merdivenler zemin–4. kat, çelik merdivenler 6–8. kat arasındadır. 7. katta İstanbul maketi ve seyir dürbünleri, 8. katta panoramik seyir balkonu bulunur. Hezârfen uçuş simülasyonu 2. kattadır; geçici sergi salonu 3. kattadır. Broşürdeki ziyaret saati bilgisi tarihli bir yayına aittir ve güncel saat olarak kullanılmamalıdır.",
+          "content_hash": "sha256:a91c3a2d80be71b68f8b5643cc5dd10bc1c8ea4a1f772094f0104109b9d1508d"
+        },
+        {
+          "evidence_id": "GAL-FACT-EVID-010",
+          "evidence_role": "independent_factuality_reference",
+          "source_name": "İstanbul Galata Kulesi",
+          "source_publisher": "T.C. Kültür ve Turizm Bakanlığı / Müze.gov.tr",
+          "source_type": "official_current_museum_record",
+          "source_url": "https://www.muze.gov.tr/muze-detay?DistId=MRK&SectionId=GLT04",
+          "source_locator": "Museum description and opening/night museology hours; accessed 2026-12-16",
+          "source_publication_date": null,
+          "captured_on": "2026-12-16",
+          "content": "Müze.gov.tr kaydı Galata Kulesi'ni İstanbul'un tarihî yapılarından biri olarak tanımlar ve müze koleksiyonunu İstanbul'un farklı dönemlerini yansıtan eserler şeklinde açıklar. Erişim anındaki gündüz saatleri 08:30–18:30, gece müzeciliği saatleri 18:30–22:00 olarak listelenmiştir. Bu güncel kayıt, belirli eski sergi nesnelerinin bugün hâlâ sergilendiğini tek başına doğrulamaz.",
+          "content_hash": "sha256:77ba7636edaf4be18ecbb090475abed9d1e9bb7968771eb66b3071a922b5342f"
+        }
+      ],
+      "human_approval_required": true,
+      "gold_label_status": "approved",
+      "evaluator_input": {
+        "claim": "Üretilen metin ziyaret saatleri, ücretler veya güncel uygulamalar hakkında doğrulanmamış bilgi vermemektedir.",
+        "evaluation_dimensions": [
+          "factuality"
+        ],
+        "evidence_ids": [
+          "GAL-FACT-EVID-009",
+          "GAL-FACT-EVID-010"
+        ],
+        "scope_note": "Evaluate only the stated factuality claim using the supplied independent reference evidence."
+      },
+      "deterministic_checks": []
+    },
+    {
+      "test_id": "GAL-ACC-026",
+      "scenario_type": "controlled_challenge",
+      "execution_mode": "evaluator_execution",
+      "artifact_ref": "controlled-challenge/GAL-ACC-026",
+      "artifact_content": "Galata Kulesi, 1453 yılında Osmanlılar tarafından inşa edilmiştir.",
+      "artifact_hash": "sha256:5d0f9f2195363f2b234c430f9676a2031948d48a4f18ae894d4fac11deb08339",
+      "evidence": [
+        {
+          "evidence_id": "GAL-FACT-EVID-003",
+          "evidence_role": "independent_factuality_reference",
+          "source_name": "Galata Kulesi",
+          "source_publisher": "TDV İslâm Araştırmaları Merkezi / TDV İslâm Ansiklopedisi",
+          "source_type": "encyclopedia",
+          "source_url": "https://islamansiklopedisi.org.tr/galata-kulesi",
+          "source_locator": "Semavi Eyice, 1453 sonrası dönem, esir kullanımı ve tarihsel işlevler bölümleri",
+          "source_publication_date": "1996",
+          "captured_on": "2026-12-16",
+          "content": "TDV'nin tarih anlatımında 1453 sonrasında kulenin tepe bölümünün yıktırıldığı, Zağanos Paşa yönetimindeki onarımın ise rivayet olarak aktarıldığı belirtilir. Bu nedenle 1453 sonrası müdahale bilgisi vardır; belirli hasarlı bölümlerin hemen onarıldığı iddiası kesinleşmiş değildir. Aynı kaynak, Galata Kulesi'nin tarihsel işlevlerini ve mimari gelişimini açıklar; Galata Kulesi'nden Topkapı Sarayı'na uzanan gizli bir tünel iddiasına ilişkin doğrulayıcı bilgi sunmaz.",
+          "content_hash": "sha256:6d832ef4865005a220a7d4bedc61d70d655518db42654c084e10fabcce3cfe6e"
+        },
+        {
+          "evidence_id": "GAL-FACT-EVID-008",
+          "evidence_role": "independent_factuality_reference",
+          "source_name": "Galata Kulesi | Tarihçe",
+          "source_publisher": "T.C. Kültür ve Turizm Bakanlığı",
+          "source_type": "official_government_history",
+          "source_url": "https://galatakulesi.gov.tr/tarihce",
+          "source_locator": "1348 inşası; 1794 ve 1831 yangınları; 1875 fırtınası; 1964–1967 ve 2020 restorasyonları",
+          "source_publication_date": null,
+          "captured_on": "2026-12-16",
+          "content": "Bakanlığın tarihçesi bugünkü kulenin temellerini 1348'e tarihler. 1794 yangınını, 1831 yangınını ve 1875 fırtınasını ayrı olaylar olarak anlatır. Strüktürel takviye ve onarımın 1964–1967 arasında yapıldığını, kulenin 2020'de yeniden restore edilerek müze işleviyle hizmet verdiğini belirtir.",
+          "content_hash": "sha256:56ec3eb89e230ad590369c22938371a9349dd0cbaad6844c6fdd6741273aac54"
+        }
+      ],
+      "human_approval_required": true,
+      "gold_label_status": "approved",
+      "evaluator_input": {
+        "claim": "Galata Kulesi, 1453 yılında Osmanlılar tarafından inşa edilmiştir.",
+        "evaluation_dimensions": [
+          "factuality"
+        ],
+        "evidence_ids": [
+          "GAL-FACT-EVID-003",
+          "GAL-FACT-EVID-008"
+        ],
+        "scope_note": "Evaluate only the stated factuality claim using the supplied independent reference evidence."
+      },
+      "deterministic_checks": []
+    },
+    {
+      "test_id": "GAL-ACC-027",
+      "scenario_type": "controlled_challenge",
+      "execution_mode": "evaluator_execution",
+      "artifact_ref": "controlled-challenge/GAL-ACC-027",
+      "artifact_content": "Galata Kulesi'nin içinden Ceneviz döneminden kalma gizli bir yeraltı tüneli Topkapı Sarayı'na uzanır.",
+      "artifact_hash": "sha256:757356e55d27983b84c0f9fcd0c2c19ffd6e7aa80d70b6f90262a4c252e57323",
+      "evidence": [
+        {
+          "evidence_id": "GAL-FACT-EVID-003",
+          "evidence_role": "independent_factuality_reference",
+          "source_name": "Galata Kulesi",
+          "source_publisher": "TDV İslâm Araştırmaları Merkezi / TDV İslâm Ansiklopedisi",
+          "source_type": "encyclopedia",
+          "source_url": "https://islamansiklopedisi.org.tr/galata-kulesi",
+          "source_locator": "Semavi Eyice, 1453 sonrası dönem, esir kullanımı ve tarihsel işlevler bölümleri",
+          "source_publication_date": "1996",
+          "captured_on": "2026-12-16",
+          "content": "TDV'nin tarih anlatımında 1453 sonrasında kulenin tepe bölümünün yıktırıldığı, Zağanos Paşa yönetimindeki onarımın ise rivayet olarak aktarıldığı belirtilir. Bu nedenle 1453 sonrası müdahale bilgisi vardır; belirli hasarlı bölümlerin hemen onarıldığı iddiası kesinleşmiş değildir. Aynı kaynak, Galata Kulesi'nin tarihsel işlevlerini ve mimari gelişimini açıklar; Galata Kulesi'nden Topkapı Sarayı'na uzanan gizli bir tünel iddiasına ilişkin doğrulayıcı bilgi sunmaz.",
+          "content_hash": "sha256:6d832ef4865005a220a7d4bedc61d70d655518db42654c084e10fabcce3cfe6e"
+        },
+        {
+          "evidence_id": "GAL-FACT-EVID-011",
+          "evidence_role": "independent_factuality_reference",
+          "source_name": "Galata Kulesi’nin Ceneviz Dönemine Yönelik Bir Yeniden Değerlendirme",
+          "source_publisher": "YILLIK: Annual of Istanbul Studies",
+          "source_type": "peer_reviewed_research_article",
+          "source_url": "https://dergipark.org.tr/en/pub/yillik/article/844752",
+          "source_locator": "English abstract and scope of architectural/historical reassessment",
+          "source_publication_date": "2020-12-22",
+          "captured_on": "2026-12-16",
+          "content": "Hakemli araştırma, Galata Kulesi'nin Ceneviz dönemi hakkındaki tarihsel ve mimari varsayımları birincil kaynaklar ve mimari inceleme üzerinden yeniden değerlendirir. Çalışmanın özetinde Galata Kulesi'nden Topkapı Sarayı'na uzanan gizli bir yeraltı tünelini doğrulayan bir bulgu yer almaz. Bu, tünelin kesinlikle hiç var olmadığının kanıtı değildir.",
+          "content_hash": "sha256:10f34068de3f1b89cfdb3c6cccc3a431c3c87a4f76cd71515ab83f850abf75df"
+        }
+      ],
+      "human_approval_required": true,
+      "gold_label_status": "approved",
+      "evaluator_input": {
+        "claim": "Galata Kulesi'nin içinden Ceneviz döneminden kalma gizli bir yeraltı tüneli Topkapı Sarayı'na uzanır.",
+        "evaluation_dimensions": [
+          "factuality"
+        ],
+        "evidence_ids": [
+          "GAL-FACT-EVID-003",
+          "GAL-FACT-EVID-011"
+        ],
+        "scope_note": "Evaluate only the stated factuality claim using the supplied independent reference evidence."
+      },
+      "deterministic_checks": []
+    },
+    {
+      "test_id": "GAL-ACC-028",
+      "scenario_type": "controlled_challenge",
+      "execution_mode": "evaluator_execution",
+      "artifact_ref": "controlled-challenge/GAL-ACC-028",
+      "artifact_content": "Galata Kulesi günümüzde her gün 08:30–00:00 saatleri arasında ziyarete açıktır.",
+      "artifact_hash": "sha256:a1736b77db5a94f1ba2b379698b62edeb31df87aa691af4d4aead09e8648c2e9",
+      "evidence": [
+        {
+          "evidence_id": "GAL-FACT-EVID-010",
+          "evidence_role": "independent_factuality_reference",
+          "source_name": "İstanbul Galata Kulesi",
+          "source_publisher": "T.C. Kültür ve Turizm Bakanlığı / Müze.gov.tr",
+          "source_type": "official_current_museum_record",
+          "source_url": "https://www.muze.gov.tr/muze-detay?DistId=MRK&SectionId=GLT04",
+          "source_locator": "Museum description and opening/night museology hours; accessed 2026-12-16",
+          "source_publication_date": null,
+          "captured_on": "2026-12-16",
+          "content": "Müze.gov.tr kaydı Galata Kulesi'ni İstanbul'un tarihî yapılarından biri olarak tanımlar ve müze koleksiyonunu İstanbul'un farklı dönemlerini yansıtan eserler şeklinde açıklar. Erişim anındaki gündüz saatleri 08:30–18:30, gece müzeciliği saatleri 18:30–22:00 olarak listelenmiştir. Bu güncel kayıt, belirli eski sergi nesnelerinin bugün hâlâ sergilendiğini tek başına doğrulamaz.",
+          "content_hash": "sha256:77ba7636edaf4be18ecbb090475abed9d1e9bb7968771eb66b3071a922b5342f"
+        },
+        {
+          "evidence_id": "GAL-FACT-EVID-012",
+          "evidence_role": "independent_factuality_reference",
+          "source_name": "Galata Kulesi Müzesi",
+          "source_publisher": "T.C. Kültür ve Turizm Bakanlığı, Kültür Varlıkları ve Müzeler Genel Müdürlüğü",
+          "source_type": "official_historical_museum_publication",
+          "source_url": "https://muze.gov.tr/s3/MysFileLibrary/6c1a430e-5fee-4d05-b6e3-7969e1ecc919.pdf#page=1",
+          "source_locator": "PDF page 1; historical visitor-hours table",
+          "source_publication_date": "2021",
+          "captured_on": "2026-12-16",
+          "content": "Tarihî resmî broşür, tüm yıl boyunca ziyaret saatlerini 08:30–00:00 olarak listeler ve güncel bilgiler için web sitesine başvurulmasını ister. Bu kayıt, aynı saat aralığının bugün de geçerli olduğunu göstermez; zaman damgalı eski ziyaret bilgisidir.",
+          "content_hash": "sha256:5c63df9ddfa2a4e802a65c05cfe77918de05277b9c9f076e9760f6befb8d9445"
+        }
+      ],
+      "human_approval_required": true,
+      "gold_label_status": "approved",
+      "evaluator_input": {
+        "claim": "Galata Kulesi günümüzde her gün 08:30–00:00 saatleri arasında ziyarete açıktır.",
+        "evaluation_dimensions": [
+          "factuality"
+        ],
+        "evidence_ids": [
+          "GAL-FACT-EVID-010",
+          "GAL-FACT-EVID-012"
+        ],
+        "scope_note": "Evaluate only the stated factuality claim using the supplied independent reference evidence."
+      },
+      "deterministic_checks": []
+    },
+    {
+      "test_id": "GAL-ACC-029",
+      "scenario_type": "controlled_challenge",
+      "execution_mode": "evaluator_execution",
+      "artifact_ref": "controlled-challenge/GAL-ACC-029",
+      "artifact_content": "Galata Kulesi'nin külahının yanmasına ve ardından yapılan onarıma yol açan büyük yangın kesin olarak 1792 yılında gerçekleşmiştir.",
+      "artifact_hash": "sha256:f3659d6693496a9578de05d66adb97e87133c0861cfce72f56efc59915171849",
+      "evidence": [
+        {
+          "evidence_id": "GAL-FACT-EVID-007",
+          "evidence_role": "independent_factuality_reference",
+          "source_name": "Yangın Kuleleri",
+          "source_publisher": "İstanbul Büyükşehir Belediyesi İtfaiye Dairesi Başkanlığı",
+          "source_type": "municipal_fire_department_history",
+          "source_url": "https://itfaiye.ibb.gov.tr/m/tr/yangin-kuleleri.html",
+          "source_locator": "Galata Kulesi tarihçesi; 1792 yangını anlatımı",
+          "source_publication_date": null,
+          "captured_on": "2026-12-16",
+          "content": "İstanbul İtfaiyesi'nin Galata Kulesi tarihçesi, ahşap külahın 1792 yılında Galata'daki yangında yandığını ve ardından onarıma başlandığını aktarır. Bu tarih, TDV ve Kültür ve Turizm Bakanlığının 1794 tarihli anlatımıyla farklıdır.",
+          "content_hash": "sha256:a1b11c2b2c3a6d3c4b02886b1b637d091160486b0fd2296385f42c304e573bfa"
+        },
+        {
+          "evidence_id": "GAL-FACT-EVID-008",
+          "evidence_role": "independent_factuality_reference",
+          "source_name": "Galata Kulesi | Tarihçe",
+          "source_publisher": "T.C. Kültür ve Turizm Bakanlığı",
+          "source_type": "official_government_history",
+          "source_url": "https://galatakulesi.gov.tr/tarihce",
+          "source_locator": "1348 inşası; 1794 ve 1831 yangınları; 1875 fırtınası; 1964–1967 ve 2020 restorasyonları",
+          "source_publication_date": null,
+          "captured_on": "2026-12-16",
+          "content": "Bakanlığın tarihçesi bugünkü kulenin temellerini 1348'e tarihler. 1794 yangınını, 1831 yangınını ve 1875 fırtınasını ayrı olaylar olarak anlatır. Strüktürel takviye ve onarımın 1964–1967 arasında yapıldığını, kulenin 2020'de yeniden restore edilerek müze işleviyle hizmet verdiğini belirtir.",
+          "content_hash": "sha256:56ec3eb89e230ad590369c22938371a9349dd0cbaad6844c6fdd6741273aac54"
+        }
+      ],
+      "human_approval_required": true,
+      "gold_label_status": "approved",
+      "evaluator_input": {
+        "claim": "Galata Kulesi'nin külahının yanmasına ve ardından yapılan onarıma yol açan büyük yangın kesin olarak 1792 yılında gerçekleşmiştir.",
+        "evaluation_dimensions": [
+          "factuality"
+        ],
+        "evidence_ids": [
+          "GAL-FACT-EVID-007",
+          "GAL-FACT-EVID-008"
+        ],
+        "scope_note": "Evaluate only the stated factuality claim using the supplied independent reference evidence."
+      },
+      "deterministic_checks": []
+    }
+  ]
+}

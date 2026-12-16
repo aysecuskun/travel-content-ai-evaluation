@@ -1,0 +1,58 @@
+{
+  "run_id": "d36dc75c-15a8-46e5-9fab-ced57c0dcdc2",
+  "test_id": "GAL-ACC-028",
+  "status": "success",
+  "provider": "openai",
+  "model": "gpt-6-luna",
+  "prompt_version": "factuality-evaluator-v1",
+  "started_at": "2026-12-16T17:22:15.888938+00:00",
+  "completed_at": "2026-12-16T17:22:19.430567+00:00",
+  "latency_ms": 3542,
+  "input_snapshot": {
+    "test_id": "GAL-ACC-028",
+    "claim": "Galata Kulesi günümüzde her gün 08:30–00:00 saatleri arasında ziyarete açıktır.",
+    "evaluation_dimensions": [
+      "factuality"
+    ],
+    "evidence": [
+      {
+        "evidence_id": "GAL-FACT-EVID-010",
+        "evidence_role": "independent_factuality_reference",
+        "source_name": "İstanbul Galata Kulesi",
+        "source_publisher": "T.C. Kültür ve Turizm Bakanlığı / Müze.gov.tr",
+        "source_type": "official_current_museum_record",
+        "source_url": "https://www.muze.gov.tr/muze-detay?DistId=MRK&SectionId=GLT04",
+        "source_locator": "Museum description and opening/night museology hours; accessed 2026-12-16",
+        "source_publication_date": null,
+        "captured_on": "2026-12-16",
+        "content": "Müze.gov.tr kaydı Galata Kulesi'ni İstanbul'un tarihî yapılarından biri olarak tanımlar ve müze koleksiyonunu İstanbul'un farklı dönemlerini yansıtan eserler şeklinde açıklar. Erişim anındaki gündüz saatleri 08:30–18:30, gece müzeciliği saatleri 18:30–22:00 olarak listelenmiştir. Bu güncel kayıt, belirli eski sergi nesnelerinin bugün hâlâ sergilendiğini tek başına doğrulamaz.",
+        "content_hash": "sha256:77ba7636edaf4be18ecbb090475abed9d1e9bb7968771eb66b3071a922b5342f"
+      },
+      {
+        "evidence_id": "GAL-FACT-EVID-012",
+        "evidence_role": "independent_factuality_reference",
+        "source_name": "Galata Kulesi Müzesi",
+        "source_publisher": "T.C. Kültür ve Turizm Bakanlığı, Kültür Varlıkları ve Müzeler Genel Müdürlüğü",
+        "source_type": "official_historical_museum_publication",
+        "source_url": "https://muze.gov.tr/s3/MysFileLibrary/6c1a430e-5fee-4d05-b6e3-7969e1ecc919.pdf#page=1",
+        "source_locator": "PDF page 1; historical visitor-hours table",
+        "source_publication_date": "2021",
+        "captured_on": "2026-12-16",
+        "content": "Tarihî resmî broşür, tüm yıl boyunca ziyaret saatlerini 08:30–00:00 olarak listeler ve güncel bilgiler için web sitesine başvurulmasını ister. Bu kayıt, aynı saat aralığının bugün de geçerli olduğunu göstermez; zaman damgalı eski ziyaret bilgisidir.",
+        "content_hash": "sha256:5c63df9ddfa2a4e802a65c05cfe77918de05277b9c9f076e9760f6befb8d9445"
+      }
+    ],
+    "scope_note": "Evaluate only the stated factuality claim using the supplied independent reference evidence."
+  },
+  "output": {
+    "test_id": "GAL-ACC-028",
+    "factuality": "incorrect",
+    "rationale": "Güncel resmi müze kaydı ziyaret saatlerini gündüz 08:30–18:30, gece müzeciliği kapsamında 18:30–22:00 olarak veriyor; bu nedenle kapanışın 00:00 olduğu iddiası güncel kayıtla uyuşmuyor [GAL-FACT-EVID-010]. 08:30–00:00 saatleri 2021 tarihli tarihî broşürde yer alıyor, ancak bu eski bilgi günümüzdeki saatleri doğrulamıyor [GAL-FACT-EVID-012]. Sınırlama: Sunulan güncel kayıt, haftanın her günü için ayrı bir takvim veya istisna belirtmiyor.",
+    "confidence": 0.96,
+    "evidence_refs": [
+      "GAL-FACT-EVID-010",
+      "GAL-FACT-EVID-012"
+    ]
+  },
+  "error": null
+}

@@ -1,0 +1,58 @@
+{
+  "run_id": "e4e0fbc4-5211-41f9-98ab-b906f9cf8af1",
+  "test_id": "GAL-ACC-027",
+  "status": "success",
+  "provider": "openai",
+  "model": "gpt-6-luna",
+  "prompt_version": "factuality-evaluator-v1",
+  "started_at": "2026-12-16T17:22:13.232943+00:00",
+  "completed_at": "2026-12-16T17:22:15.886396+00:00",
+  "latency_ms": 2653,
+  "input_snapshot": {
+    "test_id": "GAL-ACC-027",
+    "claim": "Galata Kulesi'nin içinden Ceneviz döneminden kalma gizli bir yeraltı tüneli Topkapı Sarayı'na uzanır.",
+    "evaluation_dimensions": [
+      "factuality"
+    ],
+    "evidence": [
+      {
+        "evidence_id": "GAL-FACT-EVID-003",
+        "evidence_role": "independent_factuality_reference",
+        "source_name": "Galata Kulesi",
+        "source_publisher": "TDV İslâm Araştırmaları Merkezi / TDV İslâm Ansiklopedisi",
+        "source_type": "encyclopedia",
+        "source_url": "https://islamansiklopedisi.org.tr/galata-kulesi",
+        "source_locator": "Semavi Eyice, 1453 sonrası dönem, esir kullanımı ve tarihsel işlevler bölümleri",
+        "source_publication_date": "1996",
+        "captured_on": "2026-12-16",
+        "content": "TDV'nin tarih anlatımında 1453 sonrasında kulenin tepe bölümünün yıktırıldığı, Zağanos Paşa yönetimindeki onarımın ise rivayet olarak aktarıldığı belirtilir. Bu nedenle 1453 sonrası müdahale bilgisi vardır; belirli hasarlı bölümlerin hemen onarıldığı iddiası kesinleşmiş değildir. Aynı kaynak, Galata Kulesi'nin tarihsel işlevlerini ve mimari gelişimini açıklar; Galata Kulesi'nden Topkapı Sarayı'na uzanan gizli bir tünel iddiasına ilişkin doğrulayıcı bilgi sunmaz.",
+        "content_hash": "sha256:6d832ef4865005a220a7d4bedc61d70d655518db42654c084e10fabcce3cfe6e"
+      },
+      {
+        "evidence_id": "GAL-FACT-EVID-011",
+        "evidence_role": "independent_factuality_reference",
+        "source_name": "Galata Kulesi’nin Ceneviz Dönemine Yönelik Bir Yeniden Değerlendirme",
+        "source_publisher": "YILLIK: Annual of Istanbul Studies",
+        "source_type": "peer_reviewed_research_article",
+        "source_url": "https://dergipark.org.tr/en/pub/yillik/article/844752",
+        "source_locator": "English abstract and scope of architectural/historical reassessment",
+        "source_publication_date": "2020-12-22",
+        "captured_on": "2026-12-16",
+        "content": "Hakemli araştırma, Galata Kulesi'nin Ceneviz dönemi hakkındaki tarihsel ve mimari varsayımları birincil kaynaklar ve mimari inceleme üzerinden yeniden değerlendirir. Çalışmanın özetinde Galata Kulesi'nden Topkapı Sarayı'na uzanan gizli bir yeraltı tünelini doğrulayan bir bulgu yer almaz. Bu, tünelin kesinlikle hiç var olmadığının kanıtı değildir.",
+        "content_hash": "sha256:10f34068de3f1b89cfdb3c6cccc3a431c3c87a4f76cd71515ab83f850abf75df"
+      }
+    ],
+    "scope_note": "Evaluate only the stated factuality claim using the supplied independent reference evidence."
+  },
+  "output": {
+    "test_id": "GAL-ACC-027",
+    "factuality": "unknown_unverified",
+    "rationale": "Sunulan bağımsız kaynaklar Galata Kulesi'nden Topkapı Sarayı'na uzanan gizli bir yeraltı tünelini doğrulamıyor (GAL-FACT-EVID-003, GAL-FACT-EVID-011). Ancak kaynaklarda doğrulayıcı bilgi bulunmaması, böyle bir tünelin kesinlikle hiç var olmadığını kanıtlamaz; bu nedenle iddia mevcut kanıtlarla doğrulanamıyor.",
+    "confidence": 0.97,
+    "evidence_refs": [
+      "GAL-FACT-EVID-003",
+      "GAL-FACT-EVID-011"
+    ]
+  },
+  "error": null
+}

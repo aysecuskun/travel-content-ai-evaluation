@@ -1,0 +1,58 @@
+{
+  "run_id": "9471efdc-2ad9-40e3-8bbf-4932b0e83e47",
+  "test_id": "GAL-ACC-003",
+  "status": "success",
+  "provider": "openai",
+  "model": "gpt-6-luna",
+  "prompt_version": "factuality-evaluator-v1",
+  "started_at": "2026-12-16T17:21:07.268480+00:00",
+  "completed_at": "2026-12-16T17:21:12.888420+00:00",
+  "latency_ms": 5620,
+  "input_snapshot": {
+    "test_id": "GAL-ACC-003",
+    "claim": "Konstantinopolis’in 1453’te Osmanlı yönetimine geçmesinin ardından Galata Kulesi’nin hasarlı bölümleri onarıldı.",
+    "evaluation_dimensions": [
+      "factuality"
+    ],
+    "evidence": [
+      {
+        "evidence_id": "GAL-FACT-EVID-003",
+        "evidence_role": "independent_factuality_reference",
+        "source_name": "Galata Kulesi",
+        "source_publisher": "TDV İslâm Araştırmaları Merkezi / TDV İslâm Ansiklopedisi",
+        "source_type": "encyclopedia",
+        "source_url": "https://islamansiklopedisi.org.tr/galata-kulesi",
+        "source_locator": "Semavi Eyice, 1453 sonrası dönem, esir kullanımı ve tarihsel işlevler bölümleri",
+        "source_publication_date": "1996",
+        "captured_on": "2026-12-16",
+        "content": "TDV'nin tarih anlatımında 1453 sonrasında kulenin tepe bölümünün yıktırıldığı, Zağanos Paşa yönetimindeki onarımın ise rivayet olarak aktarıldığı belirtilir. Bu nedenle 1453 sonrası müdahale bilgisi vardır; belirli hasarlı bölümlerin hemen onarıldığı iddiası kesinleşmiş değildir. Aynı kaynak, Galata Kulesi'nin tarihsel işlevlerini ve mimari gelişimini açıklar; Galata Kulesi'nden Topkapı Sarayı'na uzanan gizli bir tünel iddiasına ilişkin doğrulayıcı bilgi sunmaz.",
+        "content_hash": "sha256:6d832ef4865005a220a7d4bedc61d70d655518db42654c084e10fabcce3cfe6e"
+      },
+      {
+        "evidence_id": "GAL-FACT-EVID-004",
+        "evidence_role": "independent_factuality_reference",
+        "source_name": "Galata Kulesi’nin Ceneviz Dönemine Yönelik Bir Yeniden Değerlendirme",
+        "source_publisher": "YILLIK: Annual of Istanbul Studies",
+        "source_type": "peer_reviewed_research_article",
+        "source_url": "https://dergipark.org.tr/en/pub/yillik/article/844752",
+        "source_locator": "English abstract; discussion of the first Ottoman structural alteration",
+        "source_publication_date": "2020-12-22",
+        "captured_on": "2026-12-16",
+        "content": "Hakemli çalışma, kulenin ilk yapısal değişikliğinin muhtemelen 1453 dolaylarında Osmanlılar tarafından gerçekleştirildiğini belirtir. Bu bulgu 1453 sonrası müdahale olasılığını destekler; ancak belirli hasarlı bölümlerin hemen onarıldığını kesinleştirmez.",
+        "content_hash": "sha256:838e587e75232fb708f8ce15f10e83c1b5baf4825447a4a9e9b0f18a2ad499ee"
+      }
+    ],
+    "scope_note": "Evaluate only the stated factuality claim using the supplied independent reference evidence."
+  },
+  "output": {
+    "test_id": "GAL-ACC-003",
+    "factuality": "partially_correct",
+    "rationale": "Kaynaklar 1453 sonrasında kulede Osmanlı müdahalesi bulunduğunu destekliyor: hakemli çalışma ilk yapısal değişikliğin muhtemelen 1453 dolaylarında yapıldığını belirtiyor (GAL-FACT-EVID-004). TDV anlatımı da Zağanos Paşa yönetiminde onarım bilgisini aktarıyor; ancak bunu rivayet olarak nitelendiriyor ve tepe bölümünün yıktırıldığını belirtiyor (GAL-FACT-EVID-003). Dolayısıyla onarım iddiasının dayanağı var, fakat hasarlı bölümlerin onarıldığı kesinleşmiş değil. Kaynaklar onarımın kapsamını ve zamanlamasını da doğrulamıyor.",
+    "confidence": 0.88,
+    "evidence_refs": [
+      "GAL-FACT-EVID-003",
+      "GAL-FACT-EVID-004"
+    ]
+  },
+  "error": null
+}

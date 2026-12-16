@@ -8,14 +8,18 @@ version = "0.1.0"
 description = "Independent automation framework for evaluating AI systems."
 readme = "README.md"
 requires-python = ">=3.11"
-license = { text = "License not yet selected" }
+license = { text = "PolyForm Noncommercial License 1.0.0" }
 dependencies = []
 
 [project.scripts]
 ai-eval-check = "ai_eval_automation.cli:main"
+ai-eval-prepare-bulk = "ai_eval_automation.bulk_package:main"
+ai-eval-run-bulk-smoke = "ai_eval_automation.bulk_runner:main"
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0"]
+openai = ["openai>=1.66.0", "python-dotenv>=1.0.0"]
+dashboard = ["streamlit>=1.40.0", "pandas>=2.0.0"]
 
 [tool.setuptools]
 package-dir = {"" = "src"}

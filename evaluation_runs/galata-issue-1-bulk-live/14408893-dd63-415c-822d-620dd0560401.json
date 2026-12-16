@@ -1,0 +1,58 @@
+{
+  "run_id": "14408893-dd63-415c-822d-620dd0560401",
+  "test_id": "GAL-ACC-026",
+  "status": "success",
+  "provider": "openai",
+  "model": "gpt-6-luna",
+  "prompt_version": "factuality-evaluator-v1",
+  "started_at": "2026-12-16T17:22:10.416708+00:00",
+  "completed_at": "2026-12-16T17:22:13.230308+00:00",
+  "latency_ms": 2814,
+  "input_snapshot": {
+    "test_id": "GAL-ACC-026",
+    "claim": "Galata Kulesi, 1453 yılında Osmanlılar tarafından inşa edilmiştir.",
+    "evaluation_dimensions": [
+      "factuality"
+    ],
+    "evidence": [
+      {
+        "evidence_id": "GAL-FACT-EVID-003",
+        "evidence_role": "independent_factuality_reference",
+        "source_name": "Galata Kulesi",
+        "source_publisher": "TDV İslâm Araştırmaları Merkezi / TDV İslâm Ansiklopedisi",
+        "source_type": "encyclopedia",
+        "source_url": "https://islamansiklopedisi.org.tr/galata-kulesi",
+        "source_locator": "Semavi Eyice, 1453 sonrası dönem, esir kullanımı ve tarihsel işlevler bölümleri",
+        "source_publication_date": "1996",
+        "captured_on": "2026-12-16",
+        "content": "TDV'nin tarih anlatımında 1453 sonrasında kulenin tepe bölümünün yıktırıldığı, Zağanos Paşa yönetimindeki onarımın ise rivayet olarak aktarıldığı belirtilir. Bu nedenle 1453 sonrası müdahale bilgisi vardır; belirli hasarlı bölümlerin hemen onarıldığı iddiası kesinleşmiş değildir. Aynı kaynak, Galata Kulesi'nin tarihsel işlevlerini ve mimari gelişimini açıklar; Galata Kulesi'nden Topkapı Sarayı'na uzanan gizli bir tünel iddiasına ilişkin doğrulayıcı bilgi sunmaz.",
+        "content_hash": "sha256:6d832ef4865005a220a7d4bedc61d70d655518db42654c084e10fabcce3cfe6e"
+      },
+      {
+        "evidence_id": "GAL-FACT-EVID-008",
+        "evidence_role": "independent_factuality_reference",
+        "source_name": "Galata Kulesi | Tarihçe",
+        "source_publisher": "T.C. Kültür ve Turizm Bakanlığı",
+        "source_type": "official_government_history",
+        "source_url": "https://galatakulesi.gov.tr/tarihce",
+        "source_locator": "1348 inşası; 1794 ve 1831 yangınları; 1875 fırtınası; 1964–1967 ve 2020 restorasyonları",
+        "source_publication_date": null,
+        "captured_on": "2026-12-16",
+        "content": "Bakanlığın tarihçesi bugünkü kulenin temellerini 1348'e tarihler. 1794 yangınını, 1831 yangınını ve 1875 fırtınasını ayrı olaylar olarak anlatır. Strüktürel takviye ve onarımın 1964–1967 arasında yapıldığını, kulenin 2020'de yeniden restore edilerek müze işleviyle hizmet verdiğini belirtir.",
+        "content_hash": "sha256:56ec3eb89e230ad590369c22938371a9349dd0cbaad6844c6fdd6741273aac54"
+      }
+    ],
+    "scope_note": "Evaluate only the stated factuality claim using the supplied independent reference evidence."
+  },
+  "output": {
+    "test_id": "GAL-ACC-026",
+    "factuality": "incorrect",
+    "rationale": "Bağımsız kaynaklardan biri bugünkü kulenin temellerini 1348'e tarihlendiriyor; diğer kaynak ise 1453 sonrasında kulede müdahale ve onarım anlatıldığını belirtiyor. Bu kanıtlar, kulenin 1453'te Osmanlılar tarafından inşa edildiği iddiasını desteklemiyor; inşa tarihi ile sonraki müdahaleler ayrılmalıdır. Değerlendirme yalnızca sunulan kaynaklarla sınırlıdır.",
+    "confidence": 0.98,
+    "evidence_refs": [
+      "GAL-FACT-EVID-003",
+      "GAL-FACT-EVID-008"
+    ]
+  },
+  "error": null
+}

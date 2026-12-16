@@ -1,0 +1,14 @@
+{
+  "reference_id": "GOLD-GAL-ACC-001-V1",
+  "test_id": "GAL-ACC-001",
+  "status": "approved",
+  "approval": {
+    "reviewer": "user_project_owner",
+    "review_date": "2026-12-15"
+  },
+  "gold_labels": {
+    "factuality": "correct",
+    "source_groundedness": "supported"
+  },
+  "human_rationale": "Bugün bildiğimiz Galata Kulesi'nin 1348'e tarihlenmesi, incelenen kurumsal kaynaklarla destekleniyor. Daha eski yapı olasılığı ve 1335-1349 tahkimat dönemi farklı kapsamlar olarak ayrıldı."
+}

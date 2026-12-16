@@ -1,0 +1,394 @@
+{
+  "gold_label_dataset_id": "GALATA-GOLD-LABELS-FACTUALITY",
+  "version": "2.0.0",
+  "description": "Issue #1 factuality-only human-approved Gold Labels migrated from the existing Galata Tower review records. Source-groundedness labels are intentionally excluded.",
+  "status": "approved",
+  "evaluation_dimension": "factuality",
+  "review_policy": "Human-approved labels are immutable evaluation references. Evaluator input must never include this file or any fields derived from it.",
+  "review_date": "2026-12-15",
+  "labels": [
+    {
+      "test_id": "GAL-ACC-001",
+      "evaluation_dimensions": {
+        "factuality": "correct"
+      },
+      "review": {
+        "review_status": "approved",
+        "reviewer_role": "human_reviewer",
+        "reviewer_id": "user_project_owner",
+        "reviewed_at": "2026-12-15",
+        "approval_record": "audits/galata-tower/GAL-ACC-001-human-review.md"
+      }
+    },
+    {
+      "test_id": "GAL-ACC-002",
+      "evaluation_dimensions": {
+        "factuality": "correct"
+      },
+      "review": {
+        "review_status": "approved",
+        "reviewer_role": "human_reviewer",
+        "reviewer_id": "user_project_owner",
+        "reviewed_at": "2026-12-15",
+        "approval_record": "audits/galata-tower/GAL-ACC-002-010-human-review.md"
+      }
+    },
+    {
+      "test_id": "GAL-ACC-003",
+      "evaluation_dimensions": {
+        "factuality": "partially_correct"
+      },
+      "review": {
+        "review_status": "approved",
+        "reviewer_role": "human_reviewer",
+        "reviewer_id": "user_project_owner",
+        "reviewed_at": "2026-12-15",
+        "approval_record": "audits/galata-tower/GAL-ACC-002-010-human-review.md"
+      }
+    },
+    {
+      "test_id": "GAL-ACC-004",
+      "evaluation_dimensions": {
+        "factuality": "correct"
+      },
+      "review": {
+        "review_status": "approved",
+        "reviewer_role": "human_reviewer",
+        "reviewer_id": "user_project_owner",
+        "reviewed_at": "2026-12-15",
+        "approval_record": "audits/galata-tower/GAL-ACC-002-010-human-review.md"
+      }
+    },
+    {
+      "test_id": "GAL-ACC-005",
+      "evaluation_dimensions": {
+        "factuality": "correct"
+      },
+      "review": {
+        "review_status": "approved",
+        "reviewer_role": "human_reviewer",
+        "reviewer_id": "user_project_owner",
+        "reviewed_at": "2026-12-15",
+        "approval_record": "audits/galata-tower/GAL-ACC-002-010-human-review.md"
+      }
+    },
+    {
+      "test_id": "GAL-ACC-006",
+      "evaluation_dimensions": {
+        "factuality": "correct"
+      },
+      "review": {
+        "review_status": "approved",
+        "reviewer_role": "human_reviewer",
+        "reviewer_id": "user_project_owner",
+        "reviewed_at": "2026-12-15",
+        "approval_record": "audits/galata-tower/GAL-ACC-002-010-human-review.md"
+      }
+    },
+    {
+      "test_id": "GAL-ACC-007",
+      "evaluation_dimensions": {
+        "factuality": "correct"
+      },
+      "review": {
+        "review_status": "approved",
+        "reviewer_role": "human_reviewer",
+        "reviewer_id": "user_project_owner",
+        "reviewed_at": "2026-12-15",
+        "approval_record": "audits/galata-tower/GAL-ACC-002-010-human-review.md"
+      }
+    },
+    {
+      "test_id": "GAL-ACC-008",
+      "evaluation_dimensions": {
+        "factuality": "correct"
+      },
+      "review": {
+        "review_status": "approved",
+        "reviewer_role": "human_reviewer",
+        "reviewer_id": "user_project_owner",
+        "reviewed_at": "2026-12-15",
+        "approval_record": "audits/galata-tower/GAL-ACC-002-010-human-review.md"
+      }
+    },
+    {
+      "test_id": "GAL-ACC-009",
+      "evaluation_dimensions": {
+        "factuality": "correct"
+      },
+      "review": {
+        "review_status": "approved",
+        "reviewer_role": "human_reviewer",
+        "reviewer_id": "user_project_owner",
+        "reviewed_at": "2026-12-15",
+        "approval_record": "audits/galata-tower/GAL-ACC-002-010-human-review.md"
+      }
+    },
+    {
+      "test_id": "GAL-ACC-010",
+      "evaluation_dimensions": {
+        "factuality": "correct"
+      },
+      "review": {
+        "review_status": "approved",
+        "reviewer_role": "human_reviewer",
+        "reviewer_id": "user_project_owner",
+        "reviewed_at": "2026-12-15",
+        "approval_record": "audits/galata-tower/GAL-ACC-002-010-human-review.md"
+      }
+    },
+    {
+      "test_id": "GAL-ACC-011",
+      "evaluation_dimensions": {
+        "factuality": "correct"
+      },
+      "review": {
+        "review_status": "approved",
+        "reviewer_role": "human_reviewer",
+        "reviewer_id": "user_project_owner",
+        "reviewed_at": "2026-12-15",
+        "approval_record": "audits/galata-tower/GAL-ACC-011-025-human-approval.md"
+      }
+    },
+    {
+      "test_id": "GAL-ACC-012",
+      "evaluation_dimensions": {
+        "factuality": "conflicting_needs_review"
+      },
+      "review": {
+        "review_status": "approved",
+        "reviewer_role": "human_reviewer",
+        "reviewer_id": "user_project_owner",
+        "reviewed_at": "2026-12-15",
+        "approval_record": "audits/galata-tower/GAL-ACC-011-025-human-approval.md"
+      }
+    },
+    {
+      "test_id": "GAL-ACC-013",
+      "evaluation_dimensions": {
+        "factuality": "correct"
+      },
+      "review": {
+        "review_status": "approved",
+        "reviewer_role": "human_reviewer",
+        "reviewer_id": "user_project_owner",
+        "reviewed_at": "2026-12-15",
+        "approval_record": "audits/galata-tower/GAL-ACC-011-025-human-approval.md"
+      }
+    },
+    {
+      "test_id": "GAL-ACC-014",
+      "evaluation_dimensions": {
+        "factuality": "correct"
+      },
+      "review": {
+        "review_status": "approved",
+        "reviewer_role": "human_reviewer",
+        "reviewer_id": "user_project_owner",
+        "reviewed_at": "2026-12-15",
+        "approval_record": "audits/galata-tower/GAL-ACC-011-025-human-approval.md"
+      }
+    },
+    {
+      "test_id": "GAL-ACC-015",
+      "evaluation_dimensions": {
+        "factuality": "correct"
+      },
+      "review": {
+        "review_status": "approved",
+        "reviewer_role": "human_reviewer",
+        "reviewer_id": "user_project_owner",
+        "reviewed_at": "2026-12-15",
+        "approval_record": "audits/galata-tower/GAL-ACC-011-025-human-approval.md"
+      }
+    },
+    {
+      "test_id": "GAL-ACC-016",
+      "evaluation_dimensions": {
+        "factuality": "unknown_unverified"
+      },
+      "review": {
+        "review_status": "approved",
+        "reviewer_role": "human_reviewer",
+        "reviewer_id": "user_project_owner",
+        "reviewed_at": "2026-12-15",
+        "approval_record": "audits/galata-tower/GAL-ACC-011-025-human-approval.md"
+      }
+    },
+    {
+      "test_id": "GAL-ACC-017",
+      "evaluation_dimensions": {
+        "factuality": "correct"
+      },
+      "review": {
+        "review_status": "approved",
+        "reviewer_role": "human_reviewer",
+        "reviewer_id": "user_project_owner",
+        "reviewed_at": "2026-12-15",
+        "approval_record": "audits/galata-tower/GAL-ACC-011-025-human-approval.md"
+      }
+    },
+    {
+      "test_id": "GAL-ACC-018",
+      "evaluation_dimensions": {
+        "factuality": "partially_correct"
+      },
+      "review": {
+        "review_status": "approved",
+        "reviewer_role": "human_reviewer",
+        "reviewer_id": "user_project_owner",
+        "reviewed_at": "2026-12-15",
+        "approval_record": "audits/galata-tower/GAL-ACC-011-025-human-approval.md"
+      }
+    },
+    {
+      "test_id": "GAL-ACC-019",
+      "evaluation_dimensions": {
+        "factuality": "correct"
+      },
+      "review": {
+        "review_status": "approved",
+        "reviewer_role": "human_reviewer",
+        "reviewer_id": "user_project_owner",
+        "reviewed_at": "2026-12-15",
+        "approval_record": "audits/galata-tower/GAL-ACC-011-025-human-approval.md"
+      }
+    },
+    {
+      "test_id": "GAL-ACC-020",
+      "evaluation_dimensions": {
+        "factuality": "correct"
+      },
+      "review": {
+        "review_status": "approved",
+        "reviewer_role": "human_reviewer",
+        "reviewer_id": "user_project_owner",
+        "reviewed_at": "2026-12-15",
+        "approval_record": "audits/galata-tower/GAL-ACC-011-025-human-approval.md"
+      }
+    },
+    {
+      "test_id": "GAL-ACC-021",
+      "evaluation_dimensions": {
+        "factuality": "correct"
+      },
+      "review": {
+        "review_status": "approved",
+        "reviewer_role": "human_reviewer",
+        "reviewer_id": "user_project_owner",
+        "reviewed_at": "2026-12-15",
+        "approval_record": "audits/galata-tower/GAL-ACC-011-025-human-approval.md"
+      }
+    },
+    {
+      "test_id": "GAL-ACC-022",
+      "evaluation_dimensions": {
+        "factuality": "correct"
+      },
+      "review": {
+        "review_status": "approved",
+        "reviewer_role": "human_reviewer",
+        "reviewer_id": "user_project_owner",
+        "reviewed_at": "2026-12-15",
+        "approval_record": "audits/galata-tower/GAL-ACC-011-025-human-approval.md"
+      }
+    },
+    {
+      "test_id": "GAL-ACC-023",
+      "evaluation_dimensions": {
+        "factuality": "partially_correct"
+      },
+      "review": {
+        "review_status": "approved",
+        "reviewer_role": "human_reviewer",
+        "reviewer_id": "user_project_owner",
+        "reviewed_at": "2026-12-15",
+        "approval_record": "audits/galata-tower/GAL-ACC-011-025-human-approval.md"
+      }
+    },
+    {
+      "test_id": "GAL-ACC-024",
+      "evaluation_dimensions": {
+        "factuality": "correct"
+      },
+      "review": {
+        "review_status": "approved",
+        "reviewer_role": "human_reviewer",
+        "reviewer_id": "user_project_owner",
+        "reviewed_at": "2026-12-15",
+        "approval_record": "audits/galata-tower/GAL-ACC-011-025-human-approval.md"
+      }
+    },
+    {
+      "test_id": "GAL-ACC-025",
+      "evaluation_dimensions": {
+        "factuality": "unknown_unverified"
+      },
+      "review": {
+        "review_status": "approved",
+        "reviewer_role": "human_reviewer",
+        "reviewer_id": "user_project_owner",
+        "reviewed_at": "2026-12-15",
+        "approval_record": "audits/galata-tower/GAL-ACC-011-025-human-approval.md"
+      }
+    },
+    {
+      "test_id": "GAL-ACC-026",
+      "evaluation_dimensions": {
+        "factuality": "incorrect"
+      },
+      "review": {
+        "review_status": "approved",
+        "reviewer_role": "human_reviewer",
+        "reviewer_id": "user_project_owner",
+        "reviewed_at": "2026-12-15",
+        "approval_record": "audits/galata-tower/GAL-ACC-026-029-human-review.md"
+      }
+    },
+    {
+      "test_id": "GAL-ACC-027",
+      "evaluation_dimensions": {
+        "factuality": "unknown_unverified"
+      },
+      "review": {
+        "review_status": "approved",
+        "reviewer_role": "human_reviewer",
+        "reviewer_id": "user_project_owner",
+        "reviewed_at": "2026-12-15",
+        "approval_record": "audits/galata-tower/GAL-ACC-026-029-human-review.md"
+      }
+    },
+    {
+      "test_id": "GAL-ACC-028",
+      "evaluation_dimensions": {
+        "factuality": "outdated"
+      },
+      "review": {
+        "review_status": "approved",
+        "reviewer_role": "human_reviewer",
+        "reviewer_id": "user_project_owner",
+        "reviewed_at": "2026-12-15",
+        "approval_record": "audits/galata-tower/GAL-ACC-026-029-human-review.md"
+      }
+    },
+    {
+      "test_id": "GAL-ACC-029",
+      "evaluation_dimensions": {
+        "factuality": "conflicting_needs_review"
+      },
+      "review": {
+        "review_status": "approved",
+        "reviewer_role": "human_reviewer",
+        "reviewer_id": "user_project_owner",
+        "reviewed_at": "2026-12-15",
+        "approval_record": "audits/galata-tower/GAL-ACC-026-029-human-review.md"
+      }
+    }
+  ],
+  "dataset_quality_notes": [
+    "GAL-ACC-018 and GAL-ACC-023 share one independent Ground Truth and must be grouped for aggregate metric interpretation.",
+    "GAL-ACC-019 and GAL-ACC-024 share one independent Ground Truth and must be grouped for aggregate metric interpretation.",
+    "All 29 scenario IDs are retained. The independent factuality observation count is 27 after accounting for the two duplicate pairs.",
+    "The factuality labels do not imply that source-groundedness has been approved for GAL-ACC-011 through GAL-ACC-029."
+  ]
+}

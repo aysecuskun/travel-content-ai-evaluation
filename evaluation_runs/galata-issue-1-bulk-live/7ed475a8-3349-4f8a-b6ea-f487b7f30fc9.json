@@ -1,0 +1,44 @@
+{
+  "run_id": "7ed475a8-3349-4f8a-b6ea-f487b7f30fc9",
+  "test_id": "GAL-ACC-007",
+  "status": "success",
+  "provider": "openai",
+  "model": "gpt-6-luna",
+  "prompt_version": "factuality-evaluator-v1",
+  "started_at": "2026-12-16T17:21:20.383780+00:00",
+  "completed_at": "2026-12-16T17:21:23.062331+00:00",
+  "latency_ms": 2679,
+  "input_snapshot": {
+    "test_id": "GAL-ACC-007",
+    "claim": "Galata Kulesi, yangınları gözlemleme amacıyla kullanılmıştır.",
+    "evaluation_dimensions": [
+      "factuality"
+    ],
+    "evidence": [
+      {
+        "evidence_id": "GAL-FACT-EVID-006",
+        "evidence_role": "independent_factuality_reference",
+        "source_name": "Galata Kulesi",
+        "source_publisher": "TDV İslâm Araştırmaları Merkezi / TDV İslâm Ansiklopedisi",
+        "source_type": "encyclopedia",
+        "source_url": "https://islamansiklopedisi.org.tr/galata-kulesi",
+        "source_locator": "XVIII. yüzyıldan itibaren Mehterhâne ve yangın gözetleme işlevleri",
+        "source_publication_date": "1996",
+        "captured_on": "2026-12-16",
+        "content": "TDV, XVIII. yüzyıldan itibaren kulenin Mehterhâne Ocağı ile yangın gözetleyicilerine tahsis edildiğini aktarır. 1780 tarihli bir kayıt kulede mehter takımı ve müzik aletleri bulunduğunu; XVIII. yüzyıl başlarından itibaren yangınların gözetlenip kösle duyurulduğunu destekler.",
+        "content_hash": "sha256:10686f496fd8cfb2208e208432a6621c0d9d9d475df447e42ef4a8aa0a5fc2ff"
+      }
+    ],
+    "scope_note": "Evaluate only the stated factuality claim using the supplied independent reference evidence."
+  },
+  "output": {
+    "test_id": "GAL-ACC-007",
+    "factuality": "correct",
+    "rationale": "Bağımsız kaynak, kulenin XVIII. yüzyıl başlarından itibaren yangınları gözetlemek ve duyurmak için kullanıldığını belirtiyor; bu, iddiayı destekliyor. Kanıt, kullanımın tarihsel dönemine ilişkin bilgi veriyor, ancak süresini veya günümüzde devam edip etmediğini açıklamıyor.",
+    "confidence": 0.98,
+    "evidence_refs": [
+      "GAL-FACT-EVID-006"
+    ]
+  },
+  "error": null
+}

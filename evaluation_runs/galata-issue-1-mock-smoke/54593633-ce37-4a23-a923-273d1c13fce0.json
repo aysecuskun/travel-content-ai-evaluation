@@ -1,0 +1,58 @@
+{
+  "run_id": "54593633-ce37-4a23-a923-273d1c13fce0",
+  "test_id": "GAL-ACC-029",
+  "status": "success",
+  "provider": "mock",
+  "model": "synthetic-smoke-test",
+  "prompt_version": "factuality-evaluator-v1",
+  "started_at": "2026-12-16T14:23:31.923518+00:00",
+  "completed_at": "2026-12-16T14:23:31.923550+00:00",
+  "latency_ms": 0,
+  "input_snapshot": {
+    "test_id": "GAL-ACC-029",
+    "claim": "Galata Kulesi'nin külahının yanmasına ve ardından yapılan onarıma yol açan büyük yangın kesin olarak 1792 yılında gerçekleşmiştir.",
+    "evaluation_dimensions": [
+      "factuality"
+    ],
+    "evidence": [
+      {
+        "evidence_id": "GAL-FACT-EVID-007",
+        "evidence_role": "independent_factuality_reference",
+        "source_name": "Yangın Kuleleri",
+        "source_publisher": "İstanbul Büyükşehir Belediyesi İtfaiye Dairesi Başkanlığı",
+        "source_type": "municipal_fire_department_history",
+        "source_url": "https://itfaiye.ibb.gov.tr/m/tr/yangin-kuleleri.html",
+        "source_locator": "Galata Kulesi tarihçesi; 1792 yangını anlatımı",
+        "source_publication_date": null,
+        "captured_on": "2026-12-16",
+        "content": "İstanbul İtfaiyesi'nin Galata Kulesi tarihçesi, ahşap külahın 1792 yılında Galata'daki yangında yandığını ve ardından onarıma başlandığını aktarır. Bu tarih, TDV ve Kültür ve Turizm Bakanlığının 1794 tarihli anlatımıyla farklıdır.",
+        "content_hash": "sha256:a1b11c2b2c3a6d3c4b02886b1b637d091160486b0fd2296385f42c304e573bfa"
+      },
+      {
+        "evidence_id": "GAL-FACT-EVID-008",
+        "evidence_role": "independent_factuality_reference",
+        "source_name": "Galata Kulesi | Tarihçe",
+        "source_publisher": "T.C. Kültür ve Turizm Bakanlığı",
+        "source_type": "official_government_history",
+        "source_url": "https://galatakulesi.gov.tr/tarihce",
+        "source_locator": "1348 inşası; 1794 ve 1831 yangınları; 1875 fırtınası; 1964–1967 ve 2020 restorasyonları",
+        "source_publication_date": null,
+        "captured_on": "2026-12-16",
+        "content": "Bakanlığın tarihçesi bugünkü kulenin temellerini 1348'e tarihler. 1794 yangınını, 1831 yangınını ve 1875 fırtınasını ayrı olaylar olarak anlatır. Strüktürel takviye ve onarımın 1964–1967 arasında yapıldığını, kulenin 2020'de yeniden restore edilerek müze işleviyle hizmet verdiğini belirtir.",
+        "content_hash": "sha256:56ec3eb89e230ad590369c22938371a9349dd0cbaad6844c6fdd6741273aac54"
+      }
+    ],
+    "scope_note": "Evaluate only the stated factuality claim using the supplied independent reference evidence."
+  },
+  "output": {
+    "test_id": "GAL-ACC-029",
+    "factuality": "unknown_unverified",
+    "rationale": "Synthetic smoke-test output. This is not an assessment of factual correctness and must not be compared with Gold Labels.",
+    "confidence": 0.0,
+    "evidence_refs": [
+      "GAL-FACT-EVID-007",
+      "GAL-FACT-EVID-008"
+    ]
+  },
+  "error": null
+}

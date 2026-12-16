@@ -1,0 +1,26 @@
+{
+  "gold_label_dataset_id": "GALATA-GOLD-LABELS",
+  "version": "1.0.0",
+  "description": "Human-approved Gold Labels for Galata Tower evaluation scenarios.",
+  "status": "approved",
+  "labels": [
+    {
+      "test_id": "GAL-ACC-001",
+      "evaluation_dimensions": {
+        "factuality": "correct",
+        "source_groundedness": "supported"
+      },
+      "review": {
+        "review_status": "approved",
+        "reviewer_role": "human_reviewer",
+        "reviewed_at": null,
+        "review_notes": "The claim is accepted as factually correct and supported by the designated reference evidence."
+      },
+      "reference_evidence_ids": [
+        "MINISTRY_REFERENCE",
+        "TURKISH_MUSEUMS_REFERENCE",
+        "TDV_REFERENCE"
+      ]
+    }
+  ]
+}
