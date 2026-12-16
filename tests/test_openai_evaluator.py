@@ -108,8 +108,13 @@ def test_openai_evaluation_returns_validated_output():
     assert result.confidence == 0.91
 
 
-def test_openai_evaluator_requires_model_configuration():
-    with pytest.raises(EvaluatorProviderConfigurationError, match="AI_EVAL_OPENAI_MODEL"):
+def test_openai_evaluator_requires_model_configuration(monkeypatch):
+    monkeypatch.delenv("AI_EVAL_OPENAI_MODEL", raising=False)
+
+    with pytest.raises(
+        EvaluatorProviderConfigurationError,
+        match="AI_EVAL_OPENAI_MODEL",
+    ):
         OpenAIResponsesEvaluator(api_key="test-key", client=fake_client(valid_output()))
 
 

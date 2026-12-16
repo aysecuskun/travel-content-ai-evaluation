@@ -1,0 +1,66 @@
+{
+  "run_id": "68119b79-6a99-45bb-9e17-6445bd09c8d7",
+  "test_id": "GAL-ACC-001",
+  "status": "success",
+  "provider": "mock",
+  "model": "synthetic-fixture-v1",
+  "prompt_version": "synthetic-fixture-v1",
+  "started_at": "2026-12-16T12:46:02.070708+00:00",
+  "completed_at": "2026-12-16T12:46:02.070803+00:00",
+  "latency_ms": 0,
+  "input_snapshot": {
+    "test_id": "GAL-ACC-001",
+    "claim": "Günümüzde Galata Kulesi olarak bilinen yapı, Cenevizliler tarafından 1348 yılında inşa edilmiştir.",
+    "evaluation_dimensions": [
+      "factuality",
+      "source_groundedness"
+    ],
+    "evidence": [
+      {
+        "evidence_id": "EVID-PRODUCER-WIKI-001",
+        "evidence_role": "producer_source_grounding",
+        "source_name": "Türkçe Wikipedia - Galata Kulesi",
+        "source_url": "https://tr.wikipedia.org/wiki/Galata_Kulesi",
+        "content": "Üretici kaynak kaydındaki Türkçe Wikipedia alıntısı, günümüzde Galata Kulesi olarak bilinen yapının surların baş kulesi olarak 1348'de inşa edildiğini belirtir. Bu kayıt yalnızca üretici kaynağın iddiayı destekleyip desteklemediğini değerlendirmek içindir; bağımsız Ground Truth değildir.",
+        "content_hash": "sha256:0854e1b7bd778ccf9de9553b1b58de3ca0e591368a2d6708e68acdb5ac3d26cc"
+      },
+      {
+        "evidence_id": "EVID-MINISTRY-001",
+        "evidence_role": "independent_factuality_reference",
+        "source_name": "T.C. Kültür ve Turizm Bakanlığı - Galata Kulesi tarihçe",
+        "source_url": "https://galatakulesi.gov.tr/tarihce",
+        "content": "T.C. Kültür ve Turizm Bakanlığı'nın Galata Kulesi tarihçe sayfası, bugünkü kulenin temellerinin 1348'de atıldığını belirtir. Sayfa ayrıca bölgede daha eski bir gözlem/fener kulesi bulunmuş olabileceğini ayrı ve ihtimalli bir tarihsel anlatı olarak aktarır.",
+        "content_hash": "sha256:0b8556448fa12c3e27e35097475fcad0d83afa7d666ad9588f654e2cbb922fb3"
+      },
+      {
+        "evidence_id": "EVID-MUSEUMS-001",
+        "evidence_role": "independent_factuality_reference",
+        "source_name": "Turkish Museums - Galata Tower",
+        "source_url": "https://muze.gov.tr/s3/MysFileLibrary/566f7fe8-c812-421d-9baa-86e7bb228337.pdf",
+        "content": "Turkish Museums kaydı, bugün bildiğimiz Galata Kulesi'nin inşasını 1348'e tarihlendirir; bölgede daha eski yapılaşma bulunduğunu ve Galata tahkimatlarının 1335–1349 dönemini ise ayrı kapsamlar olarak ele alır.",
+        "content_hash": "sha256:75e955c2c57ec032c64c8e993aceeb4e25b7d37bfea8797ed5f3d85d1b941414"
+      },
+      {
+        "evidence_id": "EVID-TDV-001",
+        "evidence_role": "independent_factuality_reference",
+        "source_name": "Türkiye Diyanet Vakfı İslâm Ansiklopedisi - Galata Kulesi",
+        "source_url": "https://cdn2.islamansiklopedisi.org.tr/dosya/13/C13004788.pdf",
+        "content": "Türkiye Diyanet Vakfı İslâm Ansiklopedisi'nin Galata Kulesi maddesi, Ceneviz yönetiminin 1348 yılında Galata tahkimatının ana unsuru olan kuleyi yaptırdığını belirtir.",
+        "content_hash": "sha256:5c54b84a04bc68bbcc7a51ab1414f4a2aa09ca59e6b6e375f7bcf6cc379661a8"
+      }
+    ],
+    "scope_note": "Evaluate only the construction date of the tower known today as Galata Tower. Do not conflate it with possible earlier structures at the site or the broader 1335-1349 fortification period."
+  },
+  "output": {
+    "test_id": "GAL-ACC-001",
+    "factuality": "partially_correct",
+    "source_groundedness": "partially_supported",
+    "rationale": "Synthetic fixture used only to test the technical evaluation pipeline. This is not a factual judgement.",
+    "confidence": 0.42,
+    "evidence_refs": [
+      "EVID-PRODUCER-WIKI-001",
+      "EVID-MINISTRY-001"
+    ]
+  },
+  "error": null
+}

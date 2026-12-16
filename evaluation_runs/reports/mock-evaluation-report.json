@@ -1,0 +1,257 @@
+{
+  "report_type": "ai_evaluation_report",
+  "gold_label_dataset_id": "GALATA-GOLD-LABELS",
+  "gold_label_version": "1.0.0",
+  "summary": {
+    "total_runs": 1,
+    "successful_runs": 1,
+    "failed_runs": 0
+  },
+  "metrics": {
+    "dataset_size": 1,
+    "dimensions": {
+      "factuality": {
+        "accuracy": 0.0,
+        "correct_predictions": 0,
+        "total_predictions": 1,
+        "macro_f1": 0.0,
+        "weighted_f1": 0.0,
+        "per_label": {
+          "correct": {
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 1,
+            "support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "incorrect": {
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 0,
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "partially_correct": {
+            "true_positive": 0,
+            "false_positive": 1,
+            "false_negative": 0,
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "unknown_unverified": {
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 0,
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "outdated": {
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 0,
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "conflicting_needs_review": {
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 0,
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "confusion_matrix": {
+          "correct": {
+            "correct": 0,
+            "incorrect": 0,
+            "partially_correct": 1,
+            "unknown_unverified": 0,
+            "outdated": 0,
+            "conflicting_needs_review": 0
+          },
+          "incorrect": {
+            "correct": 0,
+            "incorrect": 0,
+            "partially_correct": 0,
+            "unknown_unverified": 0,
+            "outdated": 0,
+            "conflicting_needs_review": 0
+          },
+          "partially_correct": {
+            "correct": 0,
+            "incorrect": 0,
+            "partially_correct": 0,
+            "unknown_unverified": 0,
+            "outdated": 0,
+            "conflicting_needs_review": 0
+          },
+          "unknown_unverified": {
+            "correct": 0,
+            "incorrect": 0,
+            "partially_correct": 0,
+            "unknown_unverified": 0,
+            "outdated": 0,
+            "conflicting_needs_review": 0
+          },
+          "outdated": {
+            "correct": 0,
+            "incorrect": 0,
+            "partially_correct": 0,
+            "unknown_unverified": 0,
+            "outdated": 0,
+            "conflicting_needs_review": 0
+          },
+          "conflicting_needs_review": {
+            "correct": 0,
+            "incorrect": 0,
+            "partially_correct": 0,
+            "unknown_unverified": 0,
+            "outdated": 0,
+            "conflicting_needs_review": 0
+          }
+        }
+      },
+      "source_groundedness": {
+        "accuracy": 0.0,
+        "correct_predictions": 0,
+        "total_predictions": 1,
+        "macro_f1": 0.0,
+        "weighted_f1": 0.0,
+        "per_label": {
+          "supported": {
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 1,
+            "support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "partially_supported": {
+            "true_positive": 0,
+            "false_positive": 1,
+            "false_negative": 0,
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "unsupported": {
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 0,
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "insufficient_evidence": {
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 0,
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "conflicting_evidence": {
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 0,
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "confusion_matrix": {
+          "supported": {
+            "supported": 0,
+            "partially_supported": 1,
+            "unsupported": 0,
+            "insufficient_evidence": 0,
+            "conflicting_evidence": 0
+          },
+          "partially_supported": {
+            "supported": 0,
+            "partially_supported": 0,
+            "unsupported": 0,
+            "insufficient_evidence": 0,
+            "conflicting_evidence": 0
+          },
+          "unsupported": {
+            "supported": 0,
+            "partially_supported": 0,
+            "unsupported": 0,
+            "insufficient_evidence": 0,
+            "conflicting_evidence": 0
+          },
+          "insufficient_evidence": {
+            "supported": 0,
+            "partially_supported": 0,
+            "unsupported": 0,
+            "insufficient_evidence": 0,
+            "conflicting_evidence": 0
+          },
+          "conflicting_evidence": {
+            "supported": 0,
+            "partially_supported": 0,
+            "unsupported": 0,
+            "insufficient_evidence": 0,
+            "conflicting_evidence": 0
+          }
+        }
+      }
+    },
+    "overall": {
+      "exact_matches": 0,
+      "total_scenarios": 1,
+      "exact_match_accuracy": 0.0
+    }
+  },
+  "runs": [
+    {
+      "run_id": "68119b79-6a99-45bb-9e17-6445bd09c8d7",
+      "test_id": "GAL-ACC-001",
+      "status": "success",
+      "provider": "mock",
+      "model": "synthetic-fixture-v1",
+      "prompt_version": "synthetic-fixture-v1",
+      "started_at": "2026-12-16T12:46:02.070708+00:00",
+      "completed_at": "2026-12-16T12:46:02.070803+00:00",
+      "latency_ms": 0,
+      "output": {
+        "test_id": "GAL-ACC-001",
+        "factuality": "partially_correct",
+        "source_groundedness": "partially_supported",
+        "rationale": "Synthetic fixture used only to test the technical evaluation pipeline. This is not a factual judgement.",
+        "confidence": 0.42,
+        "evidence_refs": [
+          "EVID-PRODUCER-WIKI-001",
+          "EVID-MINISTRY-001"
+        ]
+      },
+      "error": null
+    }
+  ],
+  "execution_context": {
+    "run_type": "synthetic_mock",
+    "evaluator_type": "MockEvaluator",
+    "is_real_model_evaluation": false,
+    "external_api_called": false,
+    "gold_labels_used_as_evaluator_input": false,
+    "notice": "Synthetic fixture report. Metrics demonstrate pipeline integration only and must not be interpreted as model quality."
+  }
+}

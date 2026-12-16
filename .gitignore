@@ -1,0 +1,1 @@
+# Pythonecho __pycache__/echo *.py[cod]echo *$py.classecho.echo # Virtual environmentsecho .venv/echo venv/echo ENV/echo.echo # Package metadataecho *.egg-info/echo.echo # Test and tool cachesecho .pytest_cache/echo .coverageecho htmlcov/echo.echo # Environment variables and secretsecho .envecho .env.*echo !.env.exampleecho.echo # IDEecho .vscode/echo .idea/

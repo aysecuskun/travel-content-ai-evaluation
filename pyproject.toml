@@ -1,3 +1,4 @@
+
 [build-system]
 requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
@@ -17,6 +18,7 @@ ai-eval-check = "ai_eval_automation.cli:main"
 [project.optional-dependencies]
 dev = ["pytest>=8.0"]
 openai = ["openai>=1.66.0"]
+dashboard = ["streamlit>=1.40.0", "pandas>=2.0.0"]
 
 [tool.setuptools]
 package-dir = {"" = "src"}
