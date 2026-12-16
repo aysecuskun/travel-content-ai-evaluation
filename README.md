@@ -1,156 +1,131 @@
 # Travel Content AI Evaluation
 
-**Bağımsız bir yapay zekâ değerlendirme çerçevesi | An independent AI evaluation framework**
+**Galata Kulesi AI ajan sisteminin uçtan uca doğrulanması için manuel değerlendirme, otomasyon ve canlı test kanıt deposu.**
 
----
+Bu depo, [Travel Content AI Agent](https://github.com/aysecuskun/travel-content-ai-agent) projesinin ürettiği içerikleri ve ajan iş akışını bağımsız biçimde incelemek için oluşturuldu. Proje boyunca iki temel çıktı elde edildi: manuel AI değerlendirmesi ve bu değerlendirmelerin otomasyonu/raporlanması. Bundan sonraki ana hedef, her ajanı veya her GitHub Issue'sunu tek tek LLM testlerine tabi tutmak değil; ajanların birlikte çalıştığı gerçek iş akışını Galata Kulesi üzerinde uçtan uca canlı olarak doğrulamaktır.
 
-# Türkçe
+## Tamamlanan iki temel çıktı
 
-## Proje hakkında
+### 1. Manuel değerlendirme
 
-Travel Content AI Evaluation; yapay zekâ uygulamalarının, LLM tabanlı sistemlerin ve ajan iş akışlarının doğruluğunu, güvenilirliğini, tutarlılığını ve operasyonel davranışını ölçmek için geliştirilen bağımsız bir değerlendirme projesidir.
+- Galata Kulesi ContentDraft #7 için iddialar ve senaryolar incelendi.
+- Ground Truth, kaynaklar ve insan onaylı Gold Label kararları oluşturuldu.
+- correct, partially_correct, incorrect, unknown_unverified, outdated ve conflicting_needs_review sonuçları birbirinden ayrıldı.
+- Belirsiz veya kaynaklar arasında çelişki bulunan vakalarda otomatik kesin hüküm verilmedi.
 
-Amaç yalnızca yapay zekâ çıktısı üretmek değil; bu çıktının hangi kanıtlara dayandığını, belirsizliği nasıl yönettiğini, talimatlara uyup uymadığını ve tüm sistemin beklenen şekilde çalışıp çalışmadığını ölçülebilir ve tekrarlanabilir biçimde değerlendirmektir.
+### 2. Otomasyon ve raporlama
 
-## Temel hedefler
+Manuel değerlendirme süreci tekrar çalıştırılabilir otomasyona taşındı:
 
-- Üretilen iddiaların olgusal doğruluğunu değerlendirmek.
-- Desteklenmeyen iddiaları ve olası halüsinasyonları belirlemek.
-- Kaynakların iddiaları gerçekten destekleyip desteklemediğini incelemek.
-- Tekrarlanan çıktılar arasındaki tutarlılığı ölçmek.
-- Prompt ve talimatlara uyumu test etmek.
-- Çok dilli içerik kalitesini değerlendirmek.
-- Adversarial ve uç durum senaryoları tasarlamak.
-- Model ve prompt değişikliklerinden kaynaklanan regresyonları tespit etmek.
-- Token kullanımı, API maliyeti ve yanıt süresini izlemek.
-- Ajan davranışlarını ve uçtan uca iş akışlarını doğrulamak.
-- AI Evaluator'ın kendi kararlarının doğruluğunu insan onaylı referanslarla ölçmek.
+- Evaluation paketlerinin yüklenmesi ve doğrulanması.
+- Mock ve canlı evaluator çalıştırmaları.
+- İnsan tarafından onaylanan Gold Label'larla otomatik kararların karşılaştırılması.
+- Senaryo bazında execution kayıtları ve JSON raporları.
+- Token kullanımı ve tahmini API maliyetinin kaydı.
+- Sonuçların Streamlit Evaluation Studio dashboard'unda sunulması.
 
-## Değerlendirme yaklaşımı
+**Issue #1 – AI İçerik Doğruluğu Değerlendirmesi** tamamlandı ve kapatıldı.
 
-Projede deterministik kontroller, kanıta dayalı inceleme, LLM destekli değerlendirme, insan değerlendirmesi ve AI Evaluator'ın bağımsız ölçümü birlikte kullanılacaktır. Deterministik kontroller önceden tanımlanmış kuralları uygular; tek başına olgusal doğruluk veya kaynak desteği kararı vermez.
+Galata factuality canlı değerlendirmesi:
+- Ayrı pilot: GAL-ACC-001.
+- Toplu canlı çalışma: kalan 28 senaryo.
+- Toplu çalıştırma: 28 başarılı, 0 başarısız.
+- Gold Label karşılaştırması: 17 uyum, 11 uyuşmazlık.
+- Uyuşma oranı: %60,71.
+- Toplu çalıştırma tahmini maliyeti: 0,00547920 USD.
+- Toplam kullanım: 28.176 token.
 
-## İki değerlendirme katmanı
+%60,71 değeri model doğruluğu değildir; otomatik evaluator kararlarının insan Gold Label kararlarıyla uyuşma oranıdır. Uyuşmazlıklar insan incelemesi olmadan Gold Label'ları değiştirmek için kullanılmaz.
 
-- **System Under Test (SUT):** Test edilen yapay zekâ uygulaması. İçerik üretimi, araştırma, görsel, telif, kalite ve orkestrasyon davranışları bu katmanda değerlendirilir.
-- **Evaluator Under Test (EUT):** SUT çıktısını değerlendiren otomatik değerlendirici. EUT'nin doğruluğu, insan onaylı referans kararlarla ölçülür.
+Raporlar:
+- [GAL-ACC-001 canlı pilot raporu](datasets/galata-tower/reports/GAL-ACC-001-live-pilot-report.json)
+- [28 senaryoluk toplu canlı rapor](datasets/galata-tower/reports/GALATA-ISSUE-1-bulk-live-report.json)
 
-SUT'nin başarılı çalışması, EUT'nin doğru karar verdiğini kanıtlamaz. Bu iki sonuç ayrı raporlanır.
+## Yeni ana hedef: Galata Kulesi uçtan uca canlı ajan testi
 
-## Test iş akışı
+Yeni odak, Travel Content AI Agent sisteminin Galata Kulesi için gerçek bir canlı çalıştırmada baştan sona beklenen işi yapıp yapmadığını doğrulamaktır.
 
-Her değerlendirme Issue'sunda senaryo kapsamı tamamlanır, gerekli Gold Label kararları insan tarafından onaylanır, Ground Truth ve kanıtlar doğrulanır, testler yürütülüp kaydedilir. AI Evaluator ancak bu aşamalardan sonra çalıştırılır ve performansı ayrıca ölçülür.
+Bu çalışma her ajanın LLM karar kalitesini ayrı ayrı ölçen yeni bir değerlendirme paketi değildir. Esas test nesnesi **ajanların birlikte oluşturduğu sistem davranışı ve iş akışıdır**.
 
-## İlk çalışan otomasyon bileşenleri
+Gerçek uygulama yapılandırmasında etkin olan aşamalar, aşağıdaki sırayla ve aralarındaki veri aktarımıyla izlenir:
 
-- **JSON Package Loader:** Evaluation paketini yükler ve kontrollü dosya/JSON hataları üretir.
-- **Readiness Validator:** Paket ve senaryoların çalıştırma ön koşullarını kontrol eder.
-- **Deterministic Validator:** Etkinleştirildiğinde her senaryonun artefakt metnini açıkça tanımlanmış kurallara göre kontrol eder.
-- **Package Workflow:** Bu aşamaları sırayla çalıştırır; readiness ve deterministik sonuçları ayrı tutar.
-- **Evaluator Contracts:** Evaluator girdisini Gold Label'dan ayrı tutar ve model çıktısını etiket, güven skoru ve kanıt referansları açısından doğrular.
-- **Mock Evaluator:** Gerçek model çağrısı yapmadan Evaluator arayüzünü test etmeyi sağlar.
-- **OpenAI Responses Adapter:** İsteğe bağlı OpenAI entegrasyonunu strict JSON Schema çıktısıyla sağlar. API çağrısı varsayılan olarak yapılmaz.
+1. **Araştırma ve keşif:** Galata Kulesi hakkında ilgili, güvenilir ve izlenebilir kaynakların bulunması.
+2. **Aday inceleme kapısı:** Araştırma adaylarının yinelenen kayıt ve uygunluk kontrollerinden geçmesi; gerekli insan onayının korunması.
+3. **İçerik üretimi:** Onaylanmış araştırma verisinden içerik taslağının oluşturulması.
+4. **Görsel ve haklar:** Görsel adayının bulunması, indirme ve hak/atıf kontrollerinin kaydedilmesi.
+5. **Kalite ve insan incelemesi:** Kalite sonuçlarının, hata/yeniden çalışma davranışının ve yayın öncesi insan kontrolünün doğrulanması.
 
-Deterministik kurallar `contains`, `not_contains` ve `matches_regex` seçeneklerini destekler. Bu kontroller metin eşleşmesini değerlendirir; bilginin doğru olduğunu veya kanıtın iddiayı desteklediğini kanıtlamaz.
+Her aşamada yalnızca gerçekten üretilmiş kanıt kaydedilir. Bir aşamanın tamamlanması, sonraki aşamanın da başarılı olduğu anlamına gelmez. İnsan onayı gerektiren kapılar atlanmaz ve AI ajanının çıktısı otomatik olarak yayın izni sayılmaz.
 
-Kurulum ve test:
+### Uçtan uca testte aranacak kanıtlar
+
+- Çalıştırma kimliği, tarih/saat, yapılandırma ve kullanılan sürümler.
+- Aşamaların başlangıç/bitiş durumları ve ilişkili kayıt kimlikleri.
+- Araştırma kaynakları ve içerik iddiaları arasındaki izlenebilirlik.
+- İçerik taslağı ve varsa görsel adayının indirme/hak kontrol sonuçları.
+- Hata, tekrar deneme, karantina ve insan onayı davranışları.
+- Token, API maliyeti ve mümkünse aşama bazında süreler.
+- Sonuç, sınırlamalar ve insan müdahalesi gereken noktalar.
+
+### Kapsam dışında
+
+- Açık GitHub Issue'larının tamamını sırayla ayrıntılı biçimde yeniden test etmek.
+- Her ajan için ayrı ayrı geniş LLM test paketi oluşturmak.
+- Gold Label uyuşmazlıklarını otomatik olarak düzeltmek.
+- İnsan incelemesi veya yayın onayı gerektiren adımları otomatik geçmek.
+- Kanıtlanmamış bir aşamayı başarılı olarak raporlamak.
+
+Mevcut Issue'lar ve değerlendirme senaryoları geçmiş çalışmanın izlenebilirliği için korunur; yeni canlı sistem testi bunları tek tek kapatma çalışması değildir.
+
+## Proje bileşenleri
+
+- **datasets/** — Galata Kulesi girdileri, evaluation paketleri, Gold Label'lar ve raporlar.
+- **evaluation_runs/** — Senaryo bazında çalıştırma kayıtları.
+- **test-cases/** — Test senaryoları ve yürütme kayıtları.
+- **audits/** — İnsan incelemeleri ve karar kayıtları.
+- **templates/** — Standart kayıt şablonları.
+- **src/ai_eval_automation/** — Evaluation paketleri, evaluator adaptörleri, workflow ve canlı çalıştırma otomasyonu.
+- **dashboard/** — Evaluation Studio Streamlit dashboard'u.
+
+## Kurulum ve çalıştırma
+
+Geliştirme bağımlılıklarıyla kurulum:
 
 ```bash
 python -m pip install -e ".[dev,openai]"
 python -m pytest
 ```
 
-İlk uygulama ve veri sözleşmeleri:
-- [Proje klasör yapısı](docs/project-structure.md)
-- [Readiness Validator](docs/readiness-validator.md)
-- [Deterministic Validator](docs/deterministic-validator.md)
-- [Package Workflow](docs/package-readiness-workflow.md)
-- [Command-Line Interface](docs/command-line-interface.md)
-- [Bulk Scenario Preparation](docs/bulk-scenario-preparation.md)
-- [OpenAI Evaluator Adapter](docs/openai-evaluator.md)
-- [Örnek evaluation paketi](examples/minimal-evaluation-package.json)
+Canlı OpenAI değerlendirmesi için API anahtarı ve ilgili ortam değişkenleri gerekir. Gerçek API çağrıları maliyet oluşturabilir; mock testler API çağrısı yapmaz.
 
-OpenAI Evaluator adaptörü ve Mock Evaluator arayüzü eklenmiştir. Ancak paket üzerinden canlı Evaluator çalıştırma, sonuçların denetim kaydına yazılması, Gold Label karşılaştırması ve dashboard henüz tamamlanmamıştır. Mevcut GAL-ACC-001 paketi canlı model çalıştırmasını özellikle etkinleştirmez.
+Toplu Galata factuality çalıştırmasının örnek komutu:
 
-## Depo yapısı
+```bash
+python -m ai_eval_automation.bulk_live_runner \
+  --package datasets/galata-tower/automated/GALATA-ISSUE-1-bulk-package.json \
+  --gold-labels datasets/galata-tower/gold-labels/gold-labels-v2.json
+```
 
-- **datasets/** — Değerlendirme girdileri ve referans veri kayıtları.
-- **test-cases/** — Test senaryoları ve yürütme kayıtları.
-- **audits/** — İnsan incelemeleri ve denetim raporları.
-- **templates/** — Standart kayıt şablonları.
-- **EVALUATION_STANDARD.md** — Etiketleri, karar kurallarını ve metrikleri tanımlayan temel standart.
+Dashboard:
 
-## İlgili proje
+```bash
+streamlit run dashboard/app.py
+```
 
-[Travel Content AI Agent](https://github.com/aysecuskun/travel-content-ai-agent) içerik ve ajan iş akışlarını üretir/yürütür. Bu depo ise söz konusu sistemin çıktılarını ve davranışlarını bağımsız olarak değerlendirir.
+## İlişkili sistem
 
-## Geliştirme durumu
-
-Proje aktif geliştirme ve değerlendirme tasarımı aşamasındadır. İlk pilot çalışma Galata Kulesi / ContentDraft #7 üzerinden yürütülmektedir. Issue #1 henüz tamamlanmamıştır; senaryo tasarımı, referans doğrulama, teknik yürütme ve AI Evaluator ölçümü ayrı aşamalar olarak takip edilir.
+[Travel Content AI Agent](https://github.com/aysecuskun/travel-content-ai-agent) araştırma, içerik ve görsel ajanlarını orkestre eden uygulamadır. Bu depo ise bu sistemin çıktıları, iş akışı ve canlı çalıştırma kanıtları için bağımsız test/değerlendirme alanıdır.
 
 ## Temel ilkeler
 
-- Varsayım yerine kanıt.
-- Olgusal doğruluk ile kaynak desteğini ayrı değerlendirme.
-- İnsan Gold Label'ı ile AI tahminini birbirine karıştırmama.
-- Belirsizliği yanlışlık olarak etiketlememe.
-- Tekrarlanabilir ve izlenebilir kayıtlar.
-- Başarısız ve belirsiz sonuçları da raporlama.
-- Sınırlılıkları açıkça belirtme.
+- Kanıt, varsayımdan önce gelir.
+- Manuel kararlar, otomatik tahminlerden ayrı tutulur.
+- Factuality ile source-groundedness aynı ölçüm değildir.
+- Belirsizlik ve kaynak çelişkisi açıkça raporlanır.
+- Başarısızlıklar ve insan müdahalesi gereken adımlar gizlenmez.
+- Uçtan uca başarı, yalnızca kayıtlı kanıtla doğrulanır.
+- Maliyet ve çalıştırma verileri sonuçların parçasıdır.
 
-## Lisans
+## English summary
 
-Lisans seçimi henüz kesinleştirilmemiştir.
-
----
-
-# English
-
-## About the project
-
-Travel Content AI Evaluation is an independent framework for evaluating the factual accuracy, reliability, consistency, and operational behavior of AI applications, LLM-based systems, and agent workflows.
-
-It combines deterministic checks, evidence-based review, LLM-assisted evaluation, human review, and independent measurement of the AI Evaluator. Deterministic checks enforce explicit rules; they do not establish factual accuracy or evidence support.
-
-## Evaluation layers
-
-- **System Under Test (SUT):** The AI application being tested, including research, content, image, copyright, quality, and orchestration behavior.
-- **Evaluator Under Test (EUT):** The automated evaluator assessing the SUT. Its predictions are measured against human-approved reference decisions.
-
-Successful SUT execution does not prove that the EUT is accurate. These outcomes are reported separately.
-
-## Current automation components
-
-- **JSON Package Loader** loads evaluation packages and reports controlled file/JSON errors.
-- **Readiness Validator** checks package and scenario prerequisites.
-- **Deterministic Validator** applies explicit text rules to each scenario when enabled.
-- **Package Workflow** runs these stages in order and keeps readiness and deterministic outcomes separate.
-
-Supported deterministic rules are `contains`, `not_contains`, and `matches_regex`. A passing text check does not prove that a claim is true or supported by evidence.
-
-Install and test:
-
-```bash
-python -m pip install -e ".[dev]"
-python -m pytest
-```
-
-See [Package Workflow](docs/package-readiness-workflow.md), [Command-Line Interface](docs/command-line-interface.md), and the [example evaluation package](examples/minimal-evaluation-package.json).
-
-The OpenAI Evaluator adapter and Mock Evaluator interface are implemented. However, package-level live execution, auditable result persistence, Gold Label comparison, and the dashboard are not yet implemented. The current GAL-ACC-001 package intentionally does not enable live model execution.
-
-## Related project
-
-[Travel Content AI Agent](https://github.com/aysecuskun/travel-content-ai-agent) produces content and orchestrates agent workflows. This repository independently evaluates that system's outputs and behavior.
-
-## Project status
-
-The project is under active development. The first pilot focuses on Galata Tower / ContentDraft #7. Issue #1 remains in progress; scenario design, reference validation, technical execution, and AI Evaluator measurement are tracked as separate stages.
-
-## Principles
-
-Evidence over assumptions; separate factuality from source support; keep human Gold Labels separate from AI predictions; do not treat uncertainty as an error; preserve reproducible records; report failures and limitations transparently.
-
-## License
-
-The license has not yet been selected.
+This repository documents two completed outcomes: **manual AI output evaluation** and its **automation with auditable reports**. The next focus is an end-to-end live validation of the Travel Content AI Agent workflow on Galata Tower. The system workflow—not isolated LLM judgments for every agent or a ticket-by-ticket exercise—is the primary test target. Evidence, human approval gates, source traceability, image-rights checks, failures, token usage, and cost are recorded separately. A successful stage does not imply that the entire workflow succeeded.
