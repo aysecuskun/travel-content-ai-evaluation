@@ -276,7 +276,13 @@ def check_evaluation_package(
             skipped_reason = "EVALUATOR_NOT_PROVIDED"
         else:
             for scenario in package.get("scenarios", []):
-                if scenario.get("execution_mode") != "evaluator_execution":
+                # Static artifact claims and controlled evaluator challenges are
+                # both evaluator inputs. Their execution_mode describes the
+                # scenario's origin, not whether the Evaluator may assess it.
+                if scenario.get("execution_mode") not in {
+                    "static_artifact_evaluation",
+                    "evaluator_execution",
+                }:
                     continue
 
                 evaluation_reports.append(
