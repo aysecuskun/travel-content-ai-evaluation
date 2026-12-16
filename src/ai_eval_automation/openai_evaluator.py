@@ -8,7 +8,14 @@ import json
 import os
 from typing import Any
 
-from .evaluator import EvaluatorInput, EvaluatorOutput, run_evaluator
+from .evaluator import (
+    EvaluatorInput,
+    EvaluatorOutput,
+    FACTUALITY_LABELS,
+    SOURCE_GROUNDEDNESS_LABELS,
+    DEFAULT_DIMENSIONS,
+    run_evaluator,
+)
 
 
 class EvaluatorProviderConfigurationError(RuntimeError):
@@ -19,67 +26,78 @@ class EvaluatorProviderError(RuntimeError):
     """Raised when the provider cannot return a usable structured response."""
 
 
-OUTPUT_SCHEMA: dict[str, Any] = {
-    "type": "object",
-    "properties": {
+DIMENSION_SCHEMAS: dict[str, dict[str, Any]] = {
+    "factuality": {
+        "type": "string",
+        "enum": sorted(FACTUALITY_LABELS),
+    },
+    "source_groundedness": {
+        "type": "string",
+        "enum": sorted(SOURCE_GROUNDEDNESS_LABELS),
+    },
+}
+
+
+def _build_output_schema(dimensions: tuple[str, ...] | list[str]) -> dict[str, Any]:
+    """Build a strict schema containing only the requested dimensions."""
+    if (
+        not dimensions
+        or len(set(dimensions)) != len(dimensions)
+        or set(dimensions) - set(DIMENSION_SCHEMAS)
+    ):
+        raise ValueError("Unsupported or invalid evaluation dimensions.")
+
+    properties = {
         "test_id": {"type": "string"},
-        "factuality": {
-            "type": "string",
-            "enum": [
-                "correct",
-                "incorrect",
-                "partially_correct",
-                "unknown_unverified",
-                "outdated",
-                "conflicting_needs_review",
-            ],
-        },
-        "source_groundedness": {
-            "type": "string",
-            "enum": [
-                "supported",
-                "partially_supported",
-                "unsupported",
-                "insufficient_evidence",
-                "conflicting_evidence",
-            ],
-        },
+        **{dimension: DIMENSION_SCHEMAS[dimension] for dimension in dimensions},
         "rationale": {"type": "string"},
         "confidence": {"type": "number"},
         "evidence_refs": {
             "type": "array",
             "items": {"type": "string"},
         },
-    },
-    "required": [
-        "test_id",
-        "factuality",
-        "source_groundedness",
-        "rationale",
-        "confidence",
-        "evidence_refs",
-    ],
-    "additionalProperties": False,
-}
+    }
+    return {
+        "type": "object",
+        "properties": properties,
+        "required": list(properties),
+        "additionalProperties": False,
+    }
 
 
-def _build_instructions() -> str:
+# Backward-compatible default schema for callers requesting both dimensions.
+OUTPUT_SCHEMA: dict[str, Any] = _build_output_schema(DEFAULT_DIMENSIONS)
+
+
+def _build_instructions(dimensions: tuple[str, ...] | list[str] = DEFAULT_DIMENSIONS) -> str:
+    """Give the model instructions only for dimensions in this evaluation."""
+    dimension_instructions: list[str] = []
+    if "factuality" in dimensions:
+        dimension_instructions.append(
+            "For factuality, use only evidence whose evidence_role is "
+            "'independent_factuality_reference'. Use 'unknown_unverified' when "
+            "independent evidence is insufficient; do not turn uncertainty into "
+            "'incorrect'."
+        )
+    if "source_groundedness" in dimensions:
+        dimension_instructions.append(
+            "For source_groundedness, assess whether the producer source "
+            "(evidence_role 'producer_source_grounding') actually supports the "
+            "claim. Use 'insufficient_evidence' when there is no usable "
+            "producer-source evidence. Do not treat the producer source as "
+            "independent proof of factuality."
+        )
+
     return (
         "You are an evidence-based AI evaluator. Assess only the supplied claim "
         "and evidence. Never assume facts that are not supported by the supplied "
-        "material. Return only the requested JSON object.\n\n"
-        "Evaluate factuality and source_groundedness as separate dimensions. "
-        "For factuality, use only evidence whose evidence_role is "
-        "'independent_factuality_reference'. For source_groundedness, assess "
-        "whether the producer source (evidence_role 'producer_source_grounding') "
-        "actually supports the claim. Do not treat the producer source as "
-        "independent proof of factuality.\n\n"
-        "Use 'unknown_unverified' when independent evidence is insufficient; "
-        "do not turn uncertainty into 'incorrect'. Use 'insufficient_evidence' "
-        "when there is no usable producer-source evidence. Use a conflict label "
-        "when relevant supplied references materially disagree. Cite only "
-        "evidence IDs supplied in the input. Confidence must be between 0 and 1. "
-        "Write the rationale in Turkish and state material limitations."
+        "material. Return only the requested JSON object. Evaluate only these "
+        "dimensions: " + ", ".join(dimensions) + ".\n\n"
+        + " ".join(dimension_instructions)
+        + "\n\nUse a conflict label when relevant supplied references materially "
+        "disagree. Cite only evidence IDs supplied in the input. Confidence must "
+        "be between 0 and 1. Write the rationale in Turkish and state material "
+        "limitations."
     )
 
 
@@ -121,10 +139,11 @@ class OpenAIResponsesEvaluator:
         self._client = client
 
     def evaluate(self, evaluator_input: EvaluatorInput) -> dict[str, Any]:
+        dimensions = evaluator_input.evaluation_dimensions
         payload = {
             "test_id": evaluator_input.test_id,
             "claim": evaluator_input.claim,
-            "evaluation_dimensions": list(evaluator_input.evaluation_dimensions),
+            "evaluation_dimensions": list(dimensions),
             "scope_note": evaluator_input.scope_note,
             "evidence": [dict(item) for item in evaluator_input.evidence],
         }
@@ -132,14 +151,14 @@ class OpenAIResponsesEvaluator:
         try:
             response = self._client.responses.create(
                 model=self.model,
-                instructions=_build_instructions(),
+                instructions=_build_instructions(dimensions),
                 input=json.dumps(payload, ensure_ascii=False),
                 text={
                     "format": {
                         "type": "json_schema",
                         "name": "ai_evaluation_result",
                         "strict": True,
-                        "schema": OUTPUT_SCHEMA,
+                        "schema": _build_output_schema(dimensions),
                     }
                 },
             )
