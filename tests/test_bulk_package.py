@@ -22,18 +22,19 @@ def _inputs(tmp_path):
     }
 
 
-def test_bulk_builder_imports_all_prepared_scenarios_and_blocks_missing_evidence(tmp_path):
+def test_bulk_builder_includes_all_29_prepared_scenarios(tmp_path):
     paths = _inputs(tmp_path)
     report = build_bulk_package(**paths)
 
+    expected_ids = [f"GAL-ACC-{number:03d}" for number in range(1, 30)]
     assert report["total_scenarios"] == 29
-    assert report["included_scenarios"] == 2
-    assert report["blocked_scenarios"] == 27
-    assert report["included_test_ids"] == ["GAL-ACC-001", "GAL-ACC-002"]
+    assert report["included_scenarios"] == 29
+    assert report["blocked_scenarios"] == 0
+    assert report["included_test_ids"] == expected_ids
     assert report["package_readiness"]["ready"] is True
 
     package = json.loads(paths["package_output_path"].read_text(encoding="utf-8"))
-    assert len(package["scenarios"]) == 2
+    assert len(package["scenarios"]) == 29
     assert all(
         item["evaluator_input"]["evaluation_dimensions"] == ["factuality"]
         for item in package["scenarios"]
@@ -66,10 +67,11 @@ def test_bulk_package_preserves_original_contentdraft_section_and_claim(tmp_path
     assert first["artifact_hash"].startswith("sha256:")
 
 
-def test_bulk_builder_blocks_evidence_with_invalid_hash(tmp_path):
+def test_bulk_builder_blocks_all_scenarios_when_evidence_hashes_are_invalid(tmp_path):
     paths = _inputs(tmp_path)
     evidence = json.loads(paths["evidence_path"].read_text(encoding="utf-8"))
-    evidence["evidence"][0]["content_hash"] = "sha256:" + "0" * 64
+    for record in evidence["evidence"]:
+        record["content_hash"] = "sha256:" + "0" * 64
     bad_evidence = tmp_path / "bad-evidence.json"
     bad_evidence.write_text(json.dumps(evidence, ensure_ascii=False), encoding="utf-8")
     paths["evidence_path"] = bad_evidence
@@ -78,9 +80,8 @@ def test_bulk_builder_blocks_evidence_with_invalid_hash(tmp_path):
 
     assert report["included_scenarios"] == 0
     assert report["blocked_scenarios"] == 29
-    assert {item["reason_code"] for item in report["blocked"]} >= {
-        "EVIDENCE_CAPTURE_INVALID",
-        "EVIDENCE_NOT_CAPTURED",
+    assert {item["reason_code"] for item in report["blocked"]} == {
+        "EVIDENCE_CAPTURE_INVALID"
     }
 
 
@@ -104,4 +105,4 @@ def test_bulk_package_passes_existing_readiness_contract(tmp_path):
     report = validate_evaluation_package(package)
 
     assert report.ready is True
-    assert report.checked_scenarios == 2
+    assert report.checked_scenarios == 29
