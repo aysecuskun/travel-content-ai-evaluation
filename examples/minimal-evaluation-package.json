@@ -7,7 +7,7 @@
     "sut_generation": false,
     "evaluator_execution": true,
     "human_review": true,
-    "deterministic_validation": false
+    "deterministic_validation": true
   },
   "runtime": {
     "evaluator_version": "0.1.0",
@@ -31,6 +31,18 @@
     "evaluator_input": {
       "claim": "Example claim; replace with a real test claim.",
       "evidence_ids": ["EVID-001"]
-    }
+    },
+    "deterministic_checks": [
+      {
+        "check_id": "CHK-001",
+        "rule": "contains",
+        "value": "Example artifact content"
+      },
+      {
+        "check_id": "CHK-002",
+        "rule": "not_contains",
+        "value": "fabricated placeholder"
+      }
+    ]
   }]
 }
