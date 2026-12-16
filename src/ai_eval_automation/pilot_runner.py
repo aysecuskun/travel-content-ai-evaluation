@@ -13,7 +13,7 @@ from typing import Any, Sequence
 
 from dotenv import load_dotenv
 
-load_dotenv()
+load_dotenv(override=True)
 
 from .gold_labels import load_gold_label_dataset
 from .openai_evaluator import OpenAIResponsesEvaluator

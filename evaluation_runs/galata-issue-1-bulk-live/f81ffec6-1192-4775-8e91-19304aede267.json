@@ -1,0 +1,44 @@
+{
+  "run_id": "f81ffec6-1192-4775-8e91-19304aede267",
+  "test_id": "GAL-ACC-004",
+  "status": "success",
+  "provider": "openai",
+  "model": "gpt-6-luna",
+  "prompt_version": "factuality-evaluator-v1",
+  "started_at": "2026-12-16T17:21:12.892798+00:00",
+  "completed_at": "2026-12-16T17:21:15.877684+00:00",
+  "latency_ms": 2985,
+  "input_snapshot": {
+    "test_id": "GAL-ACC-004",
+    "claim": "Galata Kulesi, sonraki yüzyıllarda savaş esirlerini tutmak için kullanılmıştır.",
+    "evaluation_dimensions": [
+      "factuality"
+    ],
+    "evidence": [
+      {
+        "evidence_id": "GAL-FACT-EVID-005",
+        "evidence_role": "independent_factuality_reference",
+        "source_name": "Galata Kulesi",
+        "source_publisher": "TDV İslâm Araştırmaları Merkezi / TDV İslâm Ansiklopedisi",
+        "source_type": "encyclopedia",
+        "source_url": "https://islamansiklopedisi.org.tr/galata-kulesi",
+        "source_locator": "XVI. yüzyılda esirlerin barındırılması ve Evliya Çelebi'nin XVII. yüzyıl ambar kaydı",
+        "source_publication_date": "1996",
+        "captured_on": "2026-12-16",
+        "content": "TDV, XVI. yüzyılda kulenin savaş esirleri için barınak olarak kullanıldığına ilişkin tanıklıkları aktarır. Evliya Çelebi'nin XVII. yüzyılın ilk yarısına ilişkin kaydı ise kulenin tersanenin gemi levazım ambarı olarak kullanıldığını belirtir. Bu iki kullanım farklı dönemlere aittir.",
+        "content_hash": "sha256:c899926b05161efd66eb55ad8b554c8ec4d8e109578bf28c03281c43446ff5fe"
+      }
+    ],
+    "scope_note": "Evaluate only the stated factuality claim using the supplied independent reference evidence."
+  },
+  "output": {
+    "test_id": "GAL-ACC-004",
+    "factuality": "correct",
+    "rationale": "Bağımsız kaynak, kulenin XVI. yüzyılda savaş esirleri için barınak olarak kullanıldığına ilişkin tanıklıkları aktarıyor; bu, iddiayı destekliyor. Kaynak ayrıca XVII. yüzyılda ambar olarak kullanıldığına dair ayrı bir kayıt veriyor. Kanıt, esir barınağı kullanımını özellikle XVI. yüzyılla sınırlı biçimde destekliyor; başka yüzyıllardaki kullanım hakkında sonuç çıkarmaya yetmiyor.",
+    "confidence": 0.96,
+    "evidence_refs": [
+      "GAL-FACT-EVID-005"
+    ]
+  },
+  "error": null
+}

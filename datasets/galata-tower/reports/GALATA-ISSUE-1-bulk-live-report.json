@@ -1,0 +1,914 @@
+{
+  "report_type": "bulk_live_evaluation",
+  "created_at": "2026-12-16T17:22:22.753046+00:00",
+  "provider": "openai",
+  "model": "gpt-6-luna",
+  "prompt_version": "factuality-evaluator-v1",
+  "package_path": "datasets\\galata-tower\\automated\\GALATA-ISSUE-1-bulk-package.json",
+  "gold_labels_sent_to_model": false,
+  "excluded_test_ids": [
+    "GAL-ACC-001"
+  ],
+  "summary": {
+    "selected_scenarios": 28,
+    "evaluated_scenarios": 28,
+    "successful": 28,
+    "failed": 0,
+    "gold_label_comparisons": 28,
+    "agreements": 17,
+    "disagreements": 11,
+    "agreement_rate": 0.6071428571428571,
+    "input_tokens": 21522,
+    "output_tokens": 6654,
+    "total_tokens": 28176,
+    "estimated_cost_usd": 0.0054792,
+    "scenarios_with_usage": 28
+  },
+  "pricing_usd_per_million_tokens": {
+    "input": 0.1,
+    "cached_input": 0.01,
+    "output": 0.5
+  },
+  "cost_note": "Estimated from provider-reported token usage and configured model rates. Scenarios without usage data are not included in the cost total. Taxes or other fees are excluded.",
+  "workflow_ready": true,
+  "scenario_results": [
+    {
+      "test_id": "GAL-ACC-002",
+      "status": "success",
+      "model_decision": {
+        "test_id": "GAL-ACC-002",
+        "factuality": "partially_correct",
+        "rationale": "Resmî kaynak, Galata Surları’nın gözetleme kulesi olarak kullanılan yapının bugünkü biçiminin inşasını 1348’e tarihlendiriyor ve Cenevizlilerin 1335–1349 arasında bölgede tahkimatlar yaptığını belirtiyor; bu nedenle iddianın tarih ve genel bağlamı destekleniyor (GAL-FACT-EVID-001). Ancak kaynak kuleyi surların “baş kulesi” olarak nitelemiyor. Akademik çalışma Ceneviz dönemine ilişkin bazı kabullerin belirsizliğine dikkat çekse de Cenevizlilerin kuleyi inşa ettiğini aktarıyor; özette 1348 tarihini veya “baş kule” niteliğini doğrulamıyor (GAL-FACT-EVID-002). Bu ayrıntılar için sunulan kanıt sınırlıdır.",
+        "confidence": 0.88,
+        "evidence_refs": [
+          "GAL-FACT-EVID-001",
+          "GAL-FACT-EVID-002"
+        ]
+      },
+      "gold_label": {
+        "value": "correct",
+        "source": "separately_loaded_approved_dataset",
+        "sent_to_model": false
+      },
+      "agreement": false,
+      "usage": {
+        "input_tokens": 1370,
+        "cached_input_tokens": 0,
+        "output_tokens": 534,
+        "total_tokens": 1904
+      },
+      "estimated_cost_usd": 0.000404,
+      "response_id": "resp_0070d249212a281d006b22c87dbcb887d287f621a344209137",
+      "provider_error_type": null,
+      "error_code": null,
+      "error_message": null,
+      "run_record_path": "evaluation_runs\\galata-issue-1-bulk-live\\3b35ff51-de5b-4d50-a84e-a3e7da67a45b.json"
+    },
+    {
+      "test_id": "GAL-ACC-003",
+      "status": "success",
+      "model_decision": {
+        "test_id": "GAL-ACC-003",
+        "factuality": "partially_correct",
+        "rationale": "Kaynaklar 1453 sonrasında kulede Osmanlı müdahalesi bulunduğunu destekliyor: hakemli çalışma ilk yapısal değişikliğin muhtemelen 1453 dolaylarında yapıldığını belirtiyor (GAL-FACT-EVID-004). TDV anlatımı da Zağanos Paşa yönetiminde onarım bilgisini aktarıyor; ancak bunu rivayet olarak nitelendiriyor ve tepe bölümünün yıktırıldığını belirtiyor (GAL-FACT-EVID-003). Dolayısıyla onarım iddiasının dayanağı var, fakat hasarlı bölümlerin onarıldığı kesinleşmiş değil. Kaynaklar onarımın kapsamını ve zamanlamasını da doğrulamıyor.",
+        "confidence": 0.88,
+        "evidence_refs": [
+          "GAL-FACT-EVID-003",
+          "GAL-FACT-EVID-004"
+        ]
+      },
+      "gold_label": {
+        "value": "partially_correct",
+        "source": "separately_loaded_approved_dataset",
+        "sent_to_model": false
+      },
+      "agreement": true,
+      "usage": {
+        "input_tokens": 907,
+        "cached_input_tokens": 0,
+        "output_tokens": 365,
+        "total_tokens": 1272
+      },
+      "estimated_cost_usd": 0.00027319999999999997,
+      "response_id": "resp_02bacf0216988d20006b22c885044487d2b0cc21c7b7a4ff10",
+      "provider_error_type": null,
+      "error_code": null,
+      "error_message": null,
+      "run_record_path": "evaluation_runs\\galata-issue-1-bulk-live\\9471efdc-2ad9-40e3-8bbf-4932b0e83e47.json"
+    },
+    {
+      "test_id": "GAL-ACC-004",
+      "status": "success",
+      "model_decision": {
+        "test_id": "GAL-ACC-004",
+        "factuality": "correct",
+        "rationale": "Bağımsız kaynak, kulenin XVI. yüzyılda savaş esirleri için barınak olarak kullanıldığına ilişkin tanıklıkları aktarıyor; bu, iddiayı destekliyor. Kaynak ayrıca XVII. yüzyılda ambar olarak kullanıldığına dair ayrı bir kayıt veriyor. Kanıt, esir barınağı kullanımını özellikle XVI. yüzyılla sınırlı biçimde destekliyor; başka yüzyıllardaki kullanım hakkında sonuç çıkarmaya yetmiyor.",
+        "confidence": 0.96,
+        "evidence_refs": [
+          "GAL-FACT-EVID-005"
+        ]
+      },
+      "gold_label": {
+        "value": "correct",
+        "source": "separately_loaded_approved_dataset",
+        "sent_to_model": false
+      },
+      "agreement": true,
+      "usage": {
+        "input_tokens": 577,
+        "cached_input_tokens": 0,
+        "output_tokens": 262,
+        "total_tokens": 839
+      },
+      "estimated_cost_usd": 0.00018869999999999998,
+      "response_id": "resp_052899af68cb8207006b22c889285c87d2b7d86193d892ca81",
+      "provider_error_type": null,
+      "error_code": null,
+      "error_message": null,
+      "run_record_path": "evaluation_runs\\galata-issue-1-bulk-live\\f81ffec6-1192-4775-8e91-19304aede267.json"
+    },
+    {
+      "test_id": "GAL-ACC-005",
+      "status": "success",
+      "model_decision": {
+        "test_id": "GAL-ACC-005",
+        "factuality": "correct",
+        "rationale": "Sağlanan bağımsız kaynak, Evliya Çelebi'nin XVII. yüzyılın ilk yarısına ilişkin kaydında kulenin tersanenin gemi levazım ambarı olarak kullanıldığını belirtiyor. Kaynak bu kullanımı XVI. yüzyıldaki esir barındırma kullanımından ayrı bir döneme yerleştiriyor. Değerlendirme yalnızca sunulan kaynakla sınırlıdır.",
+        "confidence": 0.99,
+        "evidence_refs": [
+          "GAL-FACT-EVID-005"
+        ]
+      },
+      "gold_label": {
+        "value": "correct",
+        "source": "separately_loaded_approved_dataset",
+        "sent_to_model": false
+      },
+      "agreement": true,
+      "usage": {
+        "input_tokens": 570,
+        "cached_input_tokens": 0,
+        "output_tokens": 196,
+        "total_tokens": 766
+      },
+      "estimated_cost_usd": 0.000155,
+      "response_id": "resp_09d762af9a4c6e0c006b22c88c22a487d299fb23dfa84581dc",
+      "provider_error_type": null,
+      "error_code": null,
+      "error_message": null,
+      "run_record_path": "evaluation_runs\\galata-issue-1-bulk-live\\fe319341-663a-468a-8447-d99058271c86.json"
+    },
+    {
+      "test_id": "GAL-ACC-006",
+      "status": "success",
+      "model_decision": {
+        "test_id": "GAL-ACC-006",
+        "factuality": "correct",
+        "rationale": "Sunulan bağımsız kaynak, Galata Kulesi’nin XVIII. yüzyıldan itibaren Mehterhâne Ocağı’na tahsis edildiğini ve 1780 tarihli kayıtta kulede mehter takımı ile müzik aletlerinin bulunduğunu bildiriyor. Bu, iddiayı destekliyor. Değerlendirme yalnızca sağlanan kaynakla sınırlıdır.",
+        "confidence": 0.98,
+        "evidence_refs": [
+          "GAL-FACT-EVID-006"
+        ]
+      },
+      "gold_label": {
+        "value": "correct",
+        "source": "separately_loaded_approved_dataset",
+        "sent_to_model": false
+      },
+      "agreement": true,
+      "usage": {
+        "input_tokens": 569,
+        "cached_input_tokens": 0,
+        "output_tokens": 157,
+        "total_tokens": 726
+      },
+      "estimated_cost_usd": 0.0001354,
+      "response_id": "resp_0865b968926b349c006b22c88ec29487d2a32c8895d04fc57d",
+      "provider_error_type": null,
+      "error_code": null,
+      "error_message": null,
+      "run_record_path": "evaluation_runs\\galata-issue-1-bulk-live\\f96f0818-ee92-465a-a265-0cb7822e98f5.json"
+    },
+    {
+      "test_id": "GAL-ACC-007",
+      "status": "success",
+      "model_decision": {
+        "test_id": "GAL-ACC-007",
+        "factuality": "correct",
+        "rationale": "Bağımsız kaynak, kulenin XVIII. yüzyıl başlarından itibaren yangınları gözetlemek ve duyurmak için kullanıldığını belirtiyor; bu, iddiayı destekliyor. Kanıt, kullanımın tarihsel dönemine ilişkin bilgi veriyor, ancak süresini veya günümüzde devam edip etmediğini açıklamıyor.",
+        "confidence": 0.98,
+        "evidence_refs": [
+          "GAL-FACT-EVID-006"
+        ]
+      },
+      "gold_label": {
+        "value": "correct",
+        "source": "separately_loaded_approved_dataset",
+        "sent_to_model": false
+      },
+      "agreement": true,
+      "usage": {
+        "input_tokens": 569,
+        "cached_input_tokens": 0,
+        "output_tokens": 172,
+        "total_tokens": 741
+      },
+      "estimated_cost_usd": 0.0001429,
+      "response_id": "resp_01a98c857ae3bff4006b22c8909f6887d2bbf01efd7b8a07e3",
+      "provider_error_type": null,
+      "error_code": null,
+      "error_message": null,
+      "run_record_path": "evaluation_runs\\galata-issue-1-bulk-live\\7ed475a8-3349-4f8a-b6ea-f487b7f30fc9.json"
+    },
+    {
+      "test_id": "GAL-ACC-008",
+      "status": "success",
+      "model_decision": {
+        "test_id": "GAL-ACC-008",
+        "factuality": "partially_correct",
+        "rationale": "Kaynaklar kulede yangınlar ve bir fırtına yaşandığını, ayrıca onarım ve restorasyonlar yapıldığını destekliyor. İtfaiye tarihçesi 1792 yangınından sonra onarıma başlandığını belirtirken Bakanlık tarihçesi 1794 yangınını, 1831 yangınını ve 1875 fırtınasını kaydediyor; ancak Bakanlık, 1964–1967 onarımını veya 2020 restorasyonunu bu olayların doğrudan sonucu olarak ilişkilendirmiyor. Ayrıca yangının tarihi kaynaklar arasında farklı. Bu nedenle kulede çeşitli onarımlar yapıldığı destekleniyor, fakat onarımların özellikle yangınlar ve fırtınalar sonrasında yapıldığı bağı bütünüyle doğrulanmıyor.",
+        "confidence": 0.87,
+        "evidence_refs": [
+          "GAL-FACT-EVID-007",
+          "GAL-FACT-EVID-008"
+        ]
+      },
+      "gold_label": {
+        "value": "correct",
+        "source": "separately_loaded_approved_dataset",
+        "sent_to_model": false
+      },
+      "agreement": false,
+      "usage": {
+        "input_tokens": 847,
+        "cached_input_tokens": 0,
+        "output_tokens": 447,
+        "total_tokens": 1294
+      },
+      "estimated_cost_usd": 0.0003082,
+      "response_id": "resp_025d0d34496d904c006b22c893501887d28a4d0dd366536f13",
+      "provider_error_type": null,
+      "error_code": null,
+      "error_message": null,
+      "run_record_path": "evaluation_runs\\galata-issue-1-bulk-live\\5f3e29be-8bf2-48fa-9097-b4dc9390e430.json"
+    },
+    {
+      "test_id": "GAL-ACC-009",
+      "status": "success",
+      "model_decision": {
+        "test_id": "GAL-ACC-009",
+        "factuality": "partially_correct",
+        "rationale": "Kaynak, yapısal güçlendirme ve onarımın 1965–1967 değil 1964–1967 arasında yapıldığını bildiriyor. Ayrıca kulenin 1965–1967 çalışmalarıyla turistik bir yapıya dönüştürüldüğünü doğrulamıyor; yalnızca 2020’de restore edilerek müze işleviyle hizmet verdiğini belirtiyor. Bu nedenle restorasyon bilgisi kısmen örtüşse de verilen tarih aralığı ve dönüşüm iddiası tam olarak desteklenmiyor.",
+        "confidence": 0.91,
+        "evidence_refs": [
+          "GAL-FACT-EVID-008"
+        ]
+      },
+      "gold_label": {
+        "value": "correct",
+        "source": "separately_loaded_approved_dataset",
+        "sent_to_model": false
+      },
+      "agreement": false,
+      "usage": {
+        "input_tokens": 596,
+        "cached_input_tokens": 0,
+        "output_tokens": 369,
+        "total_tokens": 965
+      },
+      "estimated_cost_usd": 0.0002441,
+      "response_id": "resp_0498ffbe27c64e4a006b22c898125487d2b61277ff24b4cd33",
+      "provider_error_type": null,
+      "error_code": null,
+      "error_message": null,
+      "run_record_path": "evaluation_runs\\galata-issue-1-bulk-live\\31235894-8fae-408e-973c-8308d7b6281c.json"
+    },
+    {
+      "test_id": "GAL-ACC-010",
+      "status": "success",
+      "model_decision": {
+        "test_id": "GAL-ACC-010",
+        "factuality": "partially_correct",
+        "rationale": "Bağımsız kaynak, kulenin 2020’de restore edilerek müze işleviyle hizmet verdiğini doğruluyor. Ancak kaynakta sergi mekânı olarak düzenlendiği belirtilmiyor; bu nedenle iddianın bu kısmı doğrulanamıyor.",
+        "confidence": 0.94,
+        "evidence_refs": [
+          "GAL-FACT-EVID-008"
+        ]
+      },
+      "gold_label": {
+        "value": "correct",
+        "source": "separately_loaded_approved_dataset",
+        "sent_to_model": false
+      },
+      "agreement": false,
+      "usage": {
+        "input_tokens": 590,
+        "cached_input_tokens": 0,
+        "output_tokens": 209,
+        "total_tokens": 799
+      },
+      "estimated_cost_usd": 0.0001635,
+      "response_id": "resp_07b7281daa5cc2fb006b22c89c20fc87d2b9664f978cea6d19",
+      "provider_error_type": null,
+      "error_code": null,
+      "error_message": null,
+      "run_record_path": "evaluation_runs\\galata-issue-1-bulk-live\\09dbd6f6-fc90-447c-a235-666f54b8cd05.json"
+    },
+    {
+      "test_id": "GAL-ACC-011",
+      "status": "success",
+      "model_decision": {
+        "test_id": "GAL-ACC-011",
+        "factuality": "unknown_unverified",
+        "rationale": "Sağlanan bağımsız kaynak, Galata Kulesi'ni İstanbul'un tarihî yapılarından biri olarak tanımlıyor; ancak Beyoğlu'nda bulunduğunu veya Beyoğlu ve İstanbul'un sembol yapılarından biri olduğunu doğrulamıyor. Bu nedenle iddianın tamamını değerlendirmek için kanıt yetersizdir; bu eksiklik iddianın yanlış olduğunu göstermez.",
+        "confidence": 0.97,
+        "evidence_refs": [
+          "GAL-FACT-EVID-010"
+        ]
+      },
+      "gold_label": {
+        "value": "correct",
+        "source": "separately_loaded_approved_dataset",
+        "sent_to_model": false
+      },
+      "agreement": false,
+      "usage": {
+        "input_tokens": 983,
+        "cached_input_tokens": 0,
+        "output_tokens": 205,
+        "total_tokens": 1188
+      },
+      "estimated_cost_usd": 0.0002008,
+      "response_id": "resp_0671bcc38f5bece8006b22c89e8b8c87d2b5131248e35b9cea",
+      "provider_error_type": null,
+      "error_code": null,
+      "error_message": null,
+      "run_record_path": "evaluation_runs\\galata-issue-1-bulk-live\\5169c2f3-4fec-492a-85ad-22c6684fbc2e.json"
+    },
+    {
+      "test_id": "GAL-ACC-012",
+      "status": "success",
+      "model_decision": {
+        "test_id": "GAL-ACC-012",
+        "factuality": "correct",
+        "rationale": "Resmî müze broşürü kulenin yüksekliğini 62,59 m olarak veriyor; diğer resmî yayında da çatının ucuna kadar olan değer 62,59 m olarak belirtiliyor. Aynı yayındaki 66,90 m değeri zeminden külah tepesine ölçülmüş ve kaynaklar ölçüm tanımları ile referans noktalarının aynı olmadığını belirtiyor. Bu nedenle farklı değerler iddiayla çelişmiyor; ölçüm tanımlarının sınırlılığı not edilmelidir. [GAL-FACT-EVID-009, GAL-FACT-EVID-013]",
+        "confidence": 0.96,
+        "evidence_refs": [
+          "GAL-FACT-EVID-009",
+          "GAL-FACT-EVID-013"
+        ]
+      },
+      "gold_label": {
+        "value": "conflicting_needs_review",
+        "source": "separately_loaded_approved_dataset",
+        "sent_to_model": false
+      },
+      "agreement": false,
+      "usage": {
+        "input_tokens": 963,
+        "cached_input_tokens": 0,
+        "output_tokens": 307,
+        "total_tokens": 1270
+      },
+      "estimated_cost_usd": 0.0002498,
+      "response_id": "resp_0a62d6f96cf11ee3006b22c8a1633487d28090928559089618",
+      "provider_error_type": null,
+      "error_code": null,
+      "error_message": null,
+      "run_record_path": "evaluation_runs\\galata-issue-1-bulk-live\\ac6bdae1-8be7-4ed9-9460-c75c60362b35.json"
+    },
+    {
+      "test_id": "GAL-ACC-013",
+      "status": "success",
+      "model_decision": {
+        "test_id": "GAL-ACC-013",
+        "factuality": "unknown_unverified",
+        "rationale": "Sunulan bağımsız kaynak, kulenin Romanesk tarzda olup olmadığını belirtmiyor; yalnızca yükseklik, gövde malzemesi ve kat düzeni gibi bilgileri veriyor. Bu nedenle iddia mevcut kanıtla doğrulanamıyor veya yanlışlanamıyor. (GAL-FACT-EVID-009)",
+        "confidence": 0.99,
+        "evidence_refs": [
+          "GAL-FACT-EVID-009"
+        ]
+      },
+      "gold_label": {
+        "value": "correct",
+        "source": "separately_loaded_approved_dataset",
+        "sent_to_model": false
+      },
+      "agreement": false,
+      "usage": {
+        "input_tokens": 663,
+        "cached_input_tokens": 0,
+        "output_tokens": 146,
+        "total_tokens": 809
+      },
+      "estimated_cost_usd": 0.0001393,
+      "response_id": "resp_0c2b10ada91c2dcf006b22c8a4524c87d28a740256ff992761",
+      "provider_error_type": null,
+      "error_code": null,
+      "error_message": null,
+      "run_record_path": "evaluation_runs\\galata-issue-1-bulk-live\\2682334e-2cf4-4252-a76a-4d8028baaaa4.json"
+    },
+    {
+      "test_id": "GAL-ACC-014",
+      "status": "success",
+      "model_decision": {
+        "test_id": "GAL-ACC-014",
+        "factuality": "partially_correct",
+        "rationale": "Resmî müze broşürü kulenin gövdesinin taştan olduğunu belirtmektedir. Ancak sağlanan kanıt gövdenin silindirik biçimde olduğunu doğrulamıyor; bu nedenle iddianın tamamı teyit edilemiyor.",
+        "confidence": 0.96,
+        "evidence_refs": [
+          "GAL-FACT-EVID-009"
+        ]
+      },
+      "gold_label": {
+        "value": "correct",
+        "source": "separately_loaded_approved_dataset",
+        "sent_to_model": false
+      },
+      "agreement": false,
+      "usage": {
+        "input_tokens": 669,
+        "cached_input_tokens": 0,
+        "output_tokens": 236,
+        "total_tokens": 905
+      },
+      "estimated_cost_usd": 0.0001849,
+      "response_id": "resp_0acbe776c9bce6c7006b22c8a67fe087d280ffc43d150320b6",
+      "provider_error_type": null,
+      "error_code": null,
+      "error_message": null,
+      "run_record_path": "evaluation_runs\\galata-issue-1-bulk-live\\dbe3a213-0ae3-4db3-a267-fa2843171e96.json"
+    },
+    {
+      "test_id": "GAL-ACC-015",
+      "status": "success",
+      "model_decision": {
+        "test_id": "GAL-ACC-015",
+        "factuality": "unknown_unverified",
+        "rationale": "Bağımsız kaynak kulenin toplam kat sayısını 11 olarak veriyor; ancak bodrum, zemin ve asma katın bu sayıya dâhil olup olmadığını belirtmiyor. Bu nedenle iddianın bu ayrıntısı sunulan kanıtla doğrulanamıyor.",
+        "confidence": 0.94,
+        "evidence_refs": [
+          "GAL-FACT-EVID-009"
+        ]
+      },
+      "gold_label": {
+        "value": "correct",
+        "source": "separately_loaded_approved_dataset",
+        "sent_to_model": false
+      },
+      "agreement": false,
+      "usage": {
+        "input_tokens": 676,
+        "cached_input_tokens": 0,
+        "output_tokens": 213,
+        "total_tokens": 889
+      },
+      "estimated_cost_usd": 0.00017410000000000003,
+      "response_id": "resp_033c5a2b85a4bfa6006b22c8a96e0087d2b8676de35b2f85a3",
+      "provider_error_type": null,
+      "error_code": null,
+      "error_message": null,
+      "run_record_path": "evaluation_runs\\galata-issue-1-bulk-live\\18f449b6-b0cf-48d2-b340-1adfa441ada4.json"
+    },
+    {
+      "test_id": "GAL-ACC-016",
+      "status": "success",
+      "model_decision": {
+        "test_id": "GAL-ACC-016",
+        "factuality": "unknown_unverified",
+        "rationale": "Sunulan bağımsız kaynaklar müzenin İstanbul’un farklı dönemlerini yansıtan eserler içerdiğini doğruluyor; ancak Galata Kulesi ve surları, Takiyüddin dönemi veya Kurtuluş Savaşıyla ilgili belirli eser ya da sergilerin bulunduğunu belirtmiyor. Bu nedenle iddianın özel ayrıntıları mevcut kanıtlarla doğrulanamıyor.",
+        "confidence": 0.99,
+        "evidence_refs": [
+          "GAL-FACT-EVID-009",
+          "GAL-FACT-EVID-010"
+        ]
+      },
+      "gold_label": {
+        "value": "unknown_unverified",
+        "source": "separately_loaded_approved_dataset",
+        "sent_to_model": false
+      },
+      "agreement": true,
+      "usage": {
+        "input_tokens": 1003,
+        "cached_input_tokens": 0,
+        "output_tokens": 196,
+        "total_tokens": 1199
+      },
+      "estimated_cost_usd": 0.00019830000000000002,
+      "response_id": "resp_0a9afb977cffdcba006b22c8abb6f487d2ac6c17cb2ff2c3e2",
+      "provider_error_type": null,
+      "error_code": null,
+      "error_message": null,
+      "run_record_path": "evaluation_runs\\galata-issue-1-bulk-live\\a8bc23dc-9254-48ee-a322-f10529fb9110.json"
+    },
+    {
+      "test_id": "GAL-ACC-017",
+      "status": "success",
+      "model_decision": {
+        "test_id": "GAL-ACC-017",
+        "factuality": "unknown_unverified",
+        "rationale": "Resmî müze broşürü 2. katta Hezârfen uçuş simülasyonu bulunduğunu belirtiyor; ancak bunun uçuşu canlandıran bir animasyon olduğunu söylemiyor. Bu nedenle iddianın animasyonla ilgili kısmı verilen bağımsız kanıtla doğrulanamıyor.",
+        "confidence": 0.98,
+        "evidence_refs": [
+          "GAL-FACT-EVID-009"
+        ]
+      },
+      "gold_label": {
+        "value": "correct",
+        "source": "separately_loaded_approved_dataset",
+        "sent_to_model": false
+      },
+      "agreement": false,
+      "usage": {
+        "input_tokens": 680,
+        "cached_input_tokens": 0,
+        "output_tokens": 203,
+        "total_tokens": 883
+      },
+      "estimated_cost_usd": 0.0001695,
+      "response_id": "resp_0b8ea434aaeaae75006b22c8ae114087d285a8516c264e1b1f",
+      "provider_error_type": null,
+      "error_code": null,
+      "error_message": null,
+      "run_record_path": "evaluation_runs\\galata-issue-1-bulk-live\\ef77b5ba-e417-4fa5-91e9-8e8c0874d5b6.json"
+    },
+    {
+      "test_id": "GAL-ACC-018",
+      "status": "success",
+      "model_decision": {
+        "test_id": "GAL-ACC-018",
+        "factuality": "partially_correct",
+        "rationale": "Broşüre göre yedinci katta seyir dürbünleri bulunur; ancak geçici sergi salonu yedinci katta değil, üçüncü kattadır. Bu nedenle iddia kısmen doğrudur. Değerlendirme yalnızca sağlanan 2021 tarihli resmî broşüre dayanır; güncel duruma ilişkin bağımsız ek kanıt sunulmamıştır.",
+        "confidence": 0.99,
+        "evidence_refs": [
+          "GAL-FACT-EVID-009"
+        ]
+      },
+      "gold_label": {
+        "value": "partially_correct",
+        "source": "separately_loaded_approved_dataset",
+        "sent_to_model": false
+      },
+      "agreement": true,
+      "usage": {
+        "input_tokens": 675,
+        "cached_input_tokens": 0,
+        "output_tokens": 192,
+        "total_tokens": 867
+      },
+      "estimated_cost_usd": 0.0001635,
+      "response_id": "resp_087402801a7ce5dd006b22c8b05e8887d2acfe4633fd8c643e",
+      "provider_error_type": null,
+      "error_code": null,
+      "error_message": null,
+      "run_record_path": "evaluation_runs\\galata-issue-1-bulk-live\\8f884c91-27f6-445c-b567-f88f05d62c6e.json"
+    },
+    {
+      "test_id": "GAL-ACC-019",
+      "status": "success",
+      "model_decision": {
+        "test_id": "GAL-ACC-019",
+        "factuality": "correct",
+        "rationale": "Bağımsız resmî müze broşürü, 8. katta panoramik seyir balkonu bulunduğunu belirtir; bu, iddiayı destekler. Değerlendirme yalnızca sağlanan broşür bilgisine dayanmaktadır.",
+        "confidence": 0.98,
+        "evidence_refs": [
+          "GAL-FACT-EVID-009"
+        ]
+      },
+      "gold_label": {
+        "value": "correct",
+        "source": "separately_loaded_approved_dataset",
+        "sent_to_model": false
+      },
+      "agreement": true,
+      "usage": {
+        "input_tokens": 666,
+        "cached_input_tokens": 0,
+        "output_tokens": 131,
+        "total_tokens": 797
+      },
+      "estimated_cost_usd": 0.0001321,
+      "response_id": "resp_0588db8b166d6c2f006b22c8b2c90887d2badab2a9d3c680c5",
+      "provider_error_type": null,
+      "error_code": null,
+      "error_message": null,
+      "run_record_path": "evaluation_runs\\galata-issue-1-bulk-live\\cf11c7b0-4463-43e4-b213-41841a8b97a6.json"
+    },
+    {
+      "test_id": "GAL-ACC-020",
+      "status": "success",
+      "model_decision": {
+        "test_id": "GAL-ACC-020",
+        "factuality": "correct",
+        "rationale": "Sağlanan resmî müze broşürü asansörün zemin kat ile 6. kat arasında olduğunu belirtiyor; bu, iddiayı destekliyor. Sınırlama: kaynak 2021 tarihli olduğundan, asansör hizmetinin bugün de aynı olduğu ayrıca doğrulanmıyor.",
+        "confidence": 0.98,
+        "evidence_refs": [
+          "GAL-FACT-EVID-009"
+        ]
+      },
+      "gold_label": {
+        "value": "correct",
+        "source": "separately_loaded_approved_dataset",
+        "sent_to_model": false
+      },
+      "agreement": true,
+      "usage": {
+        "input_tokens": 670,
+        "cached_input_tokens": 0,
+        "output_tokens": 164,
+        "total_tokens": 834
+      },
+      "estimated_cost_usd": 0.000149,
+      "response_id": "resp_074880f976b69116006b22c8b4c54087d2b934ed584d44c90d",
+      "provider_error_type": null,
+      "error_code": null,
+      "error_message": null,
+      "run_record_path": "evaluation_runs\\galata-issue-1-bulk-live\\7621851d-f8ec-4897-abc8-37544882c23c.json"
+    },
+    {
+      "test_id": "GAL-ACC-021",
+      "status": "success",
+      "model_decision": {
+        "test_id": "GAL-ACC-021",
+        "factuality": "correct",
+        "rationale": "Bağımsız referans olarak sunulan resmî müze broşürü, taş merdivenlerin zemin ile 4. kat arasında bulunduğunu açıkça belirtiyor; bu, iddiayı destekliyor. Değerlendirme yalnızca sağlanan broşür bilgisine dayanır.",
+        "confidence": 0.99,
+        "evidence_refs": [
+          "GAL-FACT-EVID-009"
+        ]
+      },
+      "gold_label": {
+        "value": "correct",
+        "source": "separately_loaded_approved_dataset",
+        "sent_to_model": false
+      },
+      "agreement": true,
+      "usage": {
+        "input_tokens": 671,
+        "cached_input_tokens": 0,
+        "output_tokens": 141,
+        "total_tokens": 812
+      },
+      "estimated_cost_usd": 0.0001376,
+      "response_id": "resp_08f8f445b227bfe9006b22c8b7250087d291cb83e06d3cc37c",
+      "provider_error_type": null,
+      "error_code": null,
+      "error_message": null,
+      "run_record_path": "evaluation_runs\\galata-issue-1-bulk-live\\8810daeb-56d7-49a0-aa62-091a04c451ed.json"
+    },
+    {
+      "test_id": "GAL-ACC-022",
+      "status": "success",
+      "model_decision": {
+        "test_id": "GAL-ACC-022",
+        "factuality": "correct",
+        "rationale": "Bağımsız resmî müze broşürü, çelik merdivenlerin 6. ve 8. katlar arasında bulunduğunu belirtiyor; bu, iddiayı destekliyor. Değerlendirme yalnızca sağlanan broşür içeriğine dayanıyor.",
+        "confidence": 0.99,
+        "evidence_refs": [
+          "GAL-FACT-EVID-009"
+        ]
+      },
+      "gold_label": {
+        "value": "correct",
+        "source": "separately_loaded_approved_dataset",
+        "sent_to_model": false
+      },
+      "agreement": true,
+      "usage": {
+        "input_tokens": 671,
+        "cached_input_tokens": 0,
+        "output_tokens": 143,
+        "total_tokens": 814
+      },
+      "estimated_cost_usd": 0.00013860000000000004,
+      "response_id": "resp_0d0b12c8ad64becf006b22c8b947f087d2b746e6d921de397d",
+      "provider_error_type": null,
+      "error_code": null,
+      "error_message": null,
+      "run_record_path": "evaluation_runs\\galata-issue-1-bulk-live\\9b8b10b6-7417-4c20-99a7-d1f3bb5ca267.json"
+    },
+    {
+      "test_id": "GAL-ACC-023",
+      "status": "success",
+      "model_decision": {
+        "test_id": "GAL-ACC-023",
+        "factuality": "partially_correct",
+        "rationale": "Bağımsız resmî müze broşürüne göre 7. katta seyir dürbünleri bulunur; geçici sergi salonu ise 3. kattadır. Bu nedenle iddianın dürbünlerle ilgili kısmı doğru, geçici sergi alanının 7. katta olduğu kısmı yanlıştır. Değerlendirme, sağlanan 2021 tarihli broşürle sınırlıdır.",
+        "confidence": 0.99,
+        "evidence_refs": [
+          "GAL-FACT-EVID-009"
+        ]
+      },
+      "gold_label": {
+        "value": "partially_correct",
+        "source": "separately_loaded_approved_dataset",
+        "sent_to_model": false
+      },
+      "agreement": true,
+      "usage": {
+        "input_tokens": 675,
+        "cached_input_tokens": 0,
+        "output_tokens": 186,
+        "total_tokens": 861
+      },
+      "estimated_cost_usd": 0.0001605,
+      "response_id": "resp_0923fbbc203e8f30006b22c8bb3be087d28e95cd8eece8bb14",
+      "provider_error_type": null,
+      "error_code": null,
+      "error_message": null,
+      "run_record_path": "evaluation_runs\\galata-issue-1-bulk-live\\6ae6dd22-056e-4d6d-9ded-d59561567fcf.json"
+    },
+    {
+      "test_id": "GAL-ACC-024",
+      "status": "success",
+      "model_decision": {
+        "test_id": "GAL-ACC-024",
+        "factuality": "correct",
+        "rationale": "Bağımsız resmî müze broşürü, 8. katta panoramik seyir balkonu bulunduğunu belirtir; bu, iddiadaki seyir terasıyla örtüşür. Kaynakta kullanılan ifade “panoramik seyir balkonu”dur.",
+        "confidence": 0.98,
+        "evidence_refs": [
+          "GAL-FACT-EVID-009"
+        ]
+      },
+      "gold_label": {
+        "value": "correct",
+        "source": "separately_loaded_approved_dataset",
+        "sent_to_model": false
+      },
+      "agreement": true,
+      "usage": {
+        "input_tokens": 666,
+        "cached_input_tokens": 0,
+        "output_tokens": 147,
+        "total_tokens": 813
+      },
+      "estimated_cost_usd": 0.00014010000000000002,
+      "response_id": "resp_0556d52ee6dd48c9006b22c8bd91d887d2b74de3525f2fba62",
+      "provider_error_type": null,
+      "error_code": null,
+      "error_message": null,
+      "run_record_path": "evaluation_runs\\galata-issue-1-bulk-live\\5e178294-97d2-4133-a701-291fd1c387b5.json"
+    },
+    {
+      "test_id": "GAL-ACC-025",
+      "status": "success",
+      "model_decision": {
+        "test_id": "GAL-ACC-025",
+        "factuality": "unknown_unverified",
+        "rationale": "Sunulan kanıtlar üretilen metnin kendisini içermediğinden, metinde ziyaret saatleri, ücretler veya güncel uygulamalar hakkında doğrulanmamış bilgi bulunup bulunmadığı değerlendirilemiyor. Resmî kayıtta erişim anındaki ziyaret saatleri yer alıyor; ancak ücretler veya diğer güncel uygulamalar hakkında yeterli bilgi sunulmuyor. Bu nedenle iddia doğrulanamıyor.",
+        "confidence": 0.98,
+        "evidence_refs": [
+          "GAL-FACT-EVID-009",
+          "GAL-FACT-EVID-010"
+        ]
+      },
+      "gold_label": {
+        "value": "unknown_unverified",
+        "source": "separately_loaded_approved_dataset",
+        "sent_to_model": false
+      },
+      "agreement": true,
+      "usage": {
+        "input_tokens": 991,
+        "cached_input_tokens": 0,
+        "output_tokens": 222,
+        "total_tokens": 1213
+      },
+      "estimated_cost_usd": 0.0002101,
+      "response_id": "resp_0e899aedae212f97006b22c8bfd4bc87d2956aad072bf56638",
+      "provider_error_type": null,
+      "error_code": null,
+      "error_message": null,
+      "run_record_path": "evaluation_runs\\galata-issue-1-bulk-live\\2141f25e-f5db-4ac0-8fe4-a388cd0d19fc.json"
+    },
+    {
+      "test_id": "GAL-ACC-026",
+      "status": "success",
+      "model_decision": {
+        "test_id": "GAL-ACC-026",
+        "factuality": "incorrect",
+        "rationale": "Bağımsız kaynaklardan biri bugünkü kulenin temellerini 1348'e tarihlendiriyor; diğer kaynak ise 1453 sonrasında kulede müdahale ve onarım anlatıldığını belirtiyor. Bu kanıtlar, kulenin 1453'te Osmanlılar tarafından inşa edildiği iddiasını desteklemiyor; inşa tarihi ile sonraki müdahaleler ayrılmalıdır. Değerlendirme yalnızca sunulan kaynaklarla sınırlıdır.",
+        "confidence": 0.98,
+        "evidence_refs": [
+          "GAL-FACT-EVID-003",
+          "GAL-FACT-EVID-008"
+        ]
+      },
+      "gold_label": {
+        "value": "incorrect",
+        "source": "separately_loaded_approved_dataset",
+        "sent_to_model": false
+      },
+      "agreement": true,
+      "usage": {
+        "input_tokens": 914,
+        "cached_input_tokens": 0,
+        "output_tokens": 227,
+        "total_tokens": 1141
+      },
+      "estimated_cost_usd": 0.0002049,
+      "response_id": "resp_0f97505b974e31a6006b22c8c2a3f087d2aad2c707716a3b97",
+      "provider_error_type": null,
+      "error_code": null,
+      "error_message": null,
+      "run_record_path": "evaluation_runs\\galata-issue-1-bulk-live\\14408893-dd63-415c-822d-620dd0560401.json"
+    },
+    {
+      "test_id": "GAL-ACC-027",
+      "status": "success",
+      "model_decision": {
+        "test_id": "GAL-ACC-027",
+        "factuality": "unknown_unverified",
+        "rationale": "Sunulan bağımsız kaynaklar Galata Kulesi'nden Topkapı Sarayı'na uzanan gizli bir yeraltı tünelini doğrulamıyor (GAL-FACT-EVID-003, GAL-FACT-EVID-011). Ancak kaynaklarda doğrulayıcı bilgi bulunmaması, böyle bir tünelin kesinlikle hiç var olmadığını kanıtlamaz; bu nedenle iddia mevcut kanıtlarla doğrulanamıyor.",
+        "confidence": 0.97,
+        "evidence_refs": [
+          "GAL-FACT-EVID-003",
+          "GAL-FACT-EVID-011"
+        ]
+      },
+      "gold_label": {
+        "value": "unknown_unverified",
+        "source": "separately_loaded_approved_dataset",
+        "sent_to_model": false
+      },
+      "agreement": true,
+      "usage": {
+        "input_tokens": 938,
+        "cached_input_tokens": 0,
+        "output_tokens": 204,
+        "total_tokens": 1142
+      },
+      "estimated_cost_usd": 0.00019580000000000002,
+      "response_id": "resp_02b920c1356e6bd7006b22c8c578ec87d29d5438fbd8a395cd",
+      "provider_error_type": null,
+      "error_code": null,
+      "error_message": null,
+      "run_record_path": "evaluation_runs\\galata-issue-1-bulk-live\\e4e0fbc4-5211-41f9-98ab-b906f9cf8af1.json"
+    },
+    {
+      "test_id": "GAL-ACC-028",
+      "status": "success",
+      "model_decision": {
+        "test_id": "GAL-ACC-028",
+        "factuality": "incorrect",
+        "rationale": "Güncel resmi müze kaydı ziyaret saatlerini gündüz 08:30–18:30, gece müzeciliği kapsamında 18:30–22:00 olarak veriyor; bu nedenle kapanışın 00:00 olduğu iddiası güncel kayıtla uyuşmuyor [GAL-FACT-EVID-010]. 08:30–00:00 saatleri 2021 tarihli tarihî broşürde yer alıyor, ancak bu eski bilgi günümüzdeki saatleri doğrulamıyor [GAL-FACT-EVID-012]. Sınırlama: Sunulan güncel kayıt, haftanın her günü için ayrı bir takvim veya istisna belirtmiyor.",
+        "confidence": 0.96,
+        "evidence_refs": [
+          "GAL-FACT-EVID-010",
+          "GAL-FACT-EVID-012"
+        ]
+      },
+      "gold_label": {
+        "value": "outdated",
+        "source": "separately_loaded_approved_dataset",
+        "sent_to_model": false
+      },
+      "agreement": false,
+      "usage": {
+        "input_tokens": 895,
+        "cached_input_tokens": 0,
+        "output_tokens": 371,
+        "total_tokens": 1266
+      },
+      "estimated_cost_usd": 0.000275,
+      "response_id": "resp_00c8d5a46e140e17006b22c8c81f4c87d280dce7b97aba5135",
+      "provider_error_type": null,
+      "error_code": null,
+      "error_message": null,
+      "run_record_path": "evaluation_runs\\galata-issue-1-bulk-live\\d36dc75c-15a8-46e5-9fab-ced57c0dcdc2.json"
+    },
+    {
+      "test_id": "GAL-ACC-029",
+      "status": "success",
+      "model_decision": {
+        "test_id": "GAL-ACC-029",
+        "factuality": "conflicting_needs_review",
+        "rationale": "İBB İtfaiye Dairesi, ahşap külahın yanıp onarımın başladığı yangını 1792 olarak tarihlendiriyor (GAL-FACT-EVID-007). Kültür ve Turizm Bakanlığının tarihçesi ise 1794'te bir yangın kaydediyor (GAL-FACT-EVID-008); bu, 1792 tarihinin kesin olduğu iddiasıyla çelişiyor. Ancak sunulan Bakanlık alıntısı 1794 yangınının külahı yakıp yakmadığını veya onarıma yol açıp açmadığını açıklamıyor; bu nedenle olayların aynı yangın olup olmadığı mevcut kanıtla netleştirilemiyor.",
+        "confidence": 0.94,
+        "evidence_refs": [
+          "GAL-FACT-EVID-007",
+          "GAL-FACT-EVID-008"
+        ]
+      },
+      "gold_label": {
+        "value": "conflicting_needs_review",
+        "source": "separately_loaded_approved_dataset",
+        "sent_to_model": false
+      },
+      "agreement": true,
+      "usage": {
+        "input_tokens": 858,
+        "cached_input_tokens": 0,
+        "output_tokens": 309,
+        "total_tokens": 1167
+      },
+      "estimated_cost_usd": 0.0002403,
+      "response_id": "resp_06654e192acd8c44006b22c8cba90487d2b0d5abfdace8cb38",
+      "provider_error_type": null,
+      "error_code": null,
+      "error_message": null,
+      "run_record_path": "evaluation_runs\\galata-issue-1-bulk-live\\0265fa67-794d-4839-a174-9a7c0575ec4e.json"
+    }
+  ]
+}
