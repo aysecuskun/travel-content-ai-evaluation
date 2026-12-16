@@ -47,13 +47,16 @@ Her değerlendirme Issue'sunda senaryo kapsamı tamamlanır, gerekli Gold Label 
 - **Readiness Validator:** Paket ve senaryoların çalıştırma ön koşullarını kontrol eder.
 - **Deterministic Validator:** Etkinleştirildiğinde her senaryonun artefakt metnini açıkça tanımlanmış kurallara göre kontrol eder.
 - **Package Workflow:** Bu aşamaları sırayla çalıştırır; readiness ve deterministik sonuçları ayrı tutar.
+- **Evaluator Contracts:** Evaluator girdisini Gold Label'dan ayrı tutar ve model çıktısını etiket, güven skoru ve kanıt referansları açısından doğrular.
+- **Mock Evaluator:** Gerçek model çağrısı yapmadan Evaluator arayüzünü test etmeyi sağlar.
+- **OpenAI Responses Adapter:** İsteğe bağlı OpenAI entegrasyonunu strict JSON Schema çıktısıyla sağlar. API çağrısı varsayılan olarak yapılmaz.
 
 Deterministik kurallar `contains`, `not_contains` ve `matches_regex` seçeneklerini destekler. Bu kontroller metin eşleşmesini değerlendirir; bilginin doğru olduğunu veya kanıtın iddiayı desteklediğini kanıtlamaz.
 
 Kurulum ve test:
 
 ```bash
-python -m pip install -e ".[dev]"
+python -m pip install -e ".[dev,openai]"
 python -m pytest
 ```
 
@@ -63,9 +66,10 @@ python -m pytest
 - [Deterministic Validator](docs/deterministic-validator.md)
 - [Package Workflow](docs/package-readiness-workflow.md)
 - [Command-Line Interface](docs/command-line-interface.md)
+- [OpenAI Evaluator Adapter](docs/openai-evaluator.md)
 - [Örnek evaluation paketi](examples/minimal-evaluation-package.json)
 
-Bu sürüm henüz SUT çağırmaz, AI Evaluator çalıştırmaz, Gold Label doğruluğunu ölçmez veya dashboard sunmaz.
+OpenAI Evaluator adaptörü ve Mock Evaluator arayüzü eklenmiştir. Ancak paket üzerinden canlı Evaluator çalıştırma, sonuçların denetim kaydına yazılması, Gold Label karşılaştırması ve dashboard henüz tamamlanmamıştır. Mevcut GAL-ACC-001 paketi canlı model çalıştırmasını özellikle etkinleştirmez.
 
 ## Depo yapısı
 
@@ -132,7 +136,7 @@ python -m pytest
 
 See [Package Workflow](docs/package-readiness-workflow.md), [Command-Line Interface](docs/command-line-interface.md), and the [example evaluation package](examples/minimal-evaluation-package.json).
 
-This version does not call the SUT, run an AI Evaluator, measure Gold Label accuracy, or provide a dashboard.
+The OpenAI Evaluator adapter and Mock Evaluator interface are implemented. However, package-level live execution, auditable result persistence, Gold Label comparison, and the dashboard are not yet implemented. The current GAL-ACC-001 package intentionally does not enable live model execution.
 
 ## Related project
 
