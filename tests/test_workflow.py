@@ -277,3 +277,20 @@ def test_workflow_records_each_scenario_separately(tmp_path):
         "TEST-WORKFLOW-001",
         "TEST-WORKFLOW-002",
     }
+
+
+def test_workflow_evaluates_static_artifact_claim_when_evaluator_is_enabled(tmp_path):
+    package = _valid_package(evaluator_execution=False)
+    package["execution_plan"]["evaluator_execution"] = True
+    path = _write_package(tmp_path, package)
+
+    result = check_evaluation_package(
+        path,
+        evaluator=MockEvaluator(_successful_response()),
+        run_records_dir=tmp_path / "records",
+    )
+
+    assert result.ready is True
+    assert len(result.evaluation_reports) == 1
+    assert result.evaluation_reports[0].test_id == "TEST-WORKFLOW-001"
+    assert result.evaluation_reports[0].status == "success"
