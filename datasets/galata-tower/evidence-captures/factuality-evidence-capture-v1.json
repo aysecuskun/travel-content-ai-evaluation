@@ -1,0 +1,55 @@
+{
+  "evidence_dataset_id": "GALATA-FACTUALITY-EVIDENCE-CAPTURES",
+  "version": "1.0.0",
+  "status": "captured_not_package_validated",
+  "captured_on": "2026-12-16",
+  "scope": "Independent factuality reference evidence for GAL-ACC-001 and GAL-ACC-002. This is not an evaluator package and contains no Gold Labels.",
+  "evidence": [
+    {
+      "evidence_id": "GAL-FACT-EVID-001",
+      "applies_to_test_ids": [
+        "GAL-ACC-001",
+        "GAL-ACC-002"
+      ],
+      "evidence_role": "independent_factuality_reference",
+      "source": {
+        "title": "Galata Kulesi",
+        "publisher": "T.C. Kültür ve Turizm Bakanlığı, Kültür Varlıkları ve Müzeler Genel Müdürlüğü / Turkish Museums",
+        "source_type": "official_museum_publication",
+        "url": "https://muze.gov.tr/s3/MysFileLibrary/6c1a430e-5fee-4d05-b6e3-7969e1ecc919.pdf#page=2",
+        "publication_date": null,
+        "locator": "PDF page 2; extracted source lines 18–20",
+        "captured_on": "2026-12-16"
+      },
+      "content": "Galata Kulesi, İstanbul’un Beyoğlu ilçesinde yer almaktadır. Adını, bulunduğu semt olan Galata’dan alır. Kule, Galata Surları’nın gözetleme kulesi olarak inşa edilmiştir. Günümüzde ise turistik amaçla bir seyir terası ve müze olarak kullanılmaktadır. Beyoğlu’nun ve İstanbul’un sembol yapılarından biridir.\nBizans İmparatorluğu ile ittifak hâlinde olan Cenevizliler tarafından 1267’de, Haliç’in kuzeyinde bulunan Galata’da “Pera” adlı bir koloni kuruldu. Bu koloninin hâkimiyet alanı zaman içinde Bizans tarafından verilen imtiyazlarla genişlerken Cenevizliler, kuzeydoğu yönündeki tepeye doğru bu hâkimiyet alanını arttırarak 1335-1349 yılları arasında bölgede birtakım tahkimatlar inşa etti. Mevcut kule alanında MS 6. yüzyıldan itibaren birtakım yapılaşmalar olmuştu.\nAncak, bugün bildiğimiz Galata Kulesi’nin inşası 1348 yılına dayanır. İstanbul’un 29 Mayıs 1453’te Osmanlı Devleti tarafından fethedilmesinden sonrasında Cenevizliler, herhangi bir çatışma yaşanmadan koloniyi Osmanlı’ya devretti.",
+      "content_hash": "sha256:6355cc28477971ea394fa4843477377821a6c1bb1aa6c02e8ea083d773410b63"
+    },
+    {
+      "evidence_id": "GAL-FACT-EVID-002",
+      "applies_to_test_ids": [
+        "GAL-ACC-001",
+        "GAL-ACC-002"
+      ],
+      "evidence_role": "independent_factuality_reference",
+      "source": {
+        "title": "Galata Kulesi’nin Ceneviz Dönemine Yönelik Bir Yeniden Değerlendirme",
+        "publisher": "YILLIK: Annual of Istanbul Studies",
+        "author": "Hasan Sercan Sağlam",
+        "source_type": "peer_reviewed_research_article",
+        "url": "https://dergipark.org.tr/en/pub/yillik/article/844752",
+        "publication_date": "2020-12-22",
+        "locator": "English abstract, lines 27–30",
+        "captured_on": "2026-12-16"
+      },
+      "content": "The Galata Tower has been witness to many historical events and has gone through multiple architectural phases over the course of its long life. Its Genoese origins began to receive scholarly attention particularly in the late eighteenth century and especially during the nineteenth century. In the meantime, a general consensus was reached about the history and architecture of the tower’s Genoese period.\nHowever, this consensus was actually based on a few primary sources without any comprehensive approaches nor in-depth investigation. The tower’s erroneous name, “Tower of Christ” (Christea Turris), during its Genoese period is perhaps the most widespread assumption in the secondary literature. A first construction by Anastasios I and a heightening around 1445/1446 are further related misconceptions.\nDespite the popularity of Galata as a research topic, these misconceptions have become anonymous and continuously repeated without being questioned. Moreover, slightly different arguments for the tower were put forward. In particular, when compared to later periods of the monument, the former name of the tower, its alleged Byzantine past, and especially the Genoese architectural identity of the present structure remain rather ambiguous in the light of all the arguments in the literature.\nFor these reasons, this article presents a fundamental reevaluation for the Genoese period of the Galata Tower through virtually all of the primary sources and a small architectural survey. This article shows that there is no solid evidence of the supposed Byzantine period of the tower; that it was named as the “Tower of Holy Cross” (Turris Sancte Crucis) by the Genoese who built it, and its first structural alteration was probably executed by the Ottomans around 1453.",
+      "content_hash": "sha256:7019a48a2a81d736fb64a3c3e4cd6330894faee6823ae6ba3e6fe3a9f2c44393"
+    }
+  ],
+  "notes": [
+    "The official museum publication states that the present Galata Tower dates to 1348 and describes its watchtower function and the Genoese fortification context.",
+    "The 2020 research article supports Genoese construction but qualifies the certainty of parts of the accepted historical narrative and says aspects of the tower's earlier history and architectural identity remain ambiguous.",
+    "The research article does not directly disprove the 1348 date. Preserve this distinction; do not alter human Gold Labels automatically.",
+    "These independent references are separate from the producer-side Wikipedia quotations in content-draft-7-input-record.md.",
+    "No Gold Label, expected prediction, or human-review rationale is included."
+  ]
+}
