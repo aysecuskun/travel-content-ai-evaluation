@@ -182,3 +182,30 @@ def test_empty_dataset_is_rejected():
             predictions=[],
             dimensions=["factuality"],
         )
+
+
+def test_metrics_accept_nested_v2_gold_labels_and_flat_predictions():
+    gold_labels = [
+        {
+            "test_id": "GAL-ACC-001",
+            "evaluation_dimensions": {"factuality": "correct"},
+        },
+        {
+            "test_id": "GAL-ACC-002",
+            "evaluation_dimensions": {"factuality": "partially_correct"},
+        },
+    ]
+    predictions = [
+        {"test_id": "GAL-ACC-001", "factuality": "correct"},
+        {"test_id": "GAL-ACC-002", "factuality": "incorrect"},
+    ]
+
+    result = evaluate_predictions(
+        gold_labels=gold_labels,
+        predictions=predictions,
+        dimensions=["factuality"],
+    )
+
+    assert result["dataset_size"] == 2
+    assert result["dimensions"]["factuality"]["accuracy"] == 0.5
+    assert result["overall"]["exact_match_accuracy"] == 0.5
