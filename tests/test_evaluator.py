@@ -125,3 +125,46 @@ def test_mock_evaluator_is_not_claimed_as_a_real_model_evaluation():
     )
 
     assert "not a factual assessment" in result.rationale
+
+
+
+def factuality_only_scenario():
+    item = scenario()
+    item["evaluator_input"]["evaluation_dimensions"] = ["factuality"]
+    return item
+
+
+def test_factuality_only_output_is_valid_and_omits_unrequested_dimension():
+    evaluator_input = EvaluatorInput.from_scenario(factuality_only_scenario())
+    response = {
+        "test_id": evaluator_input.test_id,
+        "factuality": "correct",
+        "rationale": "Bağımsız kanıtlar iddiayı destekliyor.",
+        "confidence": 0.9,
+        "evidence_refs": ["EVID-MINISTRY-001"],
+    }
+
+    result = run_evaluator(MockEvaluator(response), evaluator_input)
+
+    assert result.factuality == "correct"
+    assert result.source_groundedness is None
+    assert "source_groundedness" not in result.to_dict()
+
+
+def test_factuality_only_output_rejects_unrequested_source_groundedness():
+    evaluator_input = EvaluatorInput.from_scenario(factuality_only_scenario())
+    response = {
+        **valid_response(),
+        "source_groundedness": "supported",
+    }
+
+    with pytest.raises(EvaluatorOutputError, match="unrequested dimension"):
+        run_evaluator(MockEvaluator(response), evaluator_input)
+
+
+def test_evaluator_input_rejects_unsupported_dimension():
+    item = scenario()
+    item["evaluator_input"]["evaluation_dimensions"] = ["factuality", "fluency"]
+
+    with pytest.raises(EvaluatorInputError, match="Unsupported evaluation dimensions"):
+        EvaluatorInput.from_scenario(item)
