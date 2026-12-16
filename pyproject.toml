@@ -13,7 +13,8 @@ license = { text = "License not yet selected" }
 dependencies = []
 
 [project.scripts]
-ai-eval-check = "ai_eval_automation.cli:main"\nai-eval-prepare-bulk = "ai_eval_automation.bulk_package:main"
+ai-eval-check = "ai_eval_automation.cli:main"
+ai-eval-prepare-bulk = "ai_eval_automation.bulk_package:main"
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0"]
