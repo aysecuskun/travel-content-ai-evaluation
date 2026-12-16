@@ -8,6 +8,14 @@ import json
 import os
 from typing import Any
 
+try:
+    from dotenv import load_dotenv
+except ImportError:  # Keep the base package importable without optional dependencies.
+    load_dotenv = None
+
+if load_dotenv is not None:
+    load_dotenv()
+
 from .evaluator import (
     EvaluatorInput,
     EvaluatorOutput,
@@ -137,6 +145,9 @@ class OpenAIResponsesEvaluator:
             client = OpenAI(api_key=resolved_api_key)
 
         self._client = client
+        self.provider = "openai"
+        self.last_usage: dict[str, Any] | None = None
+        self.last_response_id: str | None = None
 
     def evaluate(self, evaluator_input: EvaluatorInput) -> dict[str, Any]:
         dimensions = evaluator_input.evaluation_dimensions
@@ -166,6 +177,21 @@ class OpenAIResponsesEvaluator:
             raise EvaluatorProviderError(
                 f"OpenAI Responses API request failed: {type(exc).__name__}"
             ) from exc
+
+        self.last_response_id = getattr(response, "id", None)
+        usage = getattr(response, "usage", None)
+        if usage is not None:
+            def usage_value(name: str) -> Any:
+                if isinstance(usage, dict):
+                    return usage.get(name)
+                return getattr(usage, name, None)
+            self.last_usage = {
+                "input_tokens": usage_value("input_tokens"),
+                "output_tokens": usage_value("output_tokens"),
+                "total_tokens": usage_value("total_tokens"),
+            }
+        else:
+            self.last_usage = None
 
         output_text = getattr(response, "output_text", None)
         if not isinstance(output_text, str) or not output_text.strip():
