@@ -66,6 +66,7 @@ python -m pytest
 - [Deterministic Validator](docs/deterministic-validator.md)
 - [Package Workflow](docs/package-readiness-workflow.md)
 - [Command-Line Interface](docs/command-line-interface.md)
+- [Bulk Scenario Preparation](docs/bulk-scenario-preparation.md)
 - [OpenAI Evaluator Adapter](docs/openai-evaluator.md)
 - [Örnek evaluation paketi](examples/minimal-evaluation-package.json)
 
