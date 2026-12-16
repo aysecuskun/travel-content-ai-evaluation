@@ -113,16 +113,17 @@
     },
     {
       "test_id": "GAL-ACC-008",
-      "claim": "Yangınlar ve fırtınalar sonrasında çeşitli onarımlardan geçen yapı",
+      "claim": "Kule, yangınlar ve fırtınalar sonrasında çeşitli onarımlardan geçti.",
       "content_section": "story",
       "scenario_type": "static_artifact_claim",
       "execution_mode": "static_artifact_evaluation",
       "source_record": "test-cases/galata-tower/content-draft-7-story-gal-acc-002-010-scenarios.md",
-      "claim_completeness": "excerpt_from_original_sentence",
+      "claim_completeness": "atomized_from_original_sentence",
       "evaluator_input_status": "pending_evidence_mapping",
       "required_dimensions": [
         "factuality"
-      ]
+      ],
+      "note": "Atomik iddia, ContentDraft #7 story alanındaki 'Yangınlar ve fırtınalar sonrasında çeşitli onarımlardan geçen yapı...' cümlesinden türetilmiştir; bağımsız kanıt pasajları ve yangın/onarım kronolojisi ayrımı doğrulanmadan çalıştırılmamalıdır."
     },
     {
       "test_id": "GAL-ACC-009",
