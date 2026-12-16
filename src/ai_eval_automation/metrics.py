@@ -2,7 +2,6 @@
 """Calculate classification performance metrics against human Gold Labels."""
 from __future__ import annotations
 
-from collections import Counter
 from typing import Any
 
 
@@ -55,8 +54,18 @@ def _validate_records(
 
         indexed[test_id] = {}
 
+        nested_dimensions = record.get("evaluation_dimensions")
+        if nested_dimensions is not None and not isinstance(nested_dimensions, dict):
+            raise MetricsInputError(
+                f"{name} record {test_id} has invalid evaluation_dimensions."
+            )
+
         for dimension in dimensions:
-            label = record.get(dimension)
+            label = (
+                nested_dimensions.get(dimension)
+                if isinstance(nested_dimensions, dict)
+                else record.get(dimension)
+            )
 
             if not isinstance(label, str):
                 raise MetricsInputError(
