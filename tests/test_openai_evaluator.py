@@ -1,4 +1,5 @@
 import json
+from dataclasses import replace
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -171,3 +172,31 @@ def test_openai_evaluator_output_still_passes_contract_validation():
             model="test-model",
             client=fake_client(invalid),
         )
+
+
+
+def test_openai_evaluator_builds_factuality_only_schema_and_instructions():
+    base_input = evaluator_input()
+    factuality_input = replace(
+        base_input,
+        evaluation_dimensions=("factuality",),
+    )
+    response = {
+        "test_id": "GAL-ACC-001",
+        "factuality": "correct",
+        "rationale": "Bağımsız referanslar iddiayı destekliyor.",
+        "confidence": 0.91,
+        "evidence_refs": ["EVID-MINISTRY-001"],
+    }
+    client = fake_client(response)
+    evaluator = OpenAIResponsesEvaluator(model="test-model", client=client)
+
+    result = evaluator.evaluate(factuality_input)
+
+    schema = client.responses.kwargs["text"]["format"]["schema"]
+    instructions = client.responses.kwargs["instructions"]
+
+    assert result["factuality"] == "correct"
+    assert "factuality" in schema["properties"]
+    assert "source_groundedness" not in schema["properties"]
+    assert "source_groundedness" not in instructions
