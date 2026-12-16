@@ -16,6 +16,7 @@ ai-eval-check = "ai_eval_automation.cli:main"
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0"]
+openai = ["openai>=1.66.0"]
 
 [tool.setuptools]
 package-dir = {"" = "src"}
