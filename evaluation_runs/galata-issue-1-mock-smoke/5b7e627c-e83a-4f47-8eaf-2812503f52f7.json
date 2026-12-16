@@ -1,0 +1,44 @@
+{
+  "run_id": "5b7e627c-e83a-4f47-8eaf-2812503f52f7",
+  "test_id": "GAL-ACC-010",
+  "status": "success",
+  "provider": "mock",
+  "model": "synthetic-smoke-test",
+  "prompt_version": "factuality-evaluator-v1",
+  "started_at": "2026-12-16T14:23:31.911789+00:00",
+  "completed_at": "2026-12-16T14:23:31.911822+00:00",
+  "latency_ms": 0,
+  "input_snapshot": {
+    "test_id": "GAL-ACC-010",
+    "claim": "Kaynak, 2020’deki çalışmaların ardından müze ve sergi mekânı olarak düzenlendiğini belirtiyor.",
+    "evaluation_dimensions": [
+      "factuality"
+    ],
+    "evidence": [
+      {
+        "evidence_id": "GAL-FACT-EVID-008",
+        "evidence_role": "independent_factuality_reference",
+        "source_name": "Galata Kulesi | Tarihçe",
+        "source_publisher": "T.C. Kültür ve Turizm Bakanlığı",
+        "source_type": "official_government_history",
+        "source_url": "https://galatakulesi.gov.tr/tarihce",
+        "source_locator": "1348 inşası; 1794 ve 1831 yangınları; 1875 fırtınası; 1964–1967 ve 2020 restorasyonları",
+        "source_publication_date": null,
+        "captured_on": "2026-12-16",
+        "content": "Bakanlığın tarihçesi bugünkü kulenin temellerini 1348'e tarihler. 1794 yangınını, 1831 yangınını ve 1875 fırtınasını ayrı olaylar olarak anlatır. Strüktürel takviye ve onarımın 1964–1967 arasında yapıldığını, kulenin 2020'de yeniden restore edilerek müze işleviyle hizmet verdiğini belirtir.",
+        "content_hash": "sha256:56ec3eb89e230ad590369c22938371a9349dd0cbaad6844c6fdd6741273aac54"
+      }
+    ],
+    "scope_note": "Evaluate only the stated factuality claim using the supplied independent reference evidence."
+  },
+  "output": {
+    "test_id": "GAL-ACC-010",
+    "factuality": "unknown_unverified",
+    "rationale": "Synthetic smoke-test output. This is not an assessment of factual correctness and must not be compared with Gold Labels.",
+    "confidence": 0.0,
+    "evidence_refs": [
+      "GAL-FACT-EVID-008"
+    ]
+  },
+  "error": null
+}

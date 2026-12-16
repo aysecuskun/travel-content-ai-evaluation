@@ -16,7 +16,7 @@ dependencies = []
 ai-eval-check = "ai_eval_automation.cli:main"
 ai-eval-prepare-bulk = "ai_eval_automation.bulk_package:main"
 ai-eval-run-bulk-smoke = "ai_eval_automation.bulk_runner:main"
-ai-eval-run-pilot = "ai_eval_automation.pilot_runner:main"
+
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0"]
