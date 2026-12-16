@@ -26,32 +26,9 @@ Amaç yalnızca yapay zekâ çıktısı üretmek değil; bu çıktının hangi k
 - Ajan davranışlarını ve uçtan uca iş akışlarını doğrulamak.
 - AI Evaluator'ın kendi kararlarının doğruluğunu insan onaylı referanslarla ölçmek.
 
-## Değerlendirme alanları
-
-| Alan | Değerlendirilen konu |
-|---|---|
-| İçerik doğruluğu | İddiaların olgusal doğruluğu ve kapsamı |
-| Kaynak temellendirme | Kaynakların iddiaları doğrudan desteklemesi |
-| Halüsinasyon | Kanıtsız veya uydurulmuş bilgi üretimi |
-| Çıktı tutarlılığı | Tekrarlanan üretimlerdeki farklılıklar |
-| Çok dilli kalite | Farklı dillerde doğruluk ve anlatım kalitesi |
-| Talimat uyumluluğu | Sistem ve kullanıcı talimatlarına uyum |
-| Adversarial testler | Çelişkili, yanıltıcı ve uç girdilere dayanıklılık |
-| Ajan sistemi | Ajan yönlendirmesi, aşamalar ve insan inceleme kapıları |
-| Regresyon | Model/prompt değişikliklerinin kaliteye etkisi |
-| Maliyet ve performans | Token, API maliyeti ve gecikme |
-
 ## Değerlendirme yaklaşımı
 
-Projede birden fazla yöntem birlikte kullanılır:
-
-1. **Deterministik kontroller:** Şema, format, zorunlu alan ve önceden tanımlanmış kurallar.
-2. **Kanıta dayalı değerlendirme:** İddiaların bağımsız referanslar ve kaynaklarla karşılaştırılması.
-3. **LLM destekli değerlendirme:** Anlam ve bağlam gerektiren kararlar.
-4. **İnsan değerlendirmesi:** Belirsiz, çelişkili, öznel veya yüksek etkili kararların incelenmesi.
-5. **AI Evaluator değerlendirmesi:** Otomatik değerlendiricinin tahminlerinin insan onaylı Gold Label kayıtlarıyla karşılaştırılması.
-
-AI Evaluator'ın tahmini Gold Label yerine geçmez. Değerlendiricinin kendisi de ayrıca test edilir.
+Projede deterministik kontroller, kanıta dayalı inceleme, LLM destekli değerlendirme, insan değerlendirmesi ve AI Evaluator'ın bağımsız ölçümü birlikte kullanılacaktır. Deterministik kontroller önceden tanımlanmış kuralları uygular; tek başına olgusal doğruluk veya kaynak desteği kararı vermez.
 
 ## İki değerlendirme katmanı
 
@@ -62,22 +39,18 @@ SUT'nin başarılı çalışması, EUT'nin doğru karar verdiğini kanıtlamaz. 
 
 ## Test iş akışı
 
-Her değerlendirme Issue'sunda aşağıdaki sıra izlenir:
+Her değerlendirme Issue'sunda senaryo kapsamı tamamlanır, gerekli Gold Label kararları insan tarafından onaylanır, Ground Truth ve kanıtlar doğrulanır, testler yürütülüp kaydedilir. AI Evaluator ancak bu aşamalardan sonra çalıştırılır ve performansı ayrıca ölçülür.
 
-1. Tüm etiketler ve kapsam için test senaryoları tamamlanır.
-2. Senaryo kapsamı, tekrarlar ve eksikler gözden geçirilir.
-3. İnsan incelemesi gerektiren durumlar belirlenir.
-4. Gerekli Gold Label kararları insan tarafından onaylanır.
-5. Bağımsız Ground Truth ve referans kanıtlar doğrulanır.
-6. Testler yürütülür ve kayıt altına alınır.
-7. Issue kapsamındaki test seti tamamlandıktan sonra AI Evaluator çalıştırılır.
-8. Evaluator performansı ölçülür ve Issue raporu hazırlanır.
+## İlk çalışan otomasyon bileşenleri
 
-## İlk çalışan bileşen
+- **JSON Package Loader:** Evaluation paketini yükler ve kontrollü dosya/JSON hataları üretir.
+- **Readiness Validator:** Paket ve senaryoların çalıştırma ön koşullarını kontrol eder.
+- **Deterministic Validator:** Etkinleştirildiğinde her senaryonun artefakt metnini açıkça tanımlanmış kurallara göre kontrol eder.
+- **Package Workflow:** Bu aşamaları sırayla çalıştırır; readiness ve deterministik sonuçları ayrı tutar.
 
-Framework'ün ilk Python bileşeni Readiness Validator'dır. Değerlendirme paketinin çalıştırmaya hazır olup olmadığını; senaryo kimlikleri, artefakt/kanıt referansları, insan onayı, Gold Label izolasyonu ve runtime ayarları üzerinden kontrol eder.
+Deterministik kurallar `contains`, `not_contains` ve `matches_regex` seçeneklerini destekler. Bu kontroller metin eşleşmesini değerlendirir; bilginin doğru olduğunu veya kanıtın iddiayı desteklediğini kanıtlamaz.
 
-Geliştirme kurulumu ve test komutları:
+Kurulum ve test:
 
 ```bash
 python -m pip install -e ".[dev]"
@@ -88,11 +61,11 @@ python -m pytest
 - [Proje klasör yapısı](docs/project-structure.md)
 - [Readiness Validator](docs/readiness-validator.md)
 - [Deterministic Validator](docs/deterministic-validator.md)
-- [Deterministic Validator](docs/deterministic-validator.md)
-- [Orchestrator durum makinesi ve veri sözleşmeleri](docs/orchestrator-state-machine-and-data-contracts.md)
+- [Package Workflow](docs/package-readiness-workflow.md)
+- [Command-Line Interface](docs/command-line-interface.md)
 - [Örnek evaluation paketi](examples/minimal-evaluation-package.json)
 
-Bu ilk sürüm henüz Evaluator çalıştırmaz, Gold Label doğruluğunu değerlendirmez veya dashboard sunmaz. Yalnızca çalıştırma öncesi readiness kontrollerini yapar.
+Bu sürüm henüz SUT çağırmaz, AI Evaluator çalıştırmaz, Gold Label doğruluğunu ölçmez veya dashboard sunmaz.
 
 ## Depo yapısı
 
@@ -130,61 +103,36 @@ Lisans seçimi henüz kesinleştirilmemiştir.
 
 ## About the project
 
-Travel Content AI Evaluation is an independent project for evaluating the factual accuracy, reliability, consistency, and operational behavior of AI applications, LLM-based systems, and agent workflows.
+Travel Content AI Evaluation is an independent framework for evaluating the factual accuracy, reliability, consistency, and operational behavior of AI applications, LLM-based systems, and agent workflows.
 
-The goal is not merely to generate AI output. It is to assess, in a measurable and reproducible way, what evidence supports that output, how uncertainty is handled, whether instructions are followed, and whether the overall system behaves as expected.
+It combines deterministic checks, evidence-based review, LLM-assisted evaluation, human review, and independent measurement of the AI Evaluator. Deterministic checks enforce explicit rules; they do not establish factual accuracy or evidence support.
 
-## Objectives
+## Evaluation layers
 
-- Evaluate the factual accuracy and scope of generated claims.
-- Identify unsupported claims and potential hallucinations.
-- Check whether cited sources actually support the claims.
-- Measure consistency across repeated outputs.
-- Test prompt and instruction compliance.
-- Evaluate multilingual content quality.
-- Design adversarial and edge-case scenarios.
-- Detect regressions caused by model or prompt changes.
-- Track token usage, API cost, and latency.
-- Validate agent behavior and end-to-end workflows.
-- Measure the AI Evaluator itself against human-approved reference labels.
-
-## Evaluation areas
-
-| Area | What is evaluated |
-|---|---|
-| Factuality | Factual accuracy and scope of claims |
-| Source grounding | Whether sources directly support claims |
-| Hallucination | Unsupported or fabricated information |
-| Output consistency | Differences across repeated generations |
-| Multilingual quality | Accuracy and language quality across languages |
-| Instruction compliance | Adherence to system and user instructions |
-| Adversarial testing | Robustness to misleading, conflicting, and edge-case inputs |
-| Agent system | Agent routing, workflow stages, and human-review gates |
-| Regression | Quality impact of model and prompt changes |
-| Cost and performance | Token usage, API cost, and latency |
-
-## Evaluation approach
-
-The project combines deterministic checks, evidence-based review, LLM-assisted evaluation, human review, and independent evaluation of the AI Evaluator. An evaluator prediction never replaces a human-approved Gold Label.
-
-## Two evaluation layers
-
-- **System Under Test (SUT):** The AI application being tested, including its research, content, image, copyright, quality, and orchestration behavior.
+- **System Under Test (SUT):** The AI application being tested, including research, content, image, copyright, quality, and orchestration behavior.
 - **Evaluator Under Test (EUT):** The automated evaluator assessing the SUT. Its predictions are measured against human-approved reference decisions.
 
 Successful SUT execution does not prove that the EUT is accurate. These outcomes are reported separately.
 
-## Evaluation workflow
+## Current automation components
 
-For each evaluation issue, the project completes scenario coverage across labels, reviews coverage gaps, obtains required human Gold Label approvals, validates independent ground truth, executes and records the tests, and only then runs the AI Evaluator. Evaluator performance is measured and reported at the end of the issue.
+- **JSON Package Loader** loads evaluation packages and reports controlled file/JSON errors.
+- **Readiness Validator** checks package and scenario prerequisites.
+- **Deterministic Validator** applies explicit text rules to each scenario when enabled.
+- **Package Workflow** runs these stages in order and keeps readiness and deterministic outcomes separate.
 
-## Repository structure
+Supported deterministic rules are `contains`, `not_contains`, and `matches_regex`. A passing text check does not prove that a claim is true or supported by evidence.
 
-- **datasets/** — Evaluation inputs and reference records.
-- **test-cases/** — Test scenarios and execution records.
-- **audits/** — Human reviews and audit reports.
-- **templates/** — Standard record templates.
-- **EVALUATION_STANDARD.md** — Core definitions, decision rules, and metrics.
+Install and test:
+
+```bash
+python -m pip install -e ".[dev]"
+python -m pytest
+```
+
+See [Package Workflow](docs/package-readiness-workflow.md), [Command-Line Interface](docs/command-line-interface.md), and the [example evaluation package](examples/minimal-evaluation-package.json).
+
+This version does not call the SUT, run an AI Evaluator, measure Gold Label accuracy, or provide a dashboard.
 
 ## Related project
 
@@ -192,7 +140,7 @@ For each evaluation issue, the project completes scenario coverage across labels
 
 ## Project status
 
-The project is under active development. The first pilot focuses on Galata Tower / ContentDraft #7. Issue #1 is still in progress; scenario design, reference validation, technical execution, and AI Evaluator measurement are tracked as separate stages.
+The project is under active development. The first pilot focuses on Galata Tower / ContentDraft #7. Issue #1 remains in progress; scenario design, reference validation, technical execution, and AI Evaluator measurement are tracked as separate stages.
 
 ## Principles
 
