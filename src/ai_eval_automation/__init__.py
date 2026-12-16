@@ -14,6 +14,12 @@ from .evaluator import (
     run_evaluator,
     validate_evaluator_output,
 )
+from .openai_evaluator import (
+    EvaluatorProviderConfigurationError,
+    EvaluatorProviderError,
+    OpenAIResponsesEvaluator,
+    run_openai_evaluation,
+)
 from .package_loader import PackageLoadError, load_evaluation_package
 from .readiness import ReadinessIssue, ReadinessReport, validate_evaluation_package
 from .workflow import PackageWorkflowResult, check_evaluation_package
@@ -25,7 +31,10 @@ __all__ = [
     "EvaluatorInputError",
     "EvaluatorOutput",
     "EvaluatorOutputError",
+    "EvaluatorProviderConfigurationError",
+    "EvaluatorProviderError",
     "MockEvaluator",
+    "OpenAIResponsesEvaluator",
     "PackageLoadError",
     "PackageWorkflowResult",
     "ReadinessIssue",
@@ -33,6 +42,7 @@ __all__ = [
     "check_evaluation_package",
     "load_evaluation_package",
     "run_evaluator",
+    "run_openai_evaluation",
     "validate_deterministic_checks",
     "validate_evaluation_package",
     "validate_evaluator_output",
