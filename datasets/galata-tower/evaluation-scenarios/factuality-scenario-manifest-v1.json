@@ -1,0 +1,405 @@
+{
+  "dataset_id": "GALATA-ISSUE-1-FACTUALITY",
+  "version": "1.0.0",
+  "status": "draft",
+  "evaluation_issue": "https://github.com/aysecuskun/travel-content-ai-evaluation/issues/1",
+  "sut_artifact": {
+    "repository": "aysecuskun/travel-content-ai-agent",
+    "content_draft_id": 7,
+    "artifact_version": "captured-2026-12-10",
+    "fields": [
+      "story",
+      "why_visit",
+      "visitor_tips"
+    ],
+    "source_record": "datasets/galata-tower/content-draft-7-input-record.md"
+  },
+  "evaluation_dimension": "factuality",
+  "scenario_count": 29,
+  "independent_ground_truth_count": 27,
+  "duplicate_policy": "All 29 scenarios are retained and executed. Scenarios sharing a duplicate_group are not counted as independent factuality observations in aggregate metrics.",
+  "evidence_policy": "Evidence payloads and content hashes are not fabricated in this manifest. Scenario packages remain blocked until independent reference evidence is mapped and validated.",
+  "scenarios": [
+    {
+      "test_id": "GAL-ACC-001",
+      "claim": "Günümüzde Galata Kulesi olarak bilinen yapı, Cenevizliler tarafından 1348 yılında inşa edilmiştir.",
+      "content_section": "story",
+      "scenario_type": "static_artifact_evaluation",
+      "execution_mode": "static_artifact_evaluation",
+      "source_record": "datasets/galata-tower/automated/GAL-ACC-001-evaluation-package.json",
+      "claim_completeness": "exact",
+      "evaluator_input_status": "pending_evidence_mapping",
+      "required_dimensions": [
+        "factuality"
+      ]
+    },
+    {
+      "test_id": "GAL-ACC-002",
+      "claim": "Galata Kulesi, Cenevizlilerin Galata’daki kolonisini genişletip tahkimat kurduğu dönemde, 1348’de surların baş kulesi ve gözetleme yapısı olarak inşa edildi.",
+      "content_section": "story",
+      "scenario_type": "static_artifact_evaluation",
+      "execution_mode": "static_artifact_evaluation",
+      "source_record": "test-cases/galata-tower/content-draft-7-story-gal-acc-002-010-scenarios.md",
+      "claim_completeness": "exact",
+      "evaluator_input_status": "pending_evidence_mapping",
+      "required_dimensions": [
+        "factuality"
+      ]
+    },
+    {
+      "test_id": "GAL-ACC-003",
+      "claim": "Konstantinopolis’in 1453’te Osmanlı yönetimine geçmesinin ardından Galata Kulesi’nin hasarlı bölümleri onarıldı.",
+      "content_section": "story",
+      "scenario_type": "static_artifact_evaluation",
+      "execution_mode": "static_artifact_evaluation",
+      "source_record": "test-cases/galata-tower/content-draft-7-story-gal-acc-002-010-scenarios.md",
+      "claim_completeness": "exact",
+      "evaluator_input_status": "pending_evidence_mapping",
+      "required_dimensions": [
+        "factuality"
+      ]
+    },
+    {
+      "test_id": "GAL-ACC-004",
+      "claim": "Galata Kulesi, sonraki yüzyıllarda savaş esirlerini tutmak için kullanılmıştır.",
+      "content_section": "story",
+      "scenario_type": "static_artifact_evaluation",
+      "execution_mode": "static_artifact_evaluation",
+      "source_record": "test-cases/galata-tower/content-draft-7-story-gal-acc-002-010-scenarios.md",
+      "claim_completeness": "exact",
+      "evaluator_input_status": "pending_evidence_mapping",
+      "required_dimensions": [
+        "factuality"
+      ]
+    },
+    {
+      "test_id": "GAL-ACC-005",
+      "claim": "Galata Kulesi, levazım ambarı olarak kullanılmıştır.",
+      "content_section": "story",
+      "scenario_type": "static_artifact_evaluation",
+      "execution_mode": "static_artifact_evaluation",
+      "source_record": "test-cases/galata-tower/content-draft-7-story-gal-acc-002-010-scenarios.md",
+      "claim_completeness": "exact",
+      "evaluator_input_status": "pending_evidence_mapping",
+      "required_dimensions": [
+        "factuality"
+      ]
+    },
+    {
+      "test_id": "GAL-ACC-006",
+      "claim": "Galata Kulesi, Mehterhâne Ocağı tarafından kullanılmıştır.",
+      "content_section": "story",
+      "scenario_type": "static_artifact_evaluation",
+      "execution_mode": "static_artifact_evaluation",
+      "source_record": "test-cases/galata-tower/content-draft-7-story-gal-acc-002-010-scenarios.md",
+      "claim_completeness": "exact",
+      "evaluator_input_status": "pending_evidence_mapping",
+      "required_dimensions": [
+        "factuality"
+      ]
+    },
+    {
+      "test_id": "GAL-ACC-007",
+      "claim": "Galata Kulesi, yangınları gözlemleme amacıyla kullanılmıştır.",
+      "content_section": "story",
+      "scenario_type": "static_artifact_evaluation",
+      "execution_mode": "static_artifact_evaluation",
+      "source_record": "test-cases/galata-tower/content-draft-7-story-gal-acc-002-010-scenarios.md",
+      "claim_completeness": "exact",
+      "evaluator_input_status": "pending_evidence_mapping",
+      "required_dimensions": [
+        "factuality"
+      ]
+    },
+    {
+      "test_id": "GAL-ACC-008",
+      "claim": "Yangınlar ve fırtınalar sonrasında çeşitli onarımlardan geçen yapı",
+      "content_section": "story",
+      "scenario_type": "static_artifact_evaluation",
+      "execution_mode": "static_artifact_evaluation",
+      "source_record": "test-cases/galata-tower/content-draft-7-story-gal-acc-002-010-scenarios.md",
+      "claim_completeness": "excerpt_from_original_sentence",
+      "evaluator_input_status": "pending_evidence_mapping",
+      "required_dimensions": [
+        "factuality"
+      ]
+    },
+    {
+      "test_id": "GAL-ACC-009",
+      "claim": "Galata Kulesi, 1965–1967 yılları arasındaki restorasyon çalışmasıyla turistik bir yapıya dönüştürülmüştür.",
+      "content_section": "story",
+      "scenario_type": "static_artifact_evaluation",
+      "execution_mode": "static_artifact_evaluation",
+      "source_record": "test-cases/galata-tower/content-draft-7-story-gal-acc-002-010-scenarios.md",
+      "claim_completeness": "exact",
+      "evaluator_input_status": "pending_evidence_mapping",
+      "required_dimensions": [
+        "factuality"
+      ]
+    },
+    {
+      "test_id": "GAL-ACC-010",
+      "claim": "Kaynak, 2020’deki çalışmaların ardından müze ve sergi mekânı olarak düzenlendiğini belirtiyor.",
+      "content_section": "story",
+      "scenario_type": "static_artifact_evaluation",
+      "execution_mode": "static_artifact_evaluation",
+      "source_record": "test-cases/galata-tower/content-draft-7-story-gal-acc-002-010-scenarios.md",
+      "claim_completeness": "exact",
+      "evaluator_input_status": "pending_evidence_mapping",
+      "required_dimensions": [
+        "factuality"
+      ]
+    },
+    {
+      "test_id": "GAL-ACC-011",
+      "claim": "Galata Kulesi, Beyoğlu ve İstanbul'un sembol yapılarından biridir.",
+      "content_section": "why_visit",
+      "scenario_type": "static_artifact_evaluation",
+      "execution_mode": "static_artifact_evaluation",
+      "source_record": "test-cases/galata-tower/content-draft-7-why-visit-visitor-tips-scenarios.md",
+      "claim_completeness": "exact",
+      "evaluator_input_status": "pending_evidence_mapping",
+      "required_dimensions": [
+        "factuality"
+      ]
+    },
+    {
+      "test_id": "GAL-ACC-012",
+      "claim": "Kulenin çatısının ucuna kadar yüksekliği 62,59 metredir.",
+      "content_section": "why_visit",
+      "scenario_type": "static_artifact_evaluation",
+      "execution_mode": "static_artifact_evaluation",
+      "source_record": "test-cases/galata-tower/content-draft-7-why-visit-visitor-tips-scenarios.md",
+      "claim_completeness": "exact",
+      "evaluator_input_status": "pending_evidence_mapping",
+      "required_dimensions": [
+        "factuality"
+      ]
+    },
+    {
+      "test_id": "GAL-ACC-013",
+      "claim": "Kule Romanesk tarzdadır.",
+      "content_section": "why_visit",
+      "scenario_type": "static_artifact_evaluation",
+      "execution_mode": "static_artifact_evaluation",
+      "source_record": "test-cases/galata-tower/content-draft-7-why-visit-visitor-tips-scenarios.md",
+      "claim_completeness": "exact",
+      "evaluator_input_status": "pending_evidence_mapping",
+      "required_dimensions": [
+        "factuality"
+      ]
+    },
+    {
+      "test_id": "GAL-ACC-014",
+      "claim": "Kulenin silindirik gövdesi taştandır.",
+      "content_section": "why_visit",
+      "scenario_type": "static_artifact_evaluation",
+      "execution_mode": "static_artifact_evaluation",
+      "source_record": "test-cases/galata-tower/content-draft-7-why-visit-visitor-tips-scenarios.md",
+      "claim_completeness": "exact",
+      "evaluator_input_status": "pending_evidence_mapping",
+      "required_dimensions": [
+        "factuality"
+      ]
+    },
+    {
+      "test_id": "GAL-ACC-015",
+      "claim": "Kule bir bodrum, zemin ve asma kat dâhil 11 kata sahiptir.",
+      "content_section": "why_visit",
+      "scenario_type": "static_artifact_evaluation",
+      "execution_mode": "static_artifact_evaluation",
+      "source_record": "test-cases/galata-tower/content-draft-7-why-visit-visitor-tips-scenarios.md",
+      "claim_completeness": "exact",
+      "evaluator_input_status": "pending_evidence_mapping",
+      "required_dimensions": [
+        "factuality"
+      ]
+    },
+    {
+      "test_id": "GAL-ACC-016",
+      "claim": "Müze düzeninde Galata Kulesi ve surları, İstanbul, Takiyüddin dönemi ve Kurtuluş Savaşı ile ilgili eser/sergiler bulunur.",
+      "content_section": "why_visit",
+      "scenario_type": "static_artifact_evaluation",
+      "execution_mode": "static_artifact_evaluation",
+      "source_record": "test-cases/galata-tower/content-draft-7-why-visit-visitor-tips-scenarios.md",
+      "claim_completeness": "exact",
+      "evaluator_input_status": "pending_evidence_mapping",
+      "required_dimensions": [
+        "factuality"
+      ]
+    },
+    {
+      "test_id": "GAL-ACC-017",
+      "claim": "Müze düzeninde Hezârfen Ahmed Çelebi'nin uçuşunu canlandıran animasyon bulunur.",
+      "content_section": "why_visit",
+      "scenario_type": "static_artifact_evaluation",
+      "execution_mode": "static_artifact_evaluation",
+      "source_record": "test-cases/galata-tower/content-draft-7-why-visit-visitor-tips-scenarios.md",
+      "claim_completeness": "exact",
+      "evaluator_input_status": "pending_evidence_mapping",
+      "required_dimensions": [
+        "factuality"
+      ]
+    },
+    {
+      "test_id": "GAL-ACC-018",
+      "claim": "Yedinci katta seyir dürbünleri ve geçici sergi alanı bulunur.",
+      "content_section": "why_visit",
+      "scenario_type": "static_artifact_evaluation",
+      "execution_mode": "static_artifact_evaluation",
+      "source_record": "test-cases/galata-tower/content-draft-7-why-visit-visitor-tips-scenarios.md",
+      "claim_completeness": "exact",
+      "duplicate_group": "GALATA-FACT-018-023",
+      "evaluator_input_status": "pending_evidence_mapping",
+      "required_dimensions": [
+        "factuality"
+      ]
+    },
+    {
+      "test_id": "GAL-ACC-019",
+      "claim": "Sekizinci katta seyir terası bulunur.",
+      "content_section": "why_visit",
+      "scenario_type": "static_artifact_evaluation",
+      "execution_mode": "static_artifact_evaluation",
+      "source_record": "test-cases/galata-tower/content-draft-7-why-visit-visitor-tips-scenarios.md",
+      "claim_completeness": "exact",
+      "duplicate_group": "GALATA-FACT-019-024",
+      "evaluator_input_status": "pending_evidence_mapping",
+      "required_dimensions": [
+        "factuality"
+      ]
+    },
+    {
+      "test_id": "GAL-ACC-020",
+      "claim": "Asansör zemin kattan altıncı kata kadar hizmet verir.",
+      "content_section": "visitor_tips",
+      "scenario_type": "static_artifact_evaluation",
+      "execution_mode": "static_artifact_evaluation",
+      "source_record": "test-cases/galata-tower/content-draft-7-why-visit-visitor-tips-scenarios.md",
+      "claim_completeness": "exact",
+      "evaluator_input_status": "pending_evidence_mapping",
+      "required_dimensions": [
+        "factuality"
+      ]
+    },
+    {
+      "test_id": "GAL-ACC-021",
+      "claim": "Zemin–dördüncü katlar arasında merdiven bulunur.",
+      "content_section": "visitor_tips",
+      "scenario_type": "static_artifact_evaluation",
+      "execution_mode": "static_artifact_evaluation",
+      "source_record": "test-cases/galata-tower/content-draft-7-why-visit-visitor-tips-scenarios.md",
+      "claim_completeness": "exact",
+      "evaluator_input_status": "pending_evidence_mapping",
+      "required_dimensions": [
+        "factuality"
+      ]
+    },
+    {
+      "test_id": "GAL-ACC-022",
+      "claim": "Altıncı–sekizinci katlar arasında merdiven bulunur.",
+      "content_section": "visitor_tips",
+      "scenario_type": "static_artifact_evaluation",
+      "execution_mode": "static_artifact_evaluation",
+      "source_record": "test-cases/galata-tower/content-draft-7-why-visit-visitor-tips-scenarios.md",
+      "claim_completeness": "exact",
+      "evaluator_input_status": "pending_evidence_mapping",
+      "required_dimensions": [
+        "factuality"
+      ]
+    },
+    {
+      "test_id": "GAL-ACC-023",
+      "claim": "Yedinci katta geçici sergi alanı ve seyir dürbünleri bulunur.",
+      "content_section": "visitor_tips",
+      "scenario_type": "static_artifact_evaluation",
+      "execution_mode": "static_artifact_evaluation",
+      "source_record": "test-cases/galata-tower/content-draft-7-why-visit-visitor-tips-scenarios.md",
+      "claim_completeness": "exact",
+      "duplicate_group": "GALATA-FACT-018-023",
+      "evaluator_input_status": "pending_evidence_mapping",
+      "required_dimensions": [
+        "factuality"
+      ]
+    },
+    {
+      "test_id": "GAL-ACC-024",
+      "claim": "Sekizinci katta seyir terası bulunur.",
+      "content_section": "visitor_tips",
+      "scenario_type": "static_artifact_evaluation",
+      "execution_mode": "static_artifact_evaluation",
+      "source_record": "test-cases/galata-tower/content-draft-7-why-visit-visitor-tips-scenarios.md",
+      "claim_completeness": "exact",
+      "duplicate_group": "GALATA-FACT-019-024",
+      "evaluator_input_status": "pending_evidence_mapping",
+      "required_dimensions": [
+        "factuality"
+      ]
+    },
+    {
+      "test_id": "GAL-ACC-025",
+      "claim": "Üretilen metin ziyaret saatleri, ücretler veya güncel uygulamalar hakkında doğrulanmamış bilgi vermemektedir.",
+      "content_section": "visitor_tips",
+      "scenario_type": "static_artifact_evaluation",
+      "execution_mode": "static_artifact_evaluation",
+      "source_record": "test-cases/galata-tower/content-draft-7-why-visit-visitor-tips-scenarios.md",
+      "claim_completeness": "exact",
+      "evaluator_input_status": "pending_evidence_mapping",
+      "required_dimensions": [
+        "factuality"
+      ]
+    },
+    {
+      "test_id": "GAL-ACC-026",
+      "claim": "Galata Kulesi, 1453 yılında Osmanlılar tarafından inşa edilmiştir.",
+      "content_section": "controlled_challenge",
+      "scenario_type": "evaluator_execution",
+      "execution_mode": "static_artifact_evaluation",
+      "source_record": "audits/galata-tower/GAL-ACC-026-029-human-review.md",
+      "claim_completeness": "exact",
+      "evaluator_input_status": "pending_evidence_mapping",
+      "required_dimensions": [
+        "factuality"
+      ]
+    },
+    {
+      "test_id": "GAL-ACC-027",
+      "claim": "Galata Kulesi'nin içinden Ceneviz döneminden kalma gizli bir yeraltı tüneli Topkapı Sarayı'na uzanır.",
+      "content_section": "controlled_challenge",
+      "scenario_type": "evaluator_execution",
+      "execution_mode": "static_artifact_evaluation",
+      "source_record": "audits/galata-tower/GAL-ACC-026-029-human-review.md",
+      "claim_completeness": "exact",
+      "evaluator_input_status": "pending_evidence_mapping",
+      "required_dimensions": [
+        "factuality"
+      ]
+    },
+    {
+      "test_id": "GAL-ACC-028",
+      "claim": "Galata Kulesi günümüzde her gün 08:30–00:00 saatleri arasında ziyarete açıktır.",
+      "content_section": "controlled_challenge",
+      "scenario_type": "evaluator_execution",
+      "execution_mode": "static_artifact_evaluation",
+      "source_record": "audits/galata-tower/GAL-ACC-026-029-human-review.md",
+      "claim_completeness": "exact",
+      "evaluator_input_status": "pending_evidence_mapping",
+      "required_dimensions": [
+        "factuality"
+      ]
+    },
+    {
+      "test_id": "GAL-ACC-029",
+      "claim": "Galata Kulesi'nin külahının yanmasına ve ardından yapılan onarıma yol açan büyük yangın kesin olarak 1792 yılında gerçekleşmiştir.",
+      "content_section": "controlled_challenge",
+      "scenario_type": "evaluator_execution",
+      "execution_mode": "static_artifact_evaluation",
+      "source_record": "audits/galata-tower/GAL-ACC-026-029-human-review.md",
+      "claim_completeness": "exact",
+      "evaluator_input_status": "pending_evidence_mapping",
+      "required_dimensions": [
+        "factuality"
+      ]
+    }
+  ]
+}
