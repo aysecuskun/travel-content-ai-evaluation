@@ -22,7 +22,8 @@ from .workflow import check_evaluation_package
 
 
 MODEL_RATES_USD_PER_MILLION = {
-    "gpt-6-luna": {"input": 0.10, "output": 0.50},
+    "gpt-6.2-sol": {"input": 2.00, "cached_input": 0.10, "output": 10.00},
+    "gpt-6-luna": {"input": 0.10, "cached_input": 0.01, "output": 0.50},
 }
 
 
@@ -63,6 +64,13 @@ def run_single_pilot(
     single_package["scenarios"] = scenarios
 
     evaluator = OpenAIResponsesEvaluator()
+    rates = MODEL_RATES_USD_PER_MILLION.get(evaluator.model or "")
+    if rates is None:
+        raise ValueError(
+            f"No verified pricing configuration for model {evaluator.model!r}; "
+            "stopping before any API request."
+        )
+
     with tempfile.TemporaryDirectory(prefix="ai-eval-single-pilot-") as temp_dir:
         temp_package = Path(temp_dir) / "single-scenario-package.json"
         temp_package.write_text(
@@ -91,11 +99,16 @@ def run_single_pilot(
 
     predicted_label = evaluation.output.factuality
     usage = evaluator.last_usage
-    rates = MODEL_RATES_USD_PER_MILLION.get(evaluator.model or "")
     estimated_cost = None
-    if usage and rates and isinstance(usage.get("input_tokens"), int) and isinstance(usage.get("output_tokens"), int):
+    if usage and isinstance(usage.get("input_tokens"), int) and isinstance(usage.get("output_tokens"), int):
+        cached_input_tokens = usage.get("cached_input_tokens", 0)
+        if not isinstance(cached_input_tokens, int):
+            cached_input_tokens = 0
+        cached_input_tokens = min(cached_input_tokens, usage["input_tokens"])
+        uncached_input_tokens = usage["input_tokens"] - cached_input_tokens
         estimated_cost = (
-            usage["input_tokens"] * rates["input"]
+            uncached_input_tokens * rates["input"]
+            + cached_input_tokens * rates["cached_input"]
             + usage["output_tokens"] * rates["output"]
         ) / 1_000_000
 
