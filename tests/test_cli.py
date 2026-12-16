@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 
 from ai_eval_automation.cli import main
 
@@ -35,7 +36,6 @@ def test_cli_returns_zero_for_ready_package(tmp_path, capsys):
         encoding="utf-8",
     )
 
-    # Hashes are deliberately corrected from the exact fixture content below.
     import hashlib
     package = json.loads(package_path.read_text(encoding="utf-8"))
     package["scenarios"][0]["artifact_hash"] = "sha256:" + hashlib.sha256(
@@ -47,8 +47,7 @@ def test_cli_returns_zero_for_ready_package(tmp_path, capsys):
     package_path.write_text(json.dumps(package), encoding="utf-8")
 
     assert main([str(package_path)]) == 0
-    output = capsys.readouterr().out
-    assert "PACKAGE READY" in output
+    assert "PACKAGE READY" in capsys.readouterr().out
 
 
 def test_cli_returns_one_for_readiness_blocked_package(tmp_path, capsys):
@@ -68,3 +67,32 @@ def test_cli_supports_json_output_for_load_error(tmp_path, capsys):
     assert main([str(tmp_path / "missing.json"), "--json"]) == 2
     output = json.loads(capsys.readouterr().out)
     assert output["load_error"]["code"] == "PACKAGE_FILE_NOT_FOUND"
+
+
+def _example_package(tmp_path):
+    source = Path(__file__).resolve().parents[1] / "examples" / "minimal-evaluation-package.json"
+    package = json.loads(source.read_text(encoding="utf-8"))
+    path = tmp_path / "example.json"
+    path.write_text(json.dumps(package), encoding="utf-8")
+    return path
+
+
+def test_cli_reports_enabled_deterministic_validation(tmp_path, capsys):
+    package_path = _example_package(tmp_path)
+
+    assert main([str(package_path)]) == 0
+    output = capsys.readouterr().out
+    assert "PACKAGE READY" in output
+    assert "DETERMINISTIC VALIDATION PASSED [TEST-001]" in output
+
+
+def test_cli_returns_one_when_deterministic_validation_fails(tmp_path, capsys):
+    package_path = _example_package(tmp_path)
+    package = json.loads(package_path.read_text(encoding="utf-8"))
+    package["scenarios"][0]["deterministic_checks"][0]["value"] = "Not in artifact"
+    package_path.write_text(json.dumps(package), encoding="utf-8")
+
+    assert main([str(package_path)]) == 1
+    output = capsys.readouterr().out
+    assert "PACKAGE READY" in output
+    assert "DETERMINISTIC VALIDATION FAILED [TEST-001]" in output
