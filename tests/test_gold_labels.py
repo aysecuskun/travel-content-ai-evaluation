@@ -132,3 +132,70 @@ def test_rejects_empty_labels_dataset(tmp_path, valid_dataset):
 
     with pytest.raises(GoldLabelError):
         load_gold_label_dataset(path)
+
+
+def test_loads_factuality_only_v2_without_reference_evidence(tmp_path):
+    dataset = {
+        "gold_label_dataset_id": "GALATA-GOLD-LABELS-FACTUALITY",
+        "version": "2.0.0",
+        "description": "Factuality-only labels.",
+        "status": "approved",
+        "evaluation_dimension": "factuality",
+        "labels": [{
+            "test_id": "GAL-ACC-001",
+            "evaluation_dimensions": {"factuality": "correct"},
+            "review": {
+                "review_status": "approved",
+                "reviewer_role": "human_reviewer",
+                "reviewer_id": "reviewer-1",
+                "reviewed_at": "2026-12-15",
+                "approval_record": "audits/review.md",
+            },
+        }],
+    }
+    result = load_gold_label_dataset(write_dataset(tmp_path, dataset))
+
+    assert result["evaluation_dimension"] == "factuality"
+    assert result["labels"][0]["evaluation_dimensions"]["factuality"] == "correct"
+
+
+def test_v2_rejects_unrequested_dimension(tmp_path):
+    dataset = {
+        "gold_label_dataset_id": "GALATA-GOLD-LABELS-FACTUALITY",
+        "version": "2.0.0",
+        "description": "Factuality-only labels.",
+        "status": "approved",
+        "evaluation_dimension": "factuality",
+        "labels": [{
+            "test_id": "GAL-ACC-001",
+            "evaluation_dimensions": {
+                "factuality": "correct",
+                "source_groundedness": "supported",
+            },
+            "review": {
+                "review_status": "approved",
+                "reviewer_role": "human_reviewer",
+                "reviewer_id": "reviewer-1",
+                "reviewed_at": "2026-12-15",
+                "approval_record": "audits/review.md",
+            },
+        }],
+    }
+
+    with pytest.raises(GoldLabelError, match="only declared dimension"):
+        load_gold_label_dataset(write_dataset(tmp_path, dataset))
+
+
+def test_loads_project_gold_labels_v2_with_all_29_approved_records():
+    from pathlib import Path
+
+    path = (
+        Path(__file__).resolve().parents[1]
+        / "datasets" / "galata-tower" / "gold-labels" / "gold-labels-v2.json"
+    )
+    result = load_gold_label_dataset(path)
+
+    assert len(result["labels"]) == 29
+    assert {
+        item["test_id"] for item in result["labels"]
+    } == {f"GAL-ACC-{number:03d}" for number in range(1, 30)}
