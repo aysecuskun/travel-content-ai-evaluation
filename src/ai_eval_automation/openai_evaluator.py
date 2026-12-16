@@ -142,7 +142,7 @@ class OpenAIResponsesEvaluator:
                 raise EvaluatorProviderConfigurationError(
                     'Install the optional dependency with: pip install -e ".[openai]"'
                 ) from exc
-            client = OpenAI(api_key=resolved_api_key)
+            client = OpenAI(api_key=resolved_api_key, max_retries=0)
 
         self._client = client
         self.provider = "openai"
@@ -185,8 +185,15 @@ class OpenAIResponsesEvaluator:
                 if isinstance(usage, dict):
                     return usage.get(name)
                 return getattr(usage, name, None)
+            input_details = usage_value("input_tokens_details")
+            cached_input_tokens = (
+                input_details.get("cached_tokens", 0)
+                if isinstance(input_details, dict)
+                else getattr(input_details, "cached_tokens", 0)
+            )
             self.last_usage = {
                 "input_tokens": usage_value("input_tokens"),
+                "cached_input_tokens": cached_input_tokens or 0,
                 "output_tokens": usage_value("output_tokens"),
                 "total_tokens": usage_value("total_tokens"),
             }
